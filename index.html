@@ -933,23 +933,23 @@ bl_no:{c:'#0a5cff',name:'Beta-lactam · ไม่เคยแพ้',sub:'กร
  html:`<h2 class="ptitle"><span class="pbadge" style="background:#0a5cff">ไม่เคยแพ้มาก่อน</span> แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam - [กรณี<u>ไม่เคยแพ้</u>ยากลุ่ม beta-lactam มาก่อน]</h2>
  <div class="tw" style="border-top:5px solid #0a5cff"><div class="forest">
   ${tree(nd('kq','<p><b>เคยใช้ยากลุ่ม Beta-lactam มาก่อน</b></p>',[
-    nd('kn','<p><b>เป็นยาที่มี R-chain เหมือนกัน</b></p>',[
-      nd('kr','<p><u>หมายเหตุในบัตรแพ้ยาว่า</u><br>เคยใช้ยา x ได้ น่าจะแพ้แบบ hole molecule อาจพิจารณาใช้ยา beta-lactam ชนิดอื่นได้</p>',[],1)
+    nd('kn','<p><b>เป็นยาที่มี R-chainเหมือนกัน</b></p>',[
+      nd('kr','<p><u>หมายเหตุในบัตรแพ้ยาว่า</u><br>เคยใช้ยา x ได้ น่าจะแพ้แบบ hole moleculeอาจพิจารณาใช้ยาbeta-lactamชนิดอื่นได้</p>',[],1)
     ],1),
-    nd('kn','<p><b>เป็นยาที่มี R-chain ต่างกัน</b></p>',[
-      nd('kr','<p><u>หมายเหตุในบัตรแพ้ยาว่า</u><br>เคยใช้ยา x ได้ น่าจะแพ้แบบ hole molecule หรือ R-chain ควรหลีกเลี่ยงการใช้ยาที่มี R-chain เหมือนกัน (ระบุ)</p>',[],1)
+    nd('kn','<p><b>เป็นยาที่มี R-chainต่างกัน</b></p>',[
+      nd('kr','<p><u>หมายเหตุในบัตรแพ้ยาว่า</u><br>เคยใช้ยา x ได้ น่าจะแพ้แบบ hole moleculeหรือ R-chain ควรหลีกเลี่ยงการใช้ยาที่มี R-chain เหมือนกัน (ระบุ)</p>',[],1)
     ],1)
   ]))}
   ${tree(nd('kq','<p><b>ไม่เคยใช้ยากลุ่ม Beta-lactam มาก่อน</b></p>',[
-    nd('kn','<p>อาจแพ้แบบ hole molecule, R-chain หรือ Beta-lactam ring</p>',[
+    nd('kn','<p>อาจแพ้แบบ hole molecule, R-chainหรือ Beta-lactam ring</p>',[
       nd('kq','<p>แพ้แบบ <b>SJS, TEN, Anaphylaxis</b></p>',[
-        nd('kr','<p><u>หมายเหตุในบัตรแพ้ยาว่า</u><br>ไม่ทราบประวัติการใช้ยา Beta-lactam มาก่อน <u><b>ห้ามใช้ยาในกลุ่มนี้</b></u></p>',[],1)
+        nd('kr','<p><u>หมายเหตุในบัตรแพ้ยาว่า</u><br>ไม่ทราบประวัติการใช้ยา Beta-lactamมาก่อน<br><u><b>ห้ามใช้ยาในกลุ่มนี้</b></u></p>',[],1)
       ],1),
       nd('kq','<p>แพ้แบบ angioedema, urticaria,<br>BP drop, bronchospasm,</p>',[
         nd('kr','<p><u>หมายเหตุในบัตรแพ้ยาว่า</u><br>ไม่ทราบประวัติการใช้ยา Beta-lactam มาก่อน ควรหลีกเลี่ยงการใช้ยากลุ่มนี้ ถ้าจำเป็นต้องใช้ควรทำการ <b>desensitization</b></p>',[],1)
       ],1),
       nd('kq','<p>แพ้แบบ MP rash<br>หรือแบบอื่น ๆ</p>',[
-        nd('kr','<p><u>หมายเหตุในบัตรแพ้ยาว่า</u><br>ไม่ทราบประวัติการใช้ยา Beta-lactam มาก่อน ควรหลีกเลี่ยงการใช้ยาที่มี R-chain เหมือนกัน (ระบุ)</p>',[],1)
+        nd('kr','<p><u>หมายเหตุในบัตรแพ้ยาว่า</u><br>ไม่ทราบประวัติการใช้ยา Beta-lactamมาก่อน ควรหลีกเลี่ยงการใช้ยาที่มี R-chainเหมือนกัน (ระบุ)</p>',[],1)
       ],1)
     ],1)
   ]))}
@@ -967,7 +967,7 @@ bl_yes:{c:'#d90429',name:'Beta-lactam · เคยแพ้',sub:'กรณี�
     nd('kn','<p>ไม่เคยใช้ยาที่มี R-chain ต่างกัน</p>',[
       nd('kq','<p>อาจแพ้แบบ hole molecule, R-chain หรือ Beta-lactam ring</p>',[
         nd('kq','<p>แพ้แบบ <b>SJS, TEN, Anaphylaxis</b></p>',[
-          nd('kr','<p><u>หมายเหตุในบัตรแพ้ยาว่า</u><br>ไม่ทราบประวัติการใช้ยา Beta-lactam ข้ามกลุ่ม <u><b>ห้ามใช้ยาในกลุ่มนี้</b></u></p>',[],1)
+          nd('kr','<p><u>หมายเหตุในบัตรแพ้ยาว่า</u><br>ไม่ทราบประวัติการใช้ยา Beta-lactam ข้ามกลุ่ม<br><u><b>ห้ามใช้ยาในกลุ่มนี้</b></u></p>',[],1)
         ],1),
         nd('kq','<p>แพ้แบบ Angioedema, urticaria,<br>BP drop, bronchospasm,</p>',[
           nd('kr','<p><u>หมายเหตุในบัตรแพ้ยาว่า</u><br>ไม่ทราบประวัติการใช้ยา Beta-lactam ข้ามกลุ่ม ควรหลีกเลี่ยงการใช้ยากลุ่มนี้ ถ้าจำเป็นต้องใช้ควรทำการ <b>Desensitization</b></p>',[],1)
@@ -996,15 +996,17 @@ cross_full:{c:'#00a05a',name:'ตารางยาแพ้ข้ามกล�
  <div class="xw"><table class="xt" id="xt">
  <thead><tr style="background:var(--soft);font-weight:700"><td>กลุ่มยา</td><td>กลุ่มย่อย</td><td>รายชื่อยา</td></tr></thead>
  <tbody>
-  <tr style="--gc:#0a5cff"><td class="g" rowspan="11">β-lactam<br><small style="font-weight:400">(Penicillin &amp; Cephalosporin)</small></td><td class="s" rowspan="4"><b>R1 เหมือนกัน</b><br>ตรงตำแหน่งที่ 7</td><td class="e">Penicillin G, Cefoxitin, Cephalothin, Cephaloridine</td></tr>
+  <tr style="--gc:#0a5cff"><td class="g" rowspan="13">β-lactam<br><small style="font-weight:400">(Penicillin &amp; Cephalosporin)</small></td><td class="s" rowspan="4"><b>R1 เหมือนกัน</b><br>ตรงตำแหน่งที่ 7</td><td class="e">Penicillin G, Cefoxitin, Cephalothin, Cephaloridine</td></tr>
   <tr style="--gc:#0a5cff"><td class="e">Ampicillin, Ampicillin+Sulbactam (Unasyn®, Sulbacin®), Cefaclor, Amoxycillin, Amoxicillin+clavulanic acid (Augmentin®), Cephalexin (Toflex®), Cephradine, Cefprozil, Cefatrizine, Cefadroxil</td></tr>
   <tr style="--gc:#0a5cff"><td class="e">Cefotaxime (Claforan®), Ceftriaxone, Cefepime, Cefpirome, Ceftizoxime, Cefpodoxime, Cefetamet, Cefteram</td></tr>
   <tr style="--gc:#0a5cff"><td class="e">Ceftazidime (Fortum®), Aztreonam</td></tr>
-  <tr style="--gc:#0a5cff"><td class="s" rowspan="5"><b>R2 เหมือนกัน</b><br>ตรงตำแหน่งที่ 3</td><td class="e">Cephalexin (Toflex®), Cefadroxil, Cephradine</td></tr>
+  <tr style="--gc:#0a5cff"><td class="s" rowspan="7"><b>R2 เหมือนกัน</b><br>ตรงตำแหน่งที่ 3</td><td class="e">Cephalexin (Toflex®), Cefadroxil, Cephradine</td></tr>
   <tr style="--gc:#0a5cff"><td class="e">Cefoperazone+Sulbactam (Salbactam®), Cefamandole, Cefotetan, Cefmetazole</td></tr>
   <tr style="--gc:#0a5cff"><td class="e">Cefotaxime (Claforan®), Cephalothin, Cephapirin</td></tr>
-  <tr style="--gc:#0a5cff"><td class="e">Ceftazidime (Fortum®), Cefsulodin · Cefuroxime, Cefoxitin</td></tr>
-  <tr style="--gc:#0a5cff"><td class="e">Cefixime (Cefspan®), Cefdinir (Omnicef®) · Ceftibuten, Ceftizoxime</td></tr>
+  <tr style="--gc:#0a5cff"><td class="e">Ceftazidime (Fortum®), Cefsulodin</td></tr>
+  <tr style="--gc:#0a5cff"><td class="e">Cefuroxime, Cefoxitin</td></tr>
+  <tr style="--gc:#0a5cff"><td class="e">Cefixime (Cefspan®), Cefdinir (Omnicef®)</td></tr>
+  <tr style="--gc:#0a5cff"><td class="e">Ceftibuten, Ceftizoxime</td></tr>
   <tr style="--gc:#0a5cff"><td class="s"><b>Carbapenems</b></td><td class="e">Imipenem+Cilastin (Tienam®), Meropenem, Ertapenem (Invenz®), Doripenem</td></tr>
   <tr style="--gc:#0a5cff"><td class="s"><b>Monobactams</b></td><td class="e">Aztreonam</td></tr>
 
@@ -1059,8 +1061,7 @@ anaph:{c:'#c2185b',name:'Anaphylaxis 2017',sub:'แนวทางการร�
  <div class="card" style="--c:#7b3fe4"><h2 class="f">สาเหตุและเกณฑ์การวินิจฉัยภาวะ Anaphylaxis (Checklist)</h2><div class="pad" style="line-height:1.6"><b>สาเหตุของภาวะ anaphylaxis</b><br><b>1. Immunologic mechanisms ชนิด IgE-dependent:</b><br>• อาหาร ได้แก่ อาหารทะเล ปลา นม ไข่ และแป้งสาลี<br>• ยาปฏิชีวนะ ได้แก่ beta-lactams (penicillin, cephalosporin), sulfonamides, quinolones และ macrolides<br>• แมลง ได้แก่ Hymenoptera (ผึ้ง ต่อ แตน และมดกลุ่มมีพิษ)<br>• สารภูมิแพ้ในอากาศ (aeroallergens) ซากพืช ไรฝุ่น ละอองเกสรหญ้า<br>• สารภูมิแพ้จากการประกอบอาชีพ (occupational allergens)<br>• Radiocontrast media<br>• อื่น ๆ ได้แก่ ยางธรรมชาติ น้ำอสุจิ และอาหารจำพวกแป้งที่มีตัวไรฝุ่น (ในผู้ป่วยบางรายที่แพ้ไรฝุ่น)<br><b>2. Immunologic mechanisms ชนิด IgE-independent:</b><br>• ยาแก้ปวดกลุ่ม non-steroidal anti-inflammatory drugs (NSAIDs)<br>• Radiocontrast media<br>• Monoclonal antibodies<br>• อื่น ๆ เช่น protamine, immunoglobulin, albumin และ dextrans<br><b>3. Non-immunologic mechanisms:</b> ได้แก่ ethanol, ยา opioids และปัจจัยทางกายภาพ (การออกกำลังกาย ความร้อน ความเย็น และแสงแดด)<br><b>4. Idiopathic anaphylaxis:</b> ไม่พบสาเหตุ (ร้อยละ 8-60)<hr style="border:0;border-top:1px solid var(--line);margin:12px 0"><b>เกณฑ์การวินิจฉัยภาวะ anaphylaxis โดยใช้อาการและอาการแสดง (เมื่อมีอาการเข้าเกณฑ์ 1 ใน 3 ข้อ)</b><br><b>1. อาการที่เกิดขึ้นเฉียบพลัน (เป็นนาทีหรือชั่วโมง) ของระบบผิวหนังหรือเยื่อบุ</b> เช่น ลมพิษ คัน ตามตัวและปาก ลิ้น และเพดานอ่อนบวม <u>ร่วมกับ</u>อาการในระบบต่าง ๆ อย่างน้อยหนึ่งระบบต่อไปนี้<br>&nbsp;&nbsp;1.1 อาการของระบบทางเดินหายใจ เช่น คัดจมูก น้ำมูกไหล เสียงแหบ หลอดลมตีบ หอบเหนื่อย หรือหายใจลำบาก เสียง peak expiratory flow (PEF) ลดลง หรือระดับออกซิเจนในเลือดลดลง เป็นต้น<br>&nbsp;&nbsp;1.2 ความดันโลหิตลดลงหรือการทำงานของระบบต่าง ๆ ล้มเหลว เช่น กล้ามเนื้ออ่อนแรง เป็นลม อุจจาระหรือปัสสาวะราด เป็นต้น<br><b>2. มีอาการเกิดขึ้นเฉียบพลัน (เป็นนาทีหรือชั่วโมง) ตามระบบ ≥ 2 ข้อ ต่อไปนี้หลังสัมผัสกับ “สารที่น่าจะเป็นสารก่อภูมิแพ้”</b><br>&nbsp;&nbsp;2.1 อาการของระบบผิวหนังหรือเยื่อบุ เช่น ลมพิษทั่วตัว ผื่นแดง คัน อาการบวมของปาก ลิ้น และเพดานอ่อน เป็นต้น<br>&nbsp;&nbsp;2.2 อาการของระบบทางเดินหายใจ เช่น คัดจมูก น้ำมูกไหล เสียงแหบ หลอดลมตีบ wheeze, stridor, PEF ลดลง หรือ ระดับออกซิเจนในเลือดลดลง เป็นต้น<br>&nbsp;&nbsp;2.3 ความดันโลหิตลดลงหรือมีการทำงานของระบบต่าง ๆ ล้มเหลว เช่น กล้ามเนื้ออ่อนแรง เป็นลม อุจจาระหรือปัสสาวะราด เป็นต้น<br>&nbsp;&nbsp;2.4 อาการของระบบทางเดินอาหาร เช่น ปวดท้อง คลื่นไส้ อาเจียน เป็นต้น<br><b>3. ความดันโลหิตลดลงเฉียบพลัน (เป็นนาทีหรือชั่วโมง) หลังสัมผัสกับ “สารที่ผู้ป่วยทราบว่าแพ้มาก่อน”</b><br>&nbsp;&nbsp;3.1 เด็ก: ค่าความดัน systolic ที่ต่ำกว่าความดันปกติตามอายุ หรือลดลงมากกว่าร้อยละ 30 ของความดัน systolic เดิม*<br>&nbsp;&nbsp;3.2 ผู้ใหญ่: ความดัน systolic ที่น้อยกว่า 90 mmHg หรือลดลงมากกว่าร้อยละ 30<br><small style="color:var(--mute)">* ความดัน systolic ที่ต่ำในเด็ก คือ &lt; 70 mmHg ในเด็กอายุ 1 เดือน-1 ปี · &lt; 70 mmHg + (2 × อายุ) ในเด็กอายุ 1-10 ปี · &lt; 90 mmHg ในเด็กอายุ 11-17 ปี</small>
  </div></div>
  </div>`}
-};
-
+ 
 const KS=Object.keys(PT);let pk='nsaid';
 function render(){
  $('ppick').innerHTML=KS.map(k=>P(k,PT[k].name,[PT[k].c,PT[k].sub])).join('');
