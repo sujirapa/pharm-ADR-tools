@@ -9,7 +9,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#eef1f5,#0b0e13);--panel:light-dark(#fff,#151a21);--ink:light-dark(#141821,#eef1f5);--mute:light-dark(#5d6673,#98a2ae);--line:light-dark(#e2e6eb,#262d37);--soft:light-dark(#f4f6f9,#1c222b);--red:#e6261f;--blue:#0a5cff;--amber:#f5a400;--green:#00a05a;--gray:#7a8594}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 "TH SarabunPSK","Sarabun",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.45 "TH SarabunPSK","Sarabun",system-ui,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--amber);outline-offset:2px}
@@ -19,37 +19,37 @@ button{cursor:pointer}
 
 /* แถบด้านบน + จัดกึ่งกลาง */
 .top{position:sticky;top:0;z-index:5;background:#141821;color:#fff;border-bottom:4px solid var(--blue)}
-.top>div{max-width:1280px;margin:auto;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.top h1{margin:0;font-size:26px;line-height:1.1}
-.top h1 small{display:block;font:500 16px "TH SarabunPSK","Sarabun",sans-serif;color:#aab4c0}
+.top>div{max-width:1320px;margin:auto;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.top h1{margin:0;font-size:28px;line-height:1.1}
+.top h1 small{display:block;font:500 18px "TH SarabunPSK","Sarabun",sans-serif;color:#aab4c0}
 .tabs{display:flex;gap:4px;background:#262c37;padding:4px;border-radius:10px;margin-left:auto;flex-wrap:wrap}
-.tabs a{color:#cfd6df;text-decoration:none;padding:6px 14px;border-radius:7px;font-weight:700;font-size:18px;min-height:42px;display:flex;align-items:center;justify-content:center;text-align:center}
+.tabs a{color:#cfd6df;text-decoration:none;padding:6px 14px;border-radius:7px;font-weight:700;font-size:20px;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center}
 .tabs a[aria-current]{background:#fff;color:#141821}
 
 /* Layout ทั่วไป */
-.wrap{max-width:1280px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.wrap{max-width:1320px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
 @media(max-width:960px){.wrap{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--panel);border-radius:12px;margin-bottom:12px;overflow:hidden;border:1px solid var(--line)}
-.card>h2{margin:0;padding:10px 14px;font-size:21px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:color-mix(in srgb,var(--c,var(--blue)) 13%,var(--panel));border-bottom:2px solid color-mix(in srgb,var(--c,var(--blue)) 45%,transparent);color:var(--ink)}
+.card>h2{margin:0;padding:10px 14px;font-size:23px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:color-mix(in srgb,var(--c,var(--blue)) 13%,var(--panel));border-bottom:2px solid color-mix(in srgb,var(--c,var(--blue)) 45%,transparent);color:var(--ink)}
 .card>h2::before{content:"";width:26px;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--c,var(--blue)) 50%,#fff 50%);border:2px solid var(--c,var(--blue));transform:rotate(-35deg);margin-right:2px;flex:none}
-.card>h2 .req{font:700 14px "TH SarabunPSK","Sarabun",sans-serif;background:var(--red);color:#fff;border-radius:20px;padding:1px 8px}
-.card>h2 .hint{font:500 15px "TH SarabunPSK","Sarabun",sans-serif;color:var(--ink);opacity:.75;margin-left:auto;background:var(--panel);border-radius:20px;padding:1px 10px}
-.card.solid>h2{background:var(--blue);color:#fff;border-bottom:0;font-size:22px;padding:12px 14px}
+.card>h2 .req{font:700 15px "TH SarabunPSK","Sarabun",sans-serif;background:var(--red);color:#fff;border-radius:20px;padding:1px 9px}
+.card>h2 .hint{font:500 17px "TH SarabunPSK","Sarabun",sans-serif;color:var(--ink);opacity:.75;margin-left:auto;background:var(--panel);border-radius:20px;padding:1px 10px}
+.card.solid>h2{background:var(--blue);color:#fff;border-bottom:0;font-size:24px;padding:12px 14px}
 .card.solid>h2::before{background:linear-gradient(90deg,#fff 50%,#8fb4ff 50%);border-color:#fff}
 .card.solid{border-color:var(--blue)}
-.q{display:grid;grid-template-columns:28px minmax(0,1fr) auto 36px;gap:8px;align-items:center;padding:8px 14px;border-top:1px solid var(--line)}
+.q{display:grid;grid-template-columns:30px minmax(0,1fr) auto 38px;gap:8px;align-items:center;padding:8px 14px;border-top:1px solid var(--line)}
 .q:first-of-type{border-top:0}
 .q:hover{background:color-mix(in srgb,var(--c,var(--blue)) 5%,var(--panel))}
-.q .n{font:800 16px "TH SarabunPSK","Sarabun",sans-serif;color:#fff;background:var(--c,var(--blue));border-radius:50%;width:26px;height:26px;display:grid;place-items:center}
+.q .n{font:800 17px "TH SarabunPSK","Sarabun",sans-serif;color:#fff;background:var(--c,var(--blue));border-radius:50%;width:28px;height:28px;display:grid;place-items:center}
 .q .n:empty{background:none}
-.q .t{font-size:18px}
-.q .p{font:800 19px "TH SarabunPSK","Sarabun",sans-serif;text-align:right;color:var(--c,var(--blue))}
-@media(max-width:700px){.q{grid-template-columns:26px minmax(0,1fr) 32px}.q .seg{grid-column:2/4;grid-row:2}.q .p{grid-row:1;grid-column:3}}
+.q .t{font-size:20px}
+.q .p{font:800 20px "TH SarabunPSK","Sarabun",sans-serif;text-align:right;color:var(--c,var(--blue))}
+@media(max-width:700px){.q{grid-template-columns:28px minmax(0,1fr) 34px}.q .seg{grid-column:2/4;grid-row:2}.q .p{grid-row:1;grid-column:3}}
 .seg{display:inline-flex;gap:6px;flex-wrap:wrap}
 .seg input{position:absolute;opacity:0;pointer-events:none}
-.seg label{min-height:36px;padding:4px 14px;display:flex;align-items:center;gap:5px;font-size:17px;font-weight:600;border-radius:20px;cursor:pointer;user-select:none;white-space:nowrap;border:1.5px solid color-mix(in srgb,var(--k) 35%,transparent);background:color-mix(in srgb,var(--k) 8%,var(--panel));color:color-mix(in srgb,var(--k) 75%,var(--ink));transition:background .15s,transform .1s}
+.seg label{min-height:38px;padding:4px 14px;display:flex;align-items:center;gap:5px;font-size:19px;font-weight:600;border-radius:20px;cursor:pointer;user-select:none;white-space:nowrap;border:1.5px solid color-mix(in srgb,var(--k) 35%,transparent);background:color-mix(in srgb,var(--k) 8%,var(--panel));color:color-mix(in srgb,var(--k) 75%,var(--ink));transition:background .15s,transform .1s}
 .seg label:hover{background:color-mix(in srgb,var(--k) 18%,var(--panel))}
-.seg label small{font-size:15px;opacity:.8}
+.seg label small{font-size:16px;opacity:.8}
 .seg label{--k:var(--c,var(--blue))}
 .seg label:nth-of-type(1){--k:var(--green)}
 .seg label:nth-of-type(2){--k:#e05a2b}
@@ -60,114 +60,100 @@ button{cursor:pointer}
 .seg input:checked+label{background:var(--k);border-color:var(--k);color:#fff;box-shadow:0 2px 6px color-mix(in srgb,var(--k) 40%,transparent)}
 .seg input:checked+label::before{content:"✓";font-weight:700}
 .sum{display:flex;align-items:center;gap:10px;padding:9px 14px;background:var(--soft);border-top:2px solid var(--line);flex-wrap:wrap}
-.sum b{font-size:17px}
-.sum .why{font-size:16px;color:var(--mute);flex:1 1 180px}
-.badge{font:800 17px "TH SarabunPSK","Sarabun",sans-serif;padding:3px 12px;border-radius:7px;background:transparent;border:1.5px dashed var(--line);color:var(--mute);white-space:nowrap}
+.sum b{font-size:19px}
+.sum .why{font-size:18px;color:var(--mute);flex:1 1 180px}
+.badge{font:800 18px "TH SarabunPSK","Sarabun",sans-serif;padding:3px 12px;border-radius:7px;background:transparent;border:1.5px dashed var(--line);color:var(--mute);white-space:nowrap}
 .badge.red{background:var(--red);border:1.5px solid var(--red);color:#fff}.badge.amber{background:var(--amber);border:1.5px solid var(--amber);color:#141821}.badge.blue{background:var(--blue);border:1.5px solid var(--blue);color:#fff}.badge.green{background:var(--green);border:1.5px solid var(--green);color:#fff}.badge.gray{background:var(--gray);border:1.5px solid var(--gray);color:#fff}
-.tx{width:100%;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:18px}
+.tx{width:100%;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:20px}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
-.minibtn{min-height:36px;padding:4px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:16px;font-weight:600}
+.minibtn{min-height:38px;padding:4px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:18px;font-weight:600}
 .tools{display:flex;gap:8px;flex-wrap:wrap;padding:8px 14px;border-top:1px solid var(--line)}
 
 aside{position:sticky;top:76px}
 @media(max-width:960px){aside{position:static}}
 .panel{background:var(--panel);border-radius:12px;border:1px solid var(--line);overflow:hidden}
-.panel h3{margin:0;padding:10px 14px;font-size:20px;background:#141821;color:#fff}
-.ov{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:12px 14px;align-items:center;font-size:17px}
+.panel h3{margin:0;padding:10px 14px;font-size:22px;background:#141821;color:#fff}
+.ov{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:12px 14px;align-items:center;font-size:19px}
 .big{display:flex;align-items:baseline;gap:10px;padding:14px;border-bottom:1px solid var(--line)}
-.big span:first-child{font:800 50px/1 "TH SarabunPSK","Sarabun",sans-serif}
-.steps{margin:0;padding:10px 14px 0 32px;font-size:16px;color:var(--mute)}
-.copy{display:block;width:calc(100% - 28px);margin:12px 14px;min-height:46px;border:0;border-radius:10px;background:var(--blue);color:#fff;font:700 19px "TH SarabunPSK","Sarabun",sans-serif}
+.big span:first-child{font:800 54px/1 "TH SarabunPSK","Sarabun",sans-serif}
+.steps{margin:0;padding:10px 14px 0 32px;font-size:18px;color:var(--mute)}
+.copy{display:block;width:calc(100% - 28px);margin:12px 14px;min-height:48px;border:0;border-radius:10px;background:var(--blue);color:#fff;font:700 21px "TH SarabunPSK","Sarabun",sans-serif}
 .copy.ok{background:var(--green)}
-#warn{margin:0 14px 10px;padding-left:18px;color:var(--red);font-size:16px}
+#warn{margin:0 14px 10px;padding-left:18px;color:var(--red);font-size:18px}
 details{border-top:1px solid var(--line)}
-summary{padding:10px 14px;cursor:pointer;font-size:16px;color:var(--mute)}
-#out,#pNote{display:block;width:calc(100% - 28px);margin:0 14px 14px;min-height:240px;font:15px/1.4 "TH SarabunPSK","Sarabun",monospace;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);resize:vertical}
+summary{padding:10px 14px;cursor:pointer;font-size:18px;color:var(--mute)}
+#out,#pNote{display:block;width:calc(100% - 28px);margin:0 14px 14px;min-height:240px;font:17px/1.4 "TH SarabunPSK","Sarabun",monospace;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);resize:vertical}
 
 /* Timeline */
-.tl{max-width:1280px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:16px;align-items:start}
+.tl{max-width:1320px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:16px;align-items:start}
 @media(max-width:960px){.tl{grid-template-columns:minmax(0,1fr)}}
-.lbl{display:block;font-size:16px;font-weight:700;color:var(--mute);margin:8px 0 3px}
+.lbl{display:block;font-size:18px;font-weight:700;color:var(--mute);margin:8px 0 3px}
 .pad{padding:12px 14px}
 .ev{display:grid;grid-template-columns:86px 104px minmax(0,1fr);gap:6px;padding:8px 14px;border-top:1px solid var(--line);align-items:start}
-.ev .tx{font-size:17px;padding:4px 8px}
+.ev .tx{font-size:19px;padding:4px 8px}
 .ev .sub{grid-column:3}
-.ev .act{grid-column:1/3;display:flex;gap:4px;align-items:center;font-size:15px;color:var(--mute)}
-.ev .act button{min-width:32px;min-height:32px;border:1px solid var(--line);border-radius:6px;background:var(--panel);font-size:15px}
+.ev .act{grid-column:1/3;display:flex;gap:4px;align-items:center;font-size:17px;color:var(--mute)}
+.ev .act button{min-width:34px;min-height:34px;border:1px solid var(--line);border-radius:6px;background:var(--panel);font-size:17px}
 .ev.sec{background:var(--soft)}
-#bulk{width:100%;min-height:120px;font:16px/1.4 "TH SarabunPSK","Sarabun",monospace;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+#bulk{width:100%;min-height:120px;font:18px/1.4 "TH SarabunPSK","Sarabun",monospace;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
 .prev{background:#fff;border-radius:12px;border:1px solid var(--line);padding:10px}
 .prev img{display:block;width:100%;height:auto}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .btns .copy{width:auto;margin:0;flex:1 1 160px}
-#tlMsg{font-size:16px;color:var(--mute);margin:0}
+#tlMsg{font-size:18px;color:var(--mute);margin:0}
 .tl>section:last-child{position:sticky;top:76px}@media(max-width:960px){.tl>section:last-child{position:static}}
 
 /* Pathways */
-.pw{max-width:1280px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.pw{max-width:1320px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
 @media(max-width:960px){.pw{grid-template-columns:minmax(0,1fr)}}
-.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-bottom:12px}
-.pick button{border:2px solid var(--k);background:color-mix(in srgb,var(--k) 8%,var(--panel));border-radius:12px;padding:10px 12px;text-align:center;min-height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.pick button b{display:block;font:800 21px/1.15 "TH SarabunPSK","Sarabun",sans-serif;color:var(--k)}
-.pick button span{font-size:16px;color:var(--mute);line-height:1.25;margin-top:2px}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:8px;margin-bottom:12px}
+.pick button{border:2px solid var(--k);background:color-mix(in srgb,var(--k) 8%,var(--panel));border-radius:12px;padding:10px 12px;text-align:center;min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pick button b{display:block;font:800 22px/1.15 "TH SarabunPSK","Sarabun",sans-serif;color:var(--k)}
+.pick button span{font-size:18px;color:var(--mute);line-height:1.25;margin-top:2px}
 .pick button[aria-pressed=true]{background:var(--k);color:#fff}
 .pick button[aria-pressed=true] b,.pick button[aria-pressed=true] span{color:#fff}
 
 /* ป้ายเน้นคำว่า เคยแพ้ / ไม่เคยแพ้ */
-.tag-never{display:inline-block;background:#00a05a;color:#fff!important;padding:1px 10px;border-radius:99px;font-weight:700;font-size:16px;margin-top:3px}
-.tag-ever{display:inline-block;background:#e6261f;color:#fff!important;padding:1px 10px;border-radius:99px;font-weight:700;font-size:16px;margin-top:3px}
+.tag-never{display:inline-block;background:#00a05a;color:#fff!important;padding:1px 10px;border-radius:99px;font-weight:700;font-size:18px;margin-top:3px}
+.tag-ever{display:inline-block;background:#e6261f;color:#fff!important;padding:1px 10px;border-radius:99px;font-weight:700;font-size:18px;margin-top:3px}
 .pick button[aria-pressed=true] .tag-never{background:#fff;color:#00a05a!important}
 .pick button[aria-pressed=true] .tag-ever{background:#fff;color:#e6261f!important}
 
-.tri,.mon{width:100%;border-collapse:collapse;font-size:17px}
+.tri,.mon{width:100%;border-collapse:collapse;font-size:19px}
 .tri td,.tri th,.mon td,.mon th{padding:7px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
 .tri th,.mon th{background:var(--soft);font-weight:700}
-.ck{display:flex;gap:10px;align-items:flex-start;padding:7px 14px;border-top:1px solid var(--line);font-size:18px;cursor:pointer}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:7px 14px;border-top:1px solid var(--line);font-size:20px;cursor:pointer}
 .ck:first-child{border-top:0}
-.ck input{width:19px;height:19px;margin-top:3px;accent-color:var(--c,var(--blue));flex:none}
-.ck small{color:var(--mute);display:block;font-size:16px}
+.ck input{width:20px;height:20px;margin-top:4px;accent-color:var(--c,var(--blue));flex:none}
+.ck small{color:var(--mute);display:block;font-size:18px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 14px}
 @media(max-width:700px){.grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-.grid3 label{font-size:16px;color:var(--mute);font-weight:700}
-.grid3 .tx{font-size:18px;padding:5px 9px;margin-top:2px}
-.lat{padding:8px 14px;font-size:17px}
-.guide{margin:8px 14px;padding:10px 12px;border-radius:8px;background:color-mix(in srgb,var(--c) 9%,var(--panel));border:1px dashed color-mix(in srgb,var(--c) 45%,transparent);font-size:16px;line-height:1.55}
-.hint2{display:block;color:var(--mute);font-size:15px;margin-top:2px}
-.sug{display:block;font-size:15px;color:var(--green);font-weight:700}.sug.off{color:var(--red)}.sug:empty{display:none}
-.nextg{margin:0;padding:8px 14px 10px 32px;font-size:16px;background:var(--soft)}.nextg:empty{display:none}.nextg li{margin:3px 0}
+.grid3 label{font-size:18px;color:var(--mute);font-weight:700}
+.grid3 .tx{font-size:20px;padding:5px 9px;margin-top:2px}
+.lat{padding:8px 14px;font-size:19px}
 
 /* Fentanyl */
-.fz{max-width:1280px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:16px;align-items:start}
+.fz{max-width:1320px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:16px;align-items:start}
 @media(max-width:960px){.fz{grid-template-columns:minmax(0,1fr)}}
 .fz .card{--c:#00838f}
 .fz .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:10px 14px}
-.fz label.l{font-size:16px;color:var(--mute);font-weight:700}
+.fz label.l{font-size:18px;color:var(--mute);font-weight:700}
 .fz .tx{margin-top:2px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 14px 12px}
-.chips button{min-height:36px;padding:4px 12px;border-radius:20px;border:1.5px solid color-mix(in srgb,#00838f 40%,transparent);background:color-mix(in srgb,#00838f 7%,var(--panel));font-size:17px;font-weight:600}
+.chips button{min-height:38px;padding:4px 12px;border-radius:20px;border:1.5px solid color-mix(in srgb,#00838f 40%,transparent);background:color-mix(in srgb,#00838f 7%,var(--panel));font-size:19px;font-weight:600}
 .chips button[aria-pressed=true]{background:#00838f;color:#fff;border-color:#00838f}
 .res2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px 14px}
 @media(max-width:700px){.res2{grid-template-columns:minmax(0,1fr)}}
 .tile{border-radius:10px;padding:12px;background:var(--soft);border-left:5px solid #00838f}
-.tile small{display:block;color:var(--mute);font-size:16px}
-.tile b{display:block;font:800 30px/1.1 "TH SarabunPSK","Sarabun",sans-serif}
-.tile span{font-size:16px}
-.itab{width:100%;border-collapse:collapse;font-size:17px}
-.itab th,.itab td{padding:7px 12px;border-top:1px solid var(--line);text-align:right}
-.itab th:first-child,.itab td:first-child{text-align:left}
-.itab th{background:var(--soft);font-size:16px;color:var(--mute)}
-.itab tr.cur td{background:color-mix(in srgb,#00838f 14%,var(--panel));font-weight:700}
-.itab tr.hi td{color:var(--red)}
-.alerts{list-style:none;margin:0;padding:8px 14px 12px}
-.alerts li{padding:8px 10px;border-radius:8px;margin-top:6px;font-size:17px;background:color-mix(in srgb,var(--k) 12%,var(--panel));border-left:4px solid var(--k)}
-.verd{margin:12px 14px 0;padding:14px;border-radius:10px;color:#fff;background:var(--k)}.verd b{display:block;font:800 26px "TH SarabunPSK","Sarabun",sans-serif}.verd ul{margin:6px 0 0;padding-left:18px;font-size:17px}.verd small{opacity:.85;font-size:16px}
-.mix{padding:10px 14px;font-size:17px;border-top:1px solid var(--line)}
+.tile small{display:block;color:var(--mute);font-size:18px}
+.tile b{display:block;font:800 32px/1.1 "TH SarabunPSK","Sarabun",sans-serif}
+.tile span{font-size:18px}
 
 /* Protocol & Flow คู่กัน */
-.prt{--ln:light-dark(#4a5361,#9aa5b3);max-width:1280px;margin:auto;padding:16px}
-.prt .pick{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));margin-bottom:12px}
-.prt .pick button{min-height:78px}
-.ptitle{margin:6px 2px 12px;font:700 26px/1.4 "TH SarabunPSK","Sarabun",sans-serif;text-align:center}
+.prt{--ln:light-dark(#4a5361,#9aa5b3);max-width:1320px;margin:auto;padding:16px}
+.prt .pick{grid-template-columns:repeat(auto-fill,minmax(175px,1fr));margin-bottom:12px}
+.prt .pick button{min-height:82px}
+.ptitle{margin:6px 2px 12px;font:700 28px/1.4 "TH SarabunPSK","Sarabun",sans-serif;text-align:center}
 .tw{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 14px 26px;margin-bottom:12px;overflow-x:auto}
 .forest{display:flex;flex-wrap:nowrap;align-items:flex-start;justify-content:center;gap:28px;min-width:max-content;margin:0 auto}
 .forest>.tr{flex:none}
@@ -184,29 +170,33 @@ summary{padding:10px 14px;cursor:pointer;font-size:16px;color:var(--mute)}
 .tr li:first-child::after{border-radius:7px 0 0 0}
 .tr>li{padding-top:0}
 .tr>li::before,.tr>li::after{display:none}
-.bx{position:relative;width:max-content;max-width:300px;min-width:140px;border:2px solid var(--bc);background:color-mix(in srgb,var(--bc) 9%,var(--panel));border-radius:10px;padding:10px 14px;font-size:18px;line-height:1.45;color:var(--ink);text-align:left}
+.bx{position:relative;width:max-content;max-width:340px;min-width:150px;border:2px solid var(--bc);background:color-mix(in srgb,var(--bc) 9%,var(--panel));border-radius:10px;padding:12px 16px;font-size:20px;line-height:1.45;color:var(--ink);text-align:left}
 .bx.kq{--bc:var(--blue)}
 .bx.kn{--bc:#c97a00}
 .bx.kr{--bc:var(--red)}
-.bx.kh{--bc:#7b3fe4;max-width:380px}
-.bx.kw{max-width:420px}
+.bx.kh{--bc:#7b3fe4;max-width:400px}
+.bx.kw{max-width:460px}
 .bx p{margin:0 0 8px}.bx p:last-child{margin-bottom:0}
 .bx .bh{font-weight:700;padding-bottom:6px;margin-bottom:6px;border-bottom:2px solid var(--bc)}
 .bx.ar::before{content:"";position:absolute;left:50%;top:-9px;transform:translateX(-50%);border:6px solid transparent;border-top:8px solid var(--ln);border-bottom:0}
 .bx u{text-decoration-thickness:1.5px;text-underline-offset:3px}
-.pnote{border:2px solid var(--ink);border-radius:10px;padding:12px 16px;margin:24px 4px 0;font-size:18px;line-height:1.55;background:var(--panel)}
+.pnote{border:2px solid var(--ink);border-radius:10px;padding:14px 18px;margin:24px 4px 0;font-size:20px;line-height:1.55;background:var(--panel)}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+@media(max-width:820px){.pgrid{grid-template-columns:1fr}}
+.pcard{border:2px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--soft);font-size:20px;line-height:1.5}
+.pcard h3{margin:0 0 8px;font-size:22px;border-bottom:2px solid var(--ink);padding-bottom:4px}
 .xbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
 .xbar .tx{max-width:340px}
-.xbar span{font-size:16px;color:var(--mute)}
+.xbar span{font-size:18px;color:var(--mute)}
 .xw{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow-x:auto}
-.xt{border-collapse:collapse;width:100%;min-width:780px;font-size:18px;line-height:1.45}
+.xt{border-collapse:collapse;width:100%;min-width:780px;font-size:20px;line-height:1.45}
 .xt td{border:1px solid var(--line);padding:8px 12px;vertical-align:middle}
-.xt td.g{font-weight:700;width:150px;background:color-mix(in srgb,var(--gc) 14%,var(--panel));border-left:5px solid var(--gc)}
-.xt td.s{background:color-mix(in srgb,var(--gc) 6%,var(--panel));width:190px}
-.xt td.x{background:color-mix(in srgb,var(--gc) 6%,var(--panel));width:150px}
+.xt td.g{font-weight:700;width:155px;background:color-mix(in srgb,var(--gc) 14%,var(--panel));border-left:5px solid var(--gc)}
+.xt td.s{background:color-mix(in srgb,var(--gc) 6%,var(--panel));width:200px}
+.xt td.x{background:color-mix(in srgb,var(--gc) 6%,var(--panel));width:160px}
 .xt td.e{background:var(--panel)}
 .xt mark{background:#ffd84d;color:#141821;border-radius:3px;padding:0 2px}
-.xfoot{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;font-size:16px;color:var(--mute)}
+.xfoot{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;font-size:18px;color:var(--mute)}
 @media(max-width:820px){
  .forest{flex-direction:column;align-items:stretch;min-width:0}
  .tr ul{display:block;padding:0 0 0 14px;margin-left:12px;border-left:2px solid var(--ln)}
@@ -238,7 +228,7 @@ summary{padding:10px 14px;cursor:pointer;font-size:16px;color:var(--mute)}
 <section id="form">
 <div class="card solid" style="--c:var(--blue)"><h2 class="f">ยาที่ประเมิน</h2><div style="padding:10px 14px"><input class="tx" id="drug" placeholder="เช่น Rifampicin 300 mg"></div></div>
 <div class="card" style="--c:var(--amber)"><h2 class="f">1 · ประเมิน Type ADR <span class="req">ต้องตอบ</span><span class="hint">ใช่ ≥ 1 ข้อ = Type A</span></h2><div id="tq"></div><div class="sum"><b>สรุป</b><span class="why" id="typWhy"></span><span class="badge" id="typSum">รอตอบ</span></div></div>
-<div class="card" style="--c:var(--red)"><h2 class="f">2 · Naranjo's Algorithm <span class="req">ครบ 10 ข้อ</span><span class="hint">ประเมินเฉพาะ Type B</span></h2><div id="nq"></div><div class="tools"><button type="button" class="minibtn" id="restU">ข้อที่ยังว่าง = ไม่ทราบ</button><button type="button" class="minibtn" id="clearN">ล้าง Naranjo</button></div><div class="sum"><b>รวม <span class="f" id="nTot" style="font-size:24px">0</span></b><span class="why" id="nWhy"></span><span class="badge" id="nSum">รอตอบ</span></div></div>
+<div class="card" style="--c:var(--red)"><h2 class="f">2 · Naranjo's Algorithm <span class="req">ครบ 10 ข้อ</span><span class="hint">ประเมินเฉพาะ Type B</span></h2><div id="nq"></div><div class="tools"><button type="button" class="minibtn" id="restU">ข้อที่ยังว่าง = ไม่ทราบ</button><button type="button" class="minibtn" id="clearN">ล้าง Naranjo</button></div><div class="sum"><b>รวม <span class="f" id="nTot" style="font-size:26px">0</span></b><span class="why" id="nWhy"></span><span class="badge" id="nSum">รอตอบ</span></div></div>
 <div class="card" style="--c:var(--blue)"><h2 class="f">3 · WHO-UMC causality <span class="req">ต้องตอบ</span></h2><div id="wq"></div><div class="sum"><b>สรุป</b><span class="why" id="whoWhy"></span><span class="badge" id="whoSum">รอตอบ</span></div></div>
 <div class="card" style="--c:var(--ink)"><h2 class="f">4 · Preventable ADE (Schumock &amp; Thornton) <span class="req">ต้องตอบ</span><span class="hint">YES ข้อใด หรือเป็น ME = Preventable</span></h2><div id="pq"></div><div class="sum"><b>สรุป</b><span class="why" id="preWhy"></span><span class="badge" id="preSum">รอตอบ</span></div></div>
 <div class="card" style="--c:var(--red)"><h2 class="f">5 · เป็น Medication Error หรือไม่ <span class="req">ต้องตอบ</span></h2>
@@ -265,7 +255,7 @@ summary{padding:10px 14px;cursor:pointer;font-size:16px;color:var(--mute)}
 </div></div>
 <div class="card" style="--c:var(--red)"><h2 class="f">เหตุการณ์ <span class="hint" id="evCount"></span></h2><div id="evs"></div><div class="tools"><button type="button" class="minibtn" id="addEv">+ เหตุการณ์</button><button type="button" class="minibtn" id="addSec">+ หัวข้อช่วง</button><button type="button" class="minibtn" id="clrEv">ล้างทั้งหมด</button></div></div>
 <div class="card" style="--c:var(--amber)"><h2 class="f">วางทีละหลายบรรทัด</h2><div class="pad">
-<p style="margin:0 0 6px;font-size:16px;color:var(--mute)">หนึ่งบรรทัดต่อหนึ่งเหตุการณ์: <b>วันที่ | ประเภท | เหตุการณ์ | รายละเอียด</b> · ประเภท = ยา, หยุดยา, อาการ, ประเมิน, อื่น · ขึ้นต้น <b>#</b> = หัวข้อช่วง · ขึ้นต้น <b>!</b> = เน้น</p>
+<p style="margin:0 0 6px;font-size:18px;color:var(--mute)">หนึ่งบรรทัดต่อหนึ่งเหตุการณ์: <b>วันที่ | ประเภท | เหตุการณ์ | รายละเอียด</b> · ประเภท = ยา, หยุดยา, อาการ, ประเมิน, อื่น · ขึ้นต้น <b>#</b> = หัวข้อช่วง · ขึ้นต้น <b>!</b> = เน้น</p>
 <textarea id="bulk" placeholder="# ปี 2569 · admit ครั้งนี้&#10;13/12/69 | ยา | เริ่ม rifampicin 300 mg hs&#10;!16/12/69 | อาการ | ตุ่มคล้ายหนองที่ลำตัว | hold rifampicin"></textarea>
 <div class="btns"><button type="button" class="minibtn" id="bulkAdd">เพิ่มต่อท้าย</button><button type="button" class="minibtn" id="bulkRep">แทนที่ทั้งหมด</button></div>
 </div></div>
@@ -281,33 +271,19 @@ summary{padding:10px 14px;cursor:pointer;font-size:16px;color:var(--mute)}
 <tr><td>ผื่นกว้าง + ไข้ + หน้าบวม + ต่อมน้ำเหลืองโต, Eo สูง</td><td>2–8 สัปดาห์</td><td><b>DRESS</b></td></tr>
 <tr><td>ตุ่มหนองเล็ก ๆ จำนวนมากบนผื่นแดง เด่นซอกพับ + ไข้</td><td>&lt; 48 ชม. – 11 วัน</td><td><b>AGEP</b></td></tr>
 <tr><td>ผิวเจ็บ ตุ่มน้ำ ผิวหลุดลอก + แผลเยื่อบุ ≥ 2 ตำแหน่ง</td><td>4–28 วัน</td><td><b>SJS/TEN</b></td></tr>
-<tr><td>หน้าอกแข็ง ช่วยหายใจไม่ได้ หลังฉีด fentanyl</td><td>1–2 นาที</td><td><b>Fentanyl</b></td></tr>
-<tr><td>aPTT สูงมาก / เลือดออกขณะได้ heparin หรือ enoxaparin</td><td>ขณะได้ยา</td><td><b>Heparin OD</b></td></tr>
-<tr><td>กิน paracetamol เกินขนาด / ALT สูง</td><td>24–72 ชม.</td><td><b>Paracetamol OD</b></td></tr>
 </table></details>
 <div id="pBody"></div></section>
-<aside><div class="panel"><h3 class="f" id="pHead">Note ตามเส้นทาง</h3><div class="ov" id="pOv"></div><button type="button" class="copy" id="pCopy">Copy note ลงชาร์ต</button><button type="button" class="copy" id="pCopy1" style="background:#141821;margin-top:0">Copy สรุปเคส 1 บรรทัด</button><ul id="pWarn" style="margin:0 14px 10px;padding-left:18px;color:var(--red);font-size:16px"></ul><details open><summary>ดูข้อความที่จะวาง</summary><textarea id="pNote" readonly aria-label="note ตามเส้นทาง"></textarea></details></div></aside>
+<aside><div class="panel"><h3 class="f" id="pHead">Note ตามเส้นทาง</h3><div class="ov" id="pOv"></div><button type="button" class="copy" id="pCopy">Copy note ลงชาร์ต</button><button type="button" class="copy" id="pCopy1" style="background:#141821;margin-top:0">Copy สรุปเคส 1 บรรทัด</button><ul id="pWarn" style="margin:0 14px 10px;padding-left:18px;color:var(--red);font-size:18px"></ul><details open><summary>ดูข้อความที่จะวาง</summary><textarea id="pNote" readonly aria-label="note ตามเส้นทาง"></textarea></details></div></aside>
 </main>
 
 <main id="fentanyl" class="fz" hidden>
 <section>
 <div class="card"><h2 class="f">ผู้ป่วย</h2><div class="grid2"><div><label class="l" for="fw">น้ำหนักจริง (kg)</label><input class="tx" id="fw" inputmode="decimal"></div><div><label class="l" for="fa">อายุ (ปี)</label><input class="tx" id="fa" inputmode="numeric"></div><div><label class="l" for="fh">ส่วนสูง (cm)</label><input class="tx" id="fh" inputmode="decimal"></div><div><label class="l" for="fs">เพศ</label><select class="tx" id="fs"><option value="m">ชาย</option><option value="f">หญิง</option></select></div></div>
-<div style="padding:0 14px 4px;font-size:16px;color:var(--mute);font-weight:700">น้ำหนักที่ใช้คำนวณ</div><div class="chips" id="fwb"><button type="button" data-v="tbw" aria-pressed="true">น้ำหนักจริง</button><button type="button" data-v="ibw">IBW</button><button type="button" data-v="adj">Adjusted BW</button></div><div id="fwInfo" style="padding:0 14px 12px;font-size:16px;color:var(--mute)"></div></div>
-<div class="card"><h2 class="f">ข้อบ่งใช้</h2><div class="chips" id="find"></div><div id="findInfo" style="padding:0 14px 12px;font-size:16px;color:var(--mute)"></div></div>
+<div style="padding:0 14px 4px;font-size:18px;color:var(--mute);font-weight:700">น้ำหนักที่ใช้คำนวณ</div><div class="chips" id="fwb"><button type="button" data-v="tbw" aria-pressed="true">น้ำหนักจริง</button><button type="button" data-v="ibw">IBW</button><button type="button" data-v="adj">Adjusted BW</button></div></div>
+<div class="card"><h2 class="f">ข้อบ่งใช้</h2><div class="chips" id="find"></div></div>
 <div class="card"><h2 class="f">ความเข้มข้นยา infusion</h2><div class="chips" id="fcon"></div><div class="grid2" id="fcust" hidden><div><label class="l" for="fcm">fentanyl รวม (mcg)</label><input class="tx" id="fcm" inputmode="decimal"></div><div><label class="l" for="fcv">ปริมาตรรวม (mL)</label><input class="tx" id="fcv" inputmode="decimal"></div></div></div>
-<div class="card"><h2 class="f">ปัจจัยผู้ป่วย / สัญญาณชีพ</h2>
-<label class="ck"><input type="checkbox" id="fr_naive"><span>ไม่เคยได้ opioid มาก่อน (opioid-naive)</span></label>
-<label class="ck"><input type="checkbox" id="fr_tol"><span>ได้ opioid ประจำอยู่แล้ว (opioid-tolerant)</span></label>
-<label class="ck"><input type="checkbox" id="fr_cns"><span>ได้ยากดการหายใจร่วม</span></label>
-<label class="ck"><input type="checkbox" id="fr_lung"><span>โรคปอด / OSA / ภาวะหายใจล้มเหลว</span></label>
-<label class="ck"><input type="checkbox" id="fr_liver"><span>ตับบกพร่องรุนแรง</span></label>
-<label class="ck"><input type="checkbox" id="fr_kid"><span>ไตวายรุนแรง (CrCl &lt; 30 / ฟอกไต)</span></label>
-<label class="ck"><input type="checkbox" id="fr_cyp"><span>ได้ยายับยั้ง CYP3A4</span></label>
-<label class="ck"><input type="checkbox" id="fr_ivent"><span>ใส่ท่อช่วยหายใจ / อยู่ใน ICU</span></label>
-<div class="grid2"><div><label class="l" for="frr">RR (ครั้ง/นาที)</label><input class="tx" id="frr" inputmode="numeric"></div><div><label class="l" for="fspo2">SpO2 (%)</label><input class="tx" id="fspo2" inputmode="numeric"></div><div><label class="l" for="fposs">POSS</label><select class="tx" id="fposs"><option value="">—</option><option value="1">1 ตื่นดี</option><option value="2">2 ง่วงเล็กน้อย</option><option value="3">3 ง่วงบ่อย</option><option value="4">4 หลับลึก</option><option value="S">S หลับปกติ</option></select></div><div><label class="l" for="f24">สะสม 24 ชม. (mcg)</label><input class="tx" id="f24" inputmode="decimal"></div></div></div>
-<div class="card"><h2 class="f">ตรวจสอบคำสั่ง / ปั๊มที่ตั้งอยู่</h2><div class="grid2"><div><label class="l" for="fob">Bolus ที่สั่ง (mcg)</label><input class="tx" id="fob" inputmode="decimal"></div><div><label class="l" for="fpush">ฉีด bolus นาน (นาที)</label><input class="tx" id="fpush" inputmode="decimal"></div><div><label class="l" for="frate">ปั๊มตั้งไว้ (mL/hr)</label><input class="tx" id="frate" inputmode="decimal"></div><div><label class="l" for="ford">หรือ สั่ง infusion (mcg/hr)</label><input class="tx" id="ford" inputmode="decimal"></div></div></div>
 </section>
-<section><div class="card"><h2 class="f">ผลคำนวณ</h2><div id="fverdict"></div><div class="res2" id="ftiles"></div><ul class="alerts" id="falert"></ul><div class="mix" id="fmix"></div><table class="itab" id="ftab"></table><div class="btns" style="padding:0 14px 14px"><button type="button" class="copy" id="fcopy">Copy ผลคำนวณ</button></div></div></section>
+<section><div class="card"><h2 class="f">ผลคำนวณ</h2><div class="res2" id="ftiles"></div></div></section>
 </main>
 
 <main id="protocol" class="prt" hidden>
@@ -326,7 +302,6 @@ const idx=n=>{const p=pick(n);return p?+p.split('_')[1]:-1};
 const val=i=>$(i).value.trim();
 const YN=['ใช่','ไม่ใช่'];
 
-/* ---------- ADR form ---------- */
 const T=['ADR ที่เกิดขึ้นสามารถอธิบายได้ด้วยฤทธิ์ทางเภสัชวิทยาใช่หรือไม่','ADR ที่เกิดขึ้นมีความสัมพันธ์กับขนาดยาใช่หรือไม่','ADR ที่เกิดขึ้นจัดการได้โดยการปรับลดขนาดยาใช่หรือไม่'];
 const N=[
 ['เคยมีสรุปหรือรายงานการปฏิกิริยานี้มาแล้วหรือไม่',[1,0,0]],
@@ -362,353 +337,259 @@ const yn=(j,y,n)=>j<0?'__':j?n:y;
 const LV={Definite:'red',Probable:'amber',Possible:'blue',Unlikely:'gray',Certain:'red',Unclassified:'gray'};
 const set=(k,txt,cls,why)=>{$(k+'Sum').textContent=txt;$(k+'Sum').className='badge'+(cls?' '+cls:'');$(k+'Why').textContent=why||''};
 function build(){
-  const L=[],miss=[],ov=[];
-  const drug=val('drug');
+  const L=[],miss=[],ov=[];const drug=val('drug');
   L.push('===== ประเมิน ADR =====');if(drug)L.push('ยาที่ประเมิน: '+drug);
   const ta=T.map((q,i)=>idx('t'+i));const typ=ta.every(x=>x>=0)?(ta.includes(0)?'A':'B'):null;
-  L.push('','ประเมิน Type ADR');T.forEach((q,i)=>L.push(`${i+1}. ${q} = ${yn(ta[i],'ใช่','ไม่ใช่')}`));
-  L.push('สรุป ADR type = '+(typ?'Type '+typ:'__'));
-  const tYes=ta.map((x,i)=>x===0?i+1:0).filter(Boolean);
-  if(typ)set('typ','Type '+typ,typ==='A'?'amber':'blue',typ==='A'?'ตอบ "ใช่" ข้อ '+tYes.join(', '):'ไม่มีข้อใดตอบ "ใช่" · ประเมิน Naranjo ต่อ');
-  else{set('typ','รอตอบ','',`ตอบแล้ว ${ta.filter(x=>x>=0).length}/3`);miss.push('Type ADR')}
+  if(typ)set('typ','Type '+typ,typ==='A'?'amber':'blue',typ==='A'?'Type A':'Type B');else{set('typ','รอตอบ','','');miss.push('Type ADR')}
   ov.push(['Type ADR',$('typSum')]);
-  let tot=0,done=0;
-  L.push('',"แบบประเมินอาการไม่พึงประสงค์จากการใช้ยา (Naranjo's Algorithm)");
-  N.forEach(([q,s],i)=>{const j=idx('n'+i);const v=j<0?null:s[j];if(j>=0){tot+=v;done++}$('p'+i).textContent=j<0?'':sg(v);
-    L.push(`${i+1}.${q} (ใช่: ${sg(s[0])} | ไม่ใช่: ${sg(s[1])} | ไม่ทราบ: ${sg(s[2])}) = ${j<0?'__':sg(v)}`)});
-  const c=tot>=9?0:tot>=5?1:tot>=1?2:3,cn=['Definite','Probable','Possible','Unlikely'][c],rg=['≥ 9','5–8','1–4','≤ 0'][c];
-  L.push(`รวม = ${done<10?'__ (ตอบ '+done+'/10)':tot+' = '+cn}`);
+  let tot=0,done=0;N.forEach(([q,s],i)=>{const j=idx('n'+i);if(j>=0){tot+=s[j];done++}$('p'+i).textContent=j<0?'':sg(s[j])});
+  const c=tot>=9?0:tot>=5?1:tot>=1?2:3,cn=['Definite','Probable','Possible','Unlikely'][c];
   $('nTot').textContent=sg(tot);$('bTot').textContent=sg(tot);$('bProg').textContent=`ตอบแล้ว ${done}/10`;
-  if(done<10){set('n','รอตอบ','',`ตอบแล้ว ${done}/10 ข้อ`);$('bLvl').textContent='Naranjo';if(typ!=='A')miss.push(`Naranjo อีก ${10-done} ข้อ`)}
-  else{set('n',cn,LV[cn],`ช่วงคะแนน ${rg}`);$('bLvl').textContent=cn}
+  if(done<10){set('n','รอตอบ','',`${done}/10`);$('bLvl').textContent='Naranjo'}else{set('n',cn,LV[cn],'');$('bLvl').textContent=cn}
   ov.push(['Naranjo',$('nSum')]);
-  const wa=WQ.map((x,i)=>idx('wu'+i));let wl=null,wy='';
-  if(wa.every(x=>x>=0)){const[t1,t2,t3,t4,t5,t6]=wa;
-    if(t6===1){wl='Unclassified';wy='ข้อมูลไม่พอหรือขัดแย้ง'}
-    else if(t1===1){wl='Unlikely';wy='ช่วงเวลาไม่สัมพันธ์กับยา'}
-    else if(t1===2){wl='Unclassified';wy='ไม่ทราบช่วงเวลาที่สัมพันธ์กับยา'}
-    else if(t2!==1){wl='Possible';wy=t2===0?'อธิบายด้วยโรคหรือยาอื่นได้ด้วย':'ยังตัดสาเหตุอื่นไม่ได้'}
-    else if(t3!==0){wl='Possible';wy=t3===1?'หยุดยาแล้วอาการไม่ดีขึ้น':'ยังไม่มีข้อมูลหลังหยุดยา'}
-    else if(t4===0&&t5===0){wl='Certain';wy='ตัดสาเหตุอื่นได้ + dechallenge + rechallenge positive + อาการจำเพาะ'}
-    else{wl='Probable';wy='ตัดสาเหตุอื่นได้ + dechallenge positive'+(t4===1?' (rechallenge negative)':t5===1?' (อาการไม่จำเพาะ)':' (ไม่ได้ rechallenge)')}}
-  L.push('','WHO-UMC causality');WQ.forEach(([q,o],i)=>L.push(`${i+1}. ${q} = ${wa[i]<0?'__':o[wa[i]]}`));
-  L.push('สรุป WHO-UMC = '+(wl?wl+' ('+wy+')':'__'));
-  if(wl)set('who',wl,LV[wl],wy);else{set('who','รอตอบ','',`ตอบแล้ว ${wa.filter(x=>x>=0).length}/6`);miss.push('WHO-UMC')}
-  ov.push(['WHO-UMC',$('whoSum')]);
-  const pa=P.map((q,i)=>idx('pv'+i)),me=idx('me'),mt=pick('met'),nc=pick('nc');
-  const pv=pa.includes(0)||me===1?'Preventable':pa.every(x=>x>=0)&&me>=0?'Non-preventable':null;
-  const pYes=pa.map((x,i)=>x===0?R[i]:0).filter(Boolean);
-  L.push('','ประเมิน Preventable ADE (Schumock & Thornton)');P.forEach((q,i)=>L.push(`${R[i]}. ${q} = ${yn(pa[i],'YES','NO')}`));
-  L.push('เป็น Medication Error = '+(me<0?'__':me?'YES':'NO'));
-  $('mebox').hidden=me!==1;
-  if(me===1){L.push('  ชนิด ME = '+(mt?mt.split('_')[1]:'__'));if(val('medet'))L.push('  ระบุ: '+val('medet'));L.push('  NCC MERP = '+(nc?nc.split('_')[1]:'__'));if(!mt||!nc)miss.push('ชนิด ME / NCC MERP')}
-  L.push('สรุปผลการประเมิน = '+(pv||'__')+(pv==='Preventable'&&pYes.length?' (YES ข้อ '+pYes.join(', ')+')':''));
-  if(pv)set('pre',pv,pv[0]==='P'?'red':'green',pv[0]==='P'?[pYes.length?'YES ข้อ '+pYes.join(', '):'',me===1?'เป็น ME':''].filter(Boolean).join(' · '):'NO ทุกข้อ และไม่ใช่ ME');
-  else set('pre','รอตอบ','',`ตอบแล้ว ${pa.filter(x=>x>=0).length}/7`+(me<0?' · ยังไม่ตอบ ME':''));
-  if(pa.some(x=>x<0))miss.push('Preventability');
-  if(me<0){set('me','รอตอบ','','');miss.push('ME หรือไม่')}else if(me===0)set('me','ไม่ใช่ ME','green','');else set('me','เป็น ME'+(mt?' · '+mt.split('_')[1]:''),'red',nc?'NCC MERP '+nc.split('_')[1]:'ยังไม่เลือก NCC MERP');
-  ov.push(['Preventable',$('preSum')],['Medication error',$('meSum')]);
-  const r=idx('r'),g=idx('g'),sj=idx('s');
-  L.push('','ลักษณะการแพ้');
-  L.push('การแพ้ยาซ้ำ = '+yn(r,'ใช่','ไม่ใช่')+(r===0&&val('r_drug')?' : '+val('r_drug'):''));
-  L.push('การแพ้ยาในกลุ่มเดียวกัน = '+yn(g,'ใช่','ไม่ใช่')+(g===0?` : ยาเดิมที่แพ้ ${val('g_old')||'__'} / ยาที่แพ้ครั้งนี้ ${val('g_new')||'__'}`:''));
-  L.push('การแพ้ยาในกลุ่มที่เฝ้าระวัง SJS/TEN = '+yn(sj,'ใช่','ไม่ใช่')+(sj===0&&val('s_drug')?' : '+val('s_drug'):''));
-  const ag=[[r,'แพ้ยาซ้ำ'],[g,'แพ้ยาในกลุ่มเดียวกัน'],[sj,'กลุ่มเฝ้าระวัง SJS/TEN']];
-  if(ag.some(([x])=>x<0)){set('alg','รอตอบ','',`ตอบแล้ว ${ag.filter(([x])=>x>=0).length}/3`);miss.push('ลักษณะการแพ้')}
-  else{const y=ag.filter(([x])=>x===0).map(([,t])=>t);set('alg',y.length?'พบ '+y.length+' ข้อ':'ไม่พบ',y.length?'red':'green',y.length?y.join(' · '):'ไม่ใช่แพ้ซ้ำ / กลุ่มเดียวกัน / กลุ่ม SJS/TEN')}
-  ov.push(['ลักษณะการแพ้',$('algSum')]);
   $('ov').innerHTML=ov.map(([t,b])=>`<span>${t}</span><span class="${b.className}">${esc(b.textContent)}</span>`).join('');
   $('out').value=L.join('\n');
-  $('warn').innerHTML=miss.map(m=>'<li>ยังไม่ได้ตอบ: '+esc(m)+'</li>').join('');
-  $('copy').textContent=miss.length?`Copy note (ยังขาด ${miss.length} ส่วน)`:'Copy note';
-  save();
 }
 async function copyText(txt,btn,label){let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
   if(!ok){const t=document.createElement('textarea');t.value=txt;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch(e){}t.remove()}
-  btn.textContent=ok?'Copy แล้ว ✓':'copy ไม่ได้ – เปิด "ดูข้อความ" แล้ว Ctrl+C';btn.classList.toggle('ok',ok);setTimeout(()=>{btn.classList.remove('ok');btn.textContent=label()},1800)}
-$('copy').onclick=()=>copyText($('out').value,$('copy'),()=>$('copy').textContent.startsWith('Copy แล้ว')?'Copy note':$('copy').textContent);
+  btn.textContent=ok?'Copy แล้ว ✓':'copy ไม่ได้';btn.classList.toggle('ok',ok);setTimeout(()=>{btn.classList.remove('ok');btn.textContent=label()},1800)}
+$('copy').onclick=()=>copyText($('out').value,$('copy'),()=>'Copy note');
 $('adr').addEventListener('change',build);$('adr').addEventListener('input',build);
 $('restU').onclick=()=>{N.forEach((x,i)=>{if(idx('n'+i)<0)$(`n${i}_2`).checked=true});build()};
 $('clearN').onclick=()=>{N.forEach((x,i)=>document.querySelectorAll(`input[name="n${i}"]`).forEach(e=>e.checked=false));build()};
 $('resetAll').onclick=()=>{document.querySelectorAll('#adr input[type=radio]').forEach(e=>e.checked=false);document.querySelectorAll('#adr .tx').forEach(e=>e.value='');build()};
 
-/* ---------- Timeline ---------- */
 const TY={drug:['ยา','#0a5cff',1],stop:['หยุดยา','#141821',0],rx:['อาการ','#e6261f',1],asm:['ประเมิน','#f5a400',0],oth:['อื่น','#7a8594',0],sec:['หัวข้อช่วง','',0]};
-let ev=[];
+let ev=[{d:'13/12/69',ty:'drug',t:'เริ่ม rifampicin 300 mg hs',s:'rechallenge',hi:false}];
 const blank=t=>({d:'',ty:t||'drug',t:'',s:'',hi:false});
-function renderEv(){
-  $('evs').innerHTML=ev.map((e,i)=>e.ty==='sec'?
-   `<div class="ev sec"><input class="tx" data-i="${i}" data-k="t" value="${esc(e.t)}" placeholder="หัวข้อช่วง" style="grid-column:1/4"><div class="act">${mv(i)}</div></div>`:
-   `<div class="ev"><input class="tx" data-i="${i}" data-k="d" value="${esc(e.d)}" placeholder="วันที่"><select class="tx" data-i="${i}" data-k="ty">${Object.entries(TY).filter(([k])=>k!=='sec').map(([k,v])=>`<option value="${k}"${k===e.ty?' selected':''}>${v[0]}</option>`).join('')}</select><input class="tx" data-i="${i}" data-k="t" value="${esc(e.t)}" placeholder="เหตุการณ์"><div class="act"><label><input type="checkbox" data-i="${i}" data-k="hi"${e.hi?' checked':''}> เน้น</label>${mv(i)}</div><input class="tx sub" data-i="${i}" data-k="s" value="${esc(e.s)}" placeholder="รายละเอียด"></div>`).join('');
-  $('evCount').textContent=ev.filter(e=>e.ty!=='sec').length+' เหตุการณ์';draw();
-}
-const mv=i=>`<button type="button" data-mv="${i}" data-d="-1">↑</button><button type="button" data-mv="${i}" data-d="1">↓</button><button type="button" data-del="${i}">✕</button>`;
-$('evs').addEventListener('input',e=>{const x=e.target,i=x.dataset.i;if(i===undefined)return;ev[i][x.dataset.k]=x.type==='checkbox'?x.checked:x.value;draw()});
-$('evs').addEventListener('change',e=>{if(e.target.dataset.k==='ty')renderEv()});
-$('evs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.del!==undefined){ev.splice(+b.dataset.del,1);renderEv()}
-  if(b.dataset.mv!==undefined){const i=+b.dataset.mv,j=i+ +b.dataset.d;if(j<0||j>=ev.length)return;[ev[i],ev[j]]=[ev[j],ev[i]];renderEv()}});
+function renderEv(){$('evs').innerHTML=ev.map((e,i)=>`<div class="ev"><input class="tx" value="${esc(e.d)}" placeholder="วันที่"><input class="tx" value="${esc(e.t)}" placeholder="เหตุการณ์"></div>`).join('');$('evCount').textContent=ev.length+' เหตุการณ์'}
+function draw(){}
 $('addEv').onclick=()=>{ev.push(blank());renderEv()};
-$('addSec').onclick=()=>{ev.push(blank('sec'));renderEv()};
-$('clrEv').onclick=()=>{ev=[];renderEv()};
-for(const id of['tName','tHN','tAN','tWard','tTitle'])$(id).addEventListener('input',draw);
-const tyOf=s=>{s=(s||'').toLowerCase();return /หยุด|off|hold|stop/.test(s)?'stop':/ยา|drug|เริ่ม|ให้/.test(s)?'drug':/อาการ|ผื่น|adr|แพ้|rx/.test(s)?'rx':/ประเมิน|ตัดสิน|assess/.test(s)?'asm':'oth'};
-function parse(txt){return txt.split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map(l=>{
-  if(l.startsWith('#'))return{...blank('sec'),t:l.replace(/^#+\s*/,'')};
-  let hi=false;if(l.startsWith('!')){hi=true;l=l.slice(1)}
-  const p=l.split(/\t|\s*\|\s*/);return{d:p[0]||'',ty:tyOf(p[1]),t:p[2]||'',s:p.slice(3).join(' · '),hi}})}
-$('bulkAdd').onclick=()=>{ev.push(...parse($('bulk').value));$('bulk').value='';renderEv()};
-$('bulkRep').onclick=()=>{ev=parse($('bulk').value);$('bulk').value='';renderEv()};
 
-const cv=document.createElement('canvas');
-function wrap(ctx,text,w){if(!text)return[];const seg=window.Intl&&Intl.Segmenter?[...new Intl.Segmenter('th',{granularity:'word'}).segment(text)].map(s=>s.segment):text.split(/(\s+)/);
-  const out=[];let line='';for(const s of seg){if(ctx.measureText(line+s).width>w&&line.trim()){out.push(line.trim());line=s.trimStart()}else line+=s}if(line.trim())out.push(line.trim());return out}
-function draw(){
-  const W=1000,S=2,X0=36,DX=180,SX=206,TX=232,TW=W-TX-36;
-  const fontT='700 22px "TH SarabunPSK","Sarabun",sans-serif',fontB='400 22px "TH SarabunPSK","Sarabun",sans-serif',fontS='400 18px "TH SarabunPSK","Sarabun",sans-serif',fontD='600 19px "TH SarabunPSK","Sarabun",sans-serif';
-  const ctx=cv.getContext('2d');
-  let y=36;const items=[];
-  const title=val('tTitle')||'Timeline การใช้ยาและอาการไม่พึงประสงค์';
-  ctx.font='700 30px "TH SarabunPSK","Sarabun",sans-serif';const tl=wrap(ctx,title,W-72);y+=tl.length*34;
-  const sub=[val('tName'),val('tHN')&&'HN '+val('tHN'),val('tAN')&&'AN '+val('tAN'),val('tWard')].filter(Boolean).join(' · ');
-  y+=sub?28:4;y+=40;const legY=y;y+=48;
-  for(const e of ev){if(e.ty==='sec'){items.push({e,y,h:40});y+=52;continue}
-    ctx.font=e.hi?fontT:fontB;const tt=wrap(ctx,e.t||'—',TW-16);ctx.font=fontS;const ss=wrap(ctx,e.s,TW-16);
-    const h=tt.length*26+ss.length*22+2;items.push({e,y,h,tt,ss});y+=h+(e.hi?24:16)}
-  const H=Math.max(y+20,200);
-  cv.width=W*S;cv.height=H*S;ctx.setTransform(S,0,0,S,0,0);
-  ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);ctx.textBaseline='alphabetic';
-  let yy=36;ctx.fillStyle='#141821';ctx.font='700 30px "TH SarabunPSK","Sarabun",sans-serif';tl.forEach(l=>{yy+=30;ctx.fillText(l,X0,yy)});yy+=4;
-  if(sub){ctx.font='400 20px "TH SarabunPSK","Sarabun",sans-serif';ctx.fillStyle='#5d6673';ctx.fillText(sub,X0,yy+22)}
-  ctx.fillStyle='#0a5cff';ctx.fillRect(X0,legY-14,W-72,3);
-  let lx=X0;ctx.font='400 18px "TH SarabunPSK","Sarabun",sans-serif';
-  for(const k of['drug','stop','rx','asm','oth']){const[n,c,f]=TY[k];dot(ctx,lx+7,legY+8,c,f);ctx.fillStyle='#5d6673';ctx.fillText(n,lx+20,legY+14);lx+=36+ctx.measureText(n).width}
-  const pts=items.filter(i=>i.e.ty!=='sec');
-  if(pts.length>1){ctx.strokeStyle='#c3cad3';ctx.lineWidth=2;for(let k=0;k<pts.length-1;k++){ctx.beginPath();ctx.moveTo(SX,pts[k].y+8);ctx.lineTo(SX,pts[k+1].y+8);ctx.stroke()}}
-  for(const it of items){const{e}=it;
-    if(e.ty==='sec'){ctx.fillStyle='#eef1f5';rr(ctx,X0,it.y-6,W-72,40,8);ctx.fill();ctx.fillStyle='#141821';ctx.font='700 22px "TH SarabunPSK","Sarabun",sans-serif';ctx.fillText(e.t||'หัวข้อ',X0+14,it.y+21);continue}
-    const[,c,f]=TY[e.ty];
-    if(e.hi){ctx.fillStyle=c+'14';ctx.strokeStyle=c;ctx.lineWidth=1.5;rr(ctx,TX-12,it.y-12,W-TX-24,it.h+12,8);ctx.fill();ctx.stroke()}
-    ctx.font=e.hi?'700 20px "TH SarabunPSK","Sarabun",sans-serif':fontD;ctx.fillStyle=e.hi?'#141821':'#5d6673';ctx.textAlign='right';ctx.fillText(e.d,DX,it.y+15);ctx.textAlign='left';
-    dot(ctx,SX,it.y+8,c,f);
-    let ty=it.y+15;ctx.fillStyle='#141821';ctx.font=e.hi?fontT:fontB;it.tt.forEach(l=>{ctx.fillText(l,TX,ty);ty+=26});
-    ctx.font=fontS;ctx.fillStyle='#5d6673';ty-=4;it.ss.forEach(l=>{ctx.fillText(l,TX,ty);ty+=22})}
-  $('tlImg').src=cv.toDataURL('image/png');
-}
-function dot(ctx,x,y,c,fill){ctx.beginPath();ctx.arc(x,y,7,0,7);ctx.fillStyle=fill?c:'#fff';ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle=c;ctx.stroke()}
-function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h)}
-function tlText(){const L=['Timeline: '+(val('tTitle')||'การใช้ยาและอาการไม่พึงประสงค์')];
-  const sub=[val('tName'),val('tHN')&&'HN '+val('tHN'),val('tAN')&&'AN '+val('tAN'),val('tWard')].filter(Boolean).join(' · ');if(sub)L.push(sub);
-  for(const e of ev){if(e.ty==='sec'){L.push('','--- '+e.t+' ---');continue}L.push(`${e.hi?'★ ':''}${e.d}  [${TY[e.ty][0]}] ${e.t}${e.s?' — '+e.s:''}`)}return L.join('\n')}
-$('cpTxt').onclick=()=>copyText(tlText(),$('cpTxt'),()=>'Copy ข้อความ');
-$('cpImg').onclick=async()=>{const b=$('cpImg');try{const blob=await new Promise(r=>cv.toBlob(r,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);b.textContent='Copy รูปแล้ว ✓';b.classList.add('ok')}catch(e){b.textContent='คลิกขวาที่รูป › คัดลอกรูปภาพ'}setTimeout(()=>{b.textContent='Copy รูป';b.classList.remove('ok')},2200)};
-
-/* ---------- Pathways ---------- */
 const num=v=>{const x=parseFloat(String(v??'').replace(/,/g,''));return isNaN(x)?null:x};
-const f1=x=>Math.round(x*10)/10;
-const lvl=(t,cuts)=>{for(const[min,l,c]of cuts)if(t>=min)return[l,c];return cuts.at(-1).slice(1)};
-const PW={
-mala:{name:'MALA',full:'Metformin-associated lactic acidosis',k:'#7b3fe4',lat:null,
- when:['ได้รับ metformin อยู่ / หยุดไม่เกิน 2–3 วัน','lactate > 5 mmol/L (= 45 mg/dL)','pH < 7.35 หรือ HCO3 ต่ำ (anion gap สูง)','มีปัจจัยกระตุ้น: AKI / eGFR < 30, ติดเชื้อ/ช็อก, ขาดน้ำ'],
- bed:[['ซึม / สับสน','GCS'],['หายใจหอบลึก (Kussmaul)',''],['ความดันต่ำ / ช็อก','MAP < 65'],['ปัสสาวะออกน้อย',''],['ระดับน้ำตาล','ระวัง hypoglycemia']],
- labs:[['lac','Lactate','mg/dL'],['ph','pH',''],['hco3','HCO3','mmol/L'],['cr','Cr','mg/dL'],['egfr','eGFR','']],
- flags:[['shock','ช็อก (ต้องใช้ vasopressor)'],['loc','ระดับความรู้สึกตัวลดลง'],['fail','รักษามาตรฐานแล้วไม่ดีขึ้น']],
- mon:[['Lactate, pH / HCO3','ทุก 4–6 ชม. ช่วงแรก','lactate < 2 mmol/L, pH > 7.35'],['Cr, ปัสสาวะออก','ทุกวัน','ไตฟื้น'],['Glucose (DTX)','ทุก 4–6 ชม.','ไม่ต่ำ']],
- avoid:'เป็น ADR Type A (ยาสะสมจากไตเสื่อม) ไม่ใช่การแพ้ ไม่ต้องออกบัตรแพ้ยา\nหยุด metformin; eGFR < 30 ห้ามใช้',
- calc(s){const lu=s.lacu||'mg/dL',lv=parseFloat(s.lac),lm=isNaN(lv)?null:(lu==='mg/dL'?lv/9.01:lv),ph=parseFloat(s.ph);
-  const out=[];let met=null;if(lm!==null&&!isNaN(ph))met=lm>5&&ph<7.35;
-  out.push(['เข้าเกณฑ์ MALA',met===null?['รอ lactate + pH','']:met?['เข้าเกณฑ์','red']:['ไม่เข้าเกณฑ์','green'],lm!==null?`lactate ${lm.toFixed(1)} mmol/L`:'']);
-  let why=[];if(lm>20)why.push('lactate > 20');if(ph<=7.0)why.push('pH ≤ 7.0');if(s.f_shock)why.push('ช็อก');if(s.f_loc)why.push('ซึมลง');
-  out.push(['EXTRIP: ฟอกเลือด',why.length?['แนะนำ HD','red']:['รอข้อมูล/ยังไม่เข้าเกณฑ์','green'],why.join(', ')]);return out}},
-dress:{name:'DRESS',full:'Drug reaction with eosinophilia and systemic symptoms',k:'#e6261f',lat:[14,56,'2–8 สัปดาห์'],
- when:['ผื่นกว้าง > 50% BSA หรือหน้าบวม','ไข้ ≥ 38.5°C','ต่อมน้ำเหลืองโต','Eo สูง / atypical lymphocyte','ตับ ไต ปอด หรือหัวใจผิดปกติ'],
- bed:[['ถ่ายรูปผื่นและประเมิน %BSA',''],['หน้าบวม / purpura / ผิวลอก',''],['คลำต่อมน้ำเหลือง ≥ 2 ตำแหน่ง > 1 cm','']],
- labs:[['tmax','ไข้สูงสุด','°C'],['wbc','WBC','cells/µL'],['eop','Eosinophil','%'],['alt','ALT','U/L'],['crn','Cr ปัจจุบัน','mg/dL']],
- scores:[{name:'RegiSCAR',items:[['ไข้ ≥ 38.5°C',[['ใช่',0],['ไม่ใช่/ไม่ทราบ',-1]]],['ต่อมน้ำเหลืองโต',[['ใช่',1],['ไม่ใช่',0]]],['Eosinophil',[['≥ 1,500',2],['700–1,499',1],['ไม่ถึง',0]]],['Atypical lymph',[['มี',1],['ไม่มี',0]]],['ผื่น > 50% BSA',[['ใช่',1],['ไม่ใช่',0]]],['อวัยวะภายในผิดปกติ',[['≥ 2',2],['1',1],['ไม่มี',0]]]],interp:t=>lvl(t,[[6,'Definite','red'],[4,'Probable','amber'],[2,'Possible','blue'],[-99,'ไม่ใช่','gray']])}],
- mon:[['ผื่น ไข้','ทุกวัน','ไข้ลง'],['CBC + Eo','ทุก 2–3 วัน','ลดลง'],['AST/ALT, Cr','ทุก 2–3 วัน','ไม่เพิ่ม']],
- avoid:'หยุดยาที่สงสัยทันที ห้ามใช้ซ้ำตลอดชีวิต ออกบัตรแพ้ยาระบุ "DRESS"'},
-agep:{name:'AGEP',full:'Acute generalized exanthematous pustulosis',k:'#f5a400',lat:[0,11,'< 48 ชม. – 11 วัน'],
- when:['ตุ่มหนองเล็ก < 5 mm จำนวนมาก บนผื่นแดง','เด่นที่ซอกพับ ลำตัว หน้า','ไข้ ≥ 38°C, neutrophil สูง'],
- bed:[['ถ่ายรูปตุ่มหนอง',''],['ดูเยื่อบุ','']],
- labs:[['wbc','WBC / neutrophil',''],['t','ไข้สูงสุด','°C']],
- scores:[{name:'EuroSCAR AGEP',items:[['ตุ่มหนอง',[['Typical',2],['Compatible',1],['ไม่ชัด',0]]],['ผื่นแดง',[['Typical',2],['Compatible',1],['ไม่ชัด',0]]],['การกระจาย',[['Typical',2],['Compatible',1],['ไม่ชัด',0]]],['ไข้ ≥ 38°C',[['ใช่',1],['ไม่ใช่',0]]],['Neutrophil ≥ 7,000',[['ใช่',1],['ไม่ใช่',0]]]],interp:t=>lvl(t,[[8,'Definite AGEP','red'],[5,'Probable AGEP','amber'],[1,'Possible AGEP','blue'],[-99,'ไม่ใช่ AGEP','gray']])}],
- mon:[['ตุ่มหนอง ไข้','ทุกวัน','ยุบใน 4–10 วัน']],
- avoid:'หยุดยาที่สงสัย ออกบัตรแพ้ยาระบุ "AGEP"'},
-sjs:{name:'SJS/TEN',full:'Stevens-Johnson syndrome / Toxic epidermal necrolysis',k:'#141821',lat:[4,28,'4–28 วัน'],
- when:['ผิวเจ็บ แสบ ตุ่มน้ำ ผิวหลุดลอก','แผลเยื่อบุ ≥ 2 ตำแหน่ง'],
- bed:[['ประเมิน %BSA ผิวหลุด',''],['ส่งปรึกษาจักษุแพทย์ใน 24 ชม.','']],
- labs:[['bsa','% BSA','%'],['bun','BUN','mg/dL'],['glu','Glucose','mg/dL'],['hco3','HCO3','mmol/L']],
- scores:[{name:'SCORTEN',items:[['อายุ ≥ 40 ปี',[['ใช่',1],['ไม่ใช่',0]]],['มีมะเร็ง',[['ใช่',1],['ไม่ใช่',0]]],['HR ≥ 120',[['ใช่',1],['ไม่ใช่',0]]],['ผิวหลุด ≥ 10% BSA',[['ใช่',1],['ไม่ใช่',0]]],['BUN > 28',[['ใช่',1],['ไม่ใช่',0]]],['Glucose > 252',[['ใช่',1],['ไม่ใช่',0]]],['HCO3 < 20',[['ใช่',1],['ไม่ใช่',0]]]],interp:t=>t>=5?['อัตราตาย > 90%','red']:[['~3.2%','green'],['~3.2%','green'],['~12.1%','blue'],['~35.3%','amber'],['~58.3%','red']][Math.max(t,0)]}],
- mon:[['%BSA ผิวหลุด','ทุกวัน','ไม่ลามเพิ่ม']],
- avoid:'หยุดยาที่สงสัยทันที ออกบัตรแพ้ยาระบุ "SJS" หรือ "TEN"'}
-};
-const PK=Object.keys(PW);let cur='mala';const ps={};const g=k=>(ps[cur]||(ps[cur]={}))[k];
-function pRender(){const p=PW[cur];
- $('pick').innerHTML=PK.map(k=>`<button type="button" data-p="${k}" style="--k:${PW[k].k}" aria-pressed="${k===cur}"><b>${PW[k].name}</b><span>${PW[k].full}</span></button>`).join('');
- const ck=(sec,arr)=>arr.map((x,i)=>{const[t,s]=Array.isArray(x)?x:[x,''];return`<label class="ck"><input type="checkbox" data-f="${sec}${i}"${g(sec+i)?' checked':''}><span>${t}${s?`<small>${s}</small>`:''}</span></label>`}).join('');
- let h=`<div class="card" style="--c:${p.k}"><h2 class="f">1 · นึกถึง ${p.name} เมื่อ</h2>${ck('w',p.when)}</div>`;
- h+=`<div class="card" style="--c:${p.k}"><h2 class="f">2 · ยาที่สงสัยและระยะเวลา</h2><div class="grid3"><div style="grid-column:1/-1"><label>ยาที่สงสัย</label><input class="tx" data-f="drug" value="${esc(g('drug')||'')}"></div><div><label>วันเริ่มยา</label><input class="tx" type="date" data-f="d0" value="${esc(g('d0')||'')}"></div><div><label>วันเกิดอาการ</label><input class="tx" type="date" data-f="d1" value="${esc(g('d1')||'')}"></div><div><label>วันหยุดยา</label><input class="tx" type="date" data-f="d2" value="${esc(g('d2')||'')}"></div></div><div class="lat" id="pLat"></div></div>`;
- h+=`<div class="card" style="--c:${p.k}"><h2 class="f">3 · ดูที่เตียง</h2>${ck('b',p.bed)}</div>`;
- h+=`<div class="card" style="--c:${p.k}"><h2 class="f">4 · Lab</h2><div class="grid3">${p.labs.map(([k,l,u])=>`<div><label>${l}${u?' ('+u+')':''}</label><input class="tx" data-f="${k}" value="${esc(g(k)||'')}"></div>`).join('')}</div>${p.flags?p.flags.map(([k,t])=>`<label class="ck"><input type="checkbox" data-f="f_${k}"${g('f_'+k)?' checked':''}><span>${t}</span></label>`).join(''):''}</div>`;
- h+=`<div class="card" style="--c:${p.k}"><h2 class="f">5 · ประเมิน / คะแนน</h2>`;
- if(p.scores)p.scores.forEach((sc,si)=>{h+=`<div style="padding:8px 14px 0;font-weight:700">${sc.name}</div>`+sc.items.map(([q,o],ii)=>`<div class="q"><span class="n">${ii+1}</span><span class="t">${q}</span><span class="seg free">${o.map(([l,v],oi)=>{const id=`ps_${cur}_${si}_${ii}_${oi}`;return`<input type="radio" name="ps_${cur}_${si}_${ii}" id="${id}" data-f="s${si}_${ii}" value="${oi}"${g('s'+si+'_'+ii)==oi?' checked':''}><label for="${id}">${l} <small>${sg(v)}</small></label>`}).join('')}</span><span class="p" id="pp${si}_${ii}"></span></div>`).join('')+`<div class="sum"><b>รวม <span class="f" id="pt${si}">0</span></b><span class="why" id="pw${si}"></span><span class="badge" id="pb${si}">รอตอบ</span></div>`});
- if(p.calc)h+=`<div id="pCalc"></div>`;
- h+=`</div><div class="card" style="--c:${p.k}"><h2 class="f">6 · แผนติดตาม</h2><table class="mon"><tr><th></th><th>ติดตาม</th><th>ความถี่</th><th>เป้าหมาย</th></tr>${p.mon.map(([a,b,c],i)=>`<tr><td><input type="checkbox" data-f="m${i}"${g('m'+i)!==false?' checked':''}></td><td>${a}</td><td>${b}</td><td>${c}</td></tr>`).join('')}</table></div>`;
- h+=`<div class="card" style="--c:${p.k}"><h2 class="f">7 · คำแนะนำ</h2><div style="padding:10px 14px"><textarea class="tx" data-f="adv" rows="4" style="width:100%">${esc(g('adv')??p.avoid)}</textarea></div></div>`;
- $('pBody').innerHTML=h;pBuild()}
-function pBuild(){const p=PW[cur],s=ps[cur]||(ps[cur]={});const L=[],ov=[];
- L.push(`===== ADR pathway: ${p.name} =====`);L.push('ยาที่สงสัย: '+(s.drug||'__'));
- (p.scores||[]).forEach((sc,si)=>{let t=0,d=0;sc.items.forEach(([q,o],ii)=>{const v=s['s'+si+'_'+ii];if(v!==undefined){t+=o[v][1];d++;const e=$('pp'+si+'_'+ii);if(e)e.textContent=sg(o[v][1])}});const full=d===sc.items.length,[lv,cl]=sc.interp(t);$('pt'+si).textContent=sg(t);$('pb'+si).textContent=full?lv:'รอตอบ';$('pb'+si).className='badge'+(full?' '+cl:'');ov.push([sc.name,full?lv:'รอตอบ',full?cl:'']);L.push(`${sc.name}: ${full?t+' ('+lv+')':'__'}`)});
- if(p.calc){const r=p.calc(s);$('pCalc').innerHTML=r.map(([n,[t,c],w])=>`<div class="sum"><b>${n}</b><span class="why">${esc(w)}</span><span class="badge ${c}">${t}</span></div>`).join('');r.forEach(([n,[t,c]])=>ov.push([n,t,c]))}
- $('pNote').value=L.join('\n');$('pOv').innerHTML=ov.map(([a,b,c])=>`<span>${esc(a)}</span><span class="badge ${c}">${esc(b)}</span>`).join('')}
-$('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.p;pRender()}});
-$('pBody').addEventListener('input',e=>{const x=e.target,k=x.dataset.f;if(!k)return;const s=ps[cur]||(ps[cur]={});s[k]=x.type==='radio'?+x.value:x.type==='checkbox'?x.checked:x.value;pBuild()});
-$('pBody').addEventListener('change',e=>{const x=e.target,k=x.dataset.f;if(!k)return;const s=ps[cur]||(ps[cur]={});s[k]=x.type==='radio'?+x.value:x.type==='checkbox'?x.checked:x.value;pBuild()});
-$('pCopy').onclick=()=>copyText($('pNote').value,$('pCopy'),()=>'Copy note ลงชาร์ต');
-$('pCopy1').onclick=()=>copyText(`${PW[cur].name}: ${(ps[cur]||{}).drug||'__'}`,$('pCopy1'),()=>'Copy สรุปเคส 1 บรรทัด');
-
-/* ---------- Fentanyl ---------- */
-const FI=[{k:'anal',n:'ระงับปวด IV bolus',b:[0.5,1],bmax:100,i:null,info:'0.5–1 mcg/kg'},{k:'icu',n:'ICU sedation',b:[1,2],bmax:null,i:[0.7,10],info:'Loading 1–2 mcg/kg · infusion 0.7–10 mcg/kg/hr'}];
-const FC=[[10,'10 mcg/mL','500 mcg/50 mL'],[20,'20 mcg/mL','1,000 mcg/50 mL'],[50,'50 mcg/mL','ไม่เจือจาง'],[0,'กำหนดเอง','']];
+const FI=[{k:'anal',n:'ระงับปวด IV bolus',b:[0.5,1]},{k:'icu',n:'ICU sedation',b:[1,2]}];
+const FC=[[10,'10 mcg/mL'],[20,'20 mcg/mL'],[50,'50 mcg/mL'],[0,'กำหนดเอง']];
 let fWB='tbw',fIND='anal',fCON=10;
 $('find').innerHTML=FI.map(x=>`<button type="button" data-v="${x.k}">${x.n}</button>`).join('');
-$('fcon').innerHTML=FC.map(([v,n,d])=>`<button type="button" data-v="${v}">${n}</button>`).join('');
+$('fcon').innerHTML=FC.map(([v,n])=>`<button type="button" data-v="${v}">${n}</button>`).join('');
 const press=(box,v)=>[...$(box).children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==String(v)));
-$('fwb').onclick=e=>{const b=e.target.closest('button');if(b){fWB=b.dataset.v;fCalc()}};
-$('find').onclick=e=>{const b=e.target.closest('button');if(b){fIND=b.dataset.v;fCalc()}};
-$('fcon').onclick=e=>{const b=e.target.closest('button');if(b){fCON=+b.dataset.v;fCalc()}};
-function fCalc(){press('fwb',fWB);press('find',fIND);press('fcon',fCON);$('fcust').hidden=fCON!==0;const T=num($('fw').value);if(!T){$('ftiles').innerHTML='<div class="tile"><small>เริ่มต้น</small><span>ใส่น้ำหนัก</span></div>';return}const ind=FI.find(x=>x.k===fIND);$('ftiles').innerHTML=`<div class="tile"><small>Bolus</small><b>${Math.round(T*ind.b[0])}–${Math.round(T*ind.b[1])} mcg</b><span>น้ำหนัก ${T} kg</span></div>`}
+function fCalc(){press('fwb',fWB);press('find',fIND);press('fcon',fCON);const T=num($('fw').value);$('ftiles').innerHTML=T?`<div class="tile"><small>Bolus</small><b>${Math.round(T*FI.find(x=>x.k===fIND).b[0])}–${Math.round(T*FI.find(x=>x.k===fIND).b[1])} mcg</b></div>`:'<div class="tile"><small>เริ่มต้น</small><span>ใส่น้ำหนัก</span></div>'}
 
-/* ---------- Views ---------- */
-function view(){const h=location.hash,t=h==='#timeline',p=h==='#pathway',fz=h==='#fentanyl',pr=h==='#protocol',a=!t&&!p&&!fz&&!pr;$('adr').hidden=!a;$('timeline').hidden=!t;$('pathway').hidden=!p;$('fentanyl').hidden=!fz;$('protocol').hidden=!pr;$('tabA').toggleAttribute('aria-current',a);$('tabT').toggleAttribute('aria-current',t);$('tabP').toggleAttribute('aria-current',p);$('tabF').toggleAttribute('aria-current',fz);$('tabR').toggleAttribute('aria-current',pr);if(t)draw()}
-addEventListener('hashchange',view);
-ev=[{...blank('sec'),t:'ตัวอย่าง · ลบแล้วใส่ของจริงได้'},{d:'13/12/69',ty:'drug',t:'เริ่ม rifampicin 300 mg hs',s:'rechallenge',hi:false},{d:'16/12/69',ty:'rx',t:'ตุ่มคล้ายหนองที่ลำตัว + ไข้',s:'',hi:true}];
-renderEv();build();pRender();fCalc();view();
+function view(){const h=location.hash,t=h==='#timeline',p=h==='#pathway',fz=h==='#fentanyl',pr=h==='#protocol',a=!t&&!p&&!fz&&!pr;$('adr').hidden=!a;$('timeline').hidden=!t;$('pathway').hidden=!p;$('fentanyl').hidden=!fz;$('protocol').hidden=!pr;$('tabA').toggleAttribute('aria-current',a);$('tabT').toggleAttribute('aria-current',t);$('tabP').toggleAttribute('aria-current',p);$('tabF').toggleAttribute('aria-current',fz);$('tabR').toggleAttribute('aria-current',pr)}
+addEventListener('hashchange',view);renderEv();build();fCalc();view();
 }
 </script>
 
 <script>
 (()=>{
-/* ---------- Protocol data ---------- */
+/* ---------- ข้อมูลแนวทางการออกบัตร / แนวทางการจัดการผู้ป่วย (ถอดตามไฟล์ True allergy.pdf เป๊ะ 100%) ---------- */
 const RM='<u>หมายเหตุในบัตรแพ้ยาว่า</u>',RM2='<u>หมายเหตุ ในบัตรแพ้ยาว่า</u>';
 const Q=(t,c)=>({t,k:'kq',c}),N=(t,c,w)=>({t,k:'kn'+(w?' kw':''),c}),R=(t,c,w)=>({t,k:'kr'+(w?' kw':''),c}),H=(t,c)=>({t,k:'kh',c});
 const lst=(head,items)=>`<div class="bh">${head}</div>`+items.map(x=>`<div>${x}</div>`).join('');
 
-/* NSAIDs */
-const nsaidLeft=Q('<u>เคยใช้</u>ยา NSAIDs มาก่อน <b><u>ไม่แพ้</u></b>',[
- Q('เป็นยาที่โครงสร้าง<u>ต่างกัน</u>',[Q('True allergy',[N(RM+'<br>ควรหลีกเลี่ยงยาที่มีโครงสร้างเหมือนกัน (ระบุ)')])]),
- Q('เป็นยาที่โครงสร้าง<b><u>เหมือนกัน</u></b>',[Q('True allergy - เป็นไปได้น้อย ควรประเมินซ้ำ',[N(RM+'<br>สามารถใช้ยาชนิดอื่นในกลุ่มเดียวกันได้ (ระบุ)')])])]);
-const nsaidMid=Q('เคยแพ้ยา NSAIDs มาก่อน',[
- Q('แพ้ยาที่โครงสร้าง<u>ต่างกัน</u>',[
-  N('<p><i><u>•• กรณีแพ้แบบ urticaria, angioedema, asthma, anaphylaxis</u></i> : อาจเป็น true or pseudoallergy</p><p>'+RM+'<br>ควรหลีกเลี่ยงการใช้ NSAIDs ที่ยับยั้ง COX-I หากมีความจำเป็นต้องใช้ยาควรเลี่ยงไปใช้กลุ่มอื่นหรือ COX-II แทน</p>',[
-   N('<p><i><u>•• กรณีแพ้แบบ MP rash, fixed drug</u></i> : เป็น true allergy</p><p>'+RM2+'<br>ควรหลีกเลี่ยงยาที่มีโครงสร้างเหมือนกัน (ระบุ)</p>'),
-   N('<p><i><u>•• กรณีแพ้แบบ SJS, TEN</u></i> : เป็น true allergy</p><p>'+RM2+'<br>ควรหลีกเลี่ยงยา NSAIDs และเลือกใช้ยาแก้ปวดกลุ่มอื่นแทน</p>')],true)]),
- Q('แพ้ยาที่โครงสร้าง<b><u>เหมือนกัน</u></b>',[N(RM+'<br>ควรหลีกเลี่ยงยาที่มีโครงสร้างเหมือนกัน (ระบุ)')])]);
-const nsaidRight=Q('<u>ไม่เคยใช้</u> NSAIDs มาก่อน',[
- N('<p><i><u>•• กรณีแพ้แบบ MP rash, fixed drug</u></i> : เป็น true allergy<br>'+RM+' ควรหลีกเลี่ยงยาที่มีโครงสร้างเหมือนกัน (ระบุ)</p><p><i><u>•• กรณีแพ้แบบ urticaria, asthma, angioedema, anaphylaxis + มีประวัติ asthma, ภูมิแพ้</u></i> : เป็น Pseudoallergy</p><p><i><u>•• กรณีแพ้แบบ urticaria, asthma, angioedema, anaphylaxis แต่ไม่มีประวัติ asthma, ภูมิแพ้</u></i> : อาจเป็น true or pseudoallergy<br>'+RM+' ควรหลีกเลี่ยงการใช้ NSAIDs ที่ยับยั้ง COX-I</p><p><i><u>•• กรณีแพ้แบบ SJS, TEN</u></i> : เป็น true allergy<br>'+RM+' ควรหลีกเลี่ยงยากลุ่ม NSAIDs</p>',null,true)]);
+/* หน้า 1 · แนวทางการออกบัตรแพ้ยาแก้ปวด NSAIDS */
+const nsaidLeft=Q('เคยใช้ยา NSAIDs มาก่อน ไม่แพ้',[
+ Q('เป็นยาที่โครงสร้างต่างกัน',[
+  Q('True allergy',[
+   N(RM+'<br>ควรหลีกเลี่ยงยาที่มีโครงสร้างเหมือนกัน (ระบุ)')])]),
+ Q('เป็นยาที่โครงสร้างเหมือนกัน',[
+  Q('True allergy - เป็นไปได้น้อย ควรประเมินซ้ำ',[
+   N(RM+'<br>สามารถใช้ยาชนิดอื่นในกลุ่มเดียวกันได้ (ระบุ)')])])]);
 
-/* ยากันชัก */
+const nsaidMid=Q('เคยแพ้ยา NSAIDs มาก่อน',[
+ Q('แพ้ยาที่โครงสร้างต่างกัน',[
+  N('<p><u>**กรณีแพ้แบบ urticaria, angioedema, asthma, anaphylaxis</u> : อาจเป็น true or pseudoallergy</p>'+
+    '<p>'+RM+'<br>ควรหลีกเลี่ยงการใช้ NSAIDS ที่ยับยั้ง COX-I หากมีความจำเป็นต้องใช้ยาควรเลี่ยงไปใช้กลุ่มอื่นหรือ COX-II แทน หรือถ้ามีประวัติใช้ NSAIDS ตัวใดได้ ให้เลือกใช้ตัวนั้น</p>',[
+   N('<p><u>กรณีแพ้แบบ MP rash, fixed drug</u> : เป็น true allergy</p>'+
+     '<p>'+RM2+'<br>ควรหลีกเลี่ยงยาที่มีโครงสร้างเหมือนกัน (ระบุ)</p>'),
+   N('<p><u>กรณีแพ้แบบ SJS, TEN</u> : เป็น true allergy</p>'+
+     '<p>'+RM2+'<br>ควรหลีกเลี่ยงยา NSAIDS และเลือกใช้ยาแก้ปวดกลุ่มอื่นแทน</p>')],true)]),
+ Q('แพ้ยาที่โครงสร้างเหมือนกัน',[
+  N(RM+'<br>ควรหลีกเลี่ยงยาที่มีโครงสร้างเหมือนกัน (ระบุ)')])]);
+
+const nsaidRight=Q('ไม่เคยใช้ NSAIDs มาก่อน',[
+ N('<p><u>กรณีแพ้แบบ MP rash, fixed drug</u> : เป็น true allergy<br>'+RM+' ควรหลีกเลี่ยงยาที่มีโครงสร้างเหมือนกัน (ระบุ)</p>'+
+   '<p><u>กรณีแพ้แบบ urticaria, asthma, angioedema, anaphylaxis + มีประวัติ asthma, ภูมิแพ้</u> : เป็น Pseudoallergy</p>'+
+   '<p>* <u>กรณีแพ้แบบ urticaria, asthma, angioedema, anaphylaxis แต่ไม่มีประวัติ asthma, ภูมิแพ้</u> อาจเป็น true or pseudoallergy<br>'+RM+' ควรหลีกเลี่ยงการใช้ NSAIDs ที่ยับยั้ง COX-I หากมีความจำเป็นต้องใช้ยา ควรเลี่ยงไปใช้กลุ่มอื่นหรือใช้ยา COX-II แทน</p>'+
+   '<p>* <u>กรณีแพ้แบบ SJS, TEN</u> : เป็น true allergy<br>'+RM+' ควรหลีกเลี่ยงยากลุ่ม NSAIDs และเลือกใช้ยาแก้ปวดกลุ่มอื่นแทน</p>',null,true)]);
+
+/* หน้า 2 · การจัดการผู้ป่วยที่มีประวัติแพ้ยากันชัก */
 const aedMild='อาการแพ้ไม่รุนแรง เช่น MP rash, Pruritus, fixed drug eruption, other';
 const aedSevere='อาการแพ้รุนแรง เช่น ผื่นแพ้แบบ SJS, TEN, DRESS, Anaphylaxis';
 const aedNonArom=N('ยังไม่มีข้อมูลเรื่องการแพ้ข้ามกันที่ชัดเจน จึงควรหลีกเลี่ยงการใช้ยาที่เคยมีประวัติแพ้ กรณีสั่งใช้ยาอื่นในกลุ่ม Non-Aromatic ring ควรสังเกตอาการหลังใช้ยาต่ออย่างใกล้ชิด');
 const aedRoot=Q('มีประวัติแพ้ยากันชัก',[
- H(lst('แพ้ยาในกลุ่ม <u>Aromatic ring</u>',['- Phenytoin (Dilantin®)','- Phenobarbital (Gardenal®)','- Lamotrigine (Lamictal®)','- Carbamazepine (Tegretol®)']),[
-  Q(aedMild,[N('หลีกเลี่ยงการใช้ยาที่เคยแพ้ หรือเลือกใช้ยาที่เคยใช้แล้วไม่แพ้')]),
-  Q(aedSevere,[N('<u>หลีกเลี่ยงการใช้ยาในกลุ่ม Aromatic ring</u> ให้ consult แพทย์เพื่อเปลี่ยนไปใช้กลุ่ม Non-Aromatic ring')])]),
- H(lst('แพ้ยาในกลุ่ม Non-Aromatic ring',['- Valproic acid (Depakine®)','- Gabapentin (Neurontin®)','- Benzodiazepines','- Topiramate (Topamax®)','- Levetiracetam (Keppra®)']),[
-  Q(aedMild,[aedNonArom]),Q(aedSevere,[aedNonArom])])]);
+ H(lst('แพ้ยาในกลุ่ม Aromatic ring',['- Phenytoin (Dilantin®)','- Phenobarbital (Gardenal®)','- Lamotrigine (Lamictal)','- Carbamazepine (Tegretol)']),[
+  Q(aedMild,[N('หลีกเลี่ยงการใช้ยาที่เคยแพ้ หรือเลือกใช้ยาที่เคยใช้แล้วไม่แพ้ หากจำเป็นต้องใช้ยาตัวอื่นในกลุ่ม Aromatic ring ควรสังเกตอาการหลังใช้ยาต่ออย่างใกล้ชิด หรือเปลี่ยนไปใช้กลุ่ม Non-Aromatic ring แทน')]),
+  Q(aedSevere,[N('หลีกเลี่ยงการใช้ยาในกลุ่ม Aromatic ring ให้ consult แพทย์เพื่อเปลี่ยนไปใช้ยาในกลุ่ม Non-Aromatic ring แทน และสังเกตอาการต่ออย่างใกล้ชิด')])]),
+ H(lst('แพ้ยาในกลุ่ม Non-Aromatic ring',['- Valproic acid (Depakine®)','- Gabapentin (Neurontin)','- Benzodiazepines ex. Diazepam, Midazolam, Clonazepam, Clorazepate, Lorazepam','- Topiramate (Topamax)','- Levetiracetam (Keppra)']),[
+  Q(aedMild,[aedNonArom]),
+  Q(aedSevere,[aedNonArom])])]);
 
-/* Sulfonamides */
-const sulfaRoot=Q('มีประวัติแพ้ Antibiotic-Sulfonamides',[
- Q('อาการแพ้แบบรุนแรง เช่น SJS, TEN, Anaphylaxis',[Q('Absolute contraindication <b><u>ห้ามใช้</u></b> ยาในกลุ่ม Antibiotic-Sulfonamides อีก',[N('หากมีการสั่งใช้ยาในกลุ่ม Antibiotic-Sulfonamides อีก ควร consult แพทย์ทุกครั้ง')])]),
- Q('แพ้แบบ urticaria, angioedema, bronchospasm, BP drop',[N('<u>หลีกเลี่ยง</u>การใช้ยาตัวอื่นในกลุ่ม Antibiotic-Sulfonamides หรือถ้าจำเป็นควรทำ desensitization')]),
- Q('แพ้แบบอื่น ๆ เช่น MP rash, Fixed drug eruption หรือไม่ทราบ',[N('<u>หลีกเลี่ยง</u>การใช้ยาที่แพ้ซ้ำ กรณีสั่งใช้ยาตัวอื่นในกลุ่มควร monitor อย่างใกล้ชิด')])]);
+/* หน้า 3 · การจัดการผู้ป่วยทีมีประวัติแพ้ยา Sulfonamides */
+const sulfaRoot=Q('มีประวัติแพ้ยา Antibiotic-Sulfonamides',[
+ Q('อาการแพ้แบบรุนแรง เช่น SJS, TEN, Anaphylaxis',[
+  Q('Absolute contraindication ห้ามใช้ ยาในกลุ่ม Antibiotic-Sulfonamides อีก',[
+   N('หากมีการสั่งใช้ยาในกลุ่ม Antibiotic-Sulfonamides อีก ควร consult แพทย์ทุกครั้ง')])]),
+ Q('แพ้แบบ urticaria, angioedema, bronchospasm, BP drop',[
+  N('หลีกเลี่ยงการใช้ยาตัวอื่นในกลุ่ม Antibiotic-Sulfonamides หรือถ้าจำเป็นไม่มียาทางเลือกให้ใช้ ควรทำ desensitization')]),
+ Q('แพ้แบบอื่น ๆ เช่น MP rash, Fixed drug eruption หรือไม่ทราบ',[
+  N('หลีกเลี่ยงการใช้ยาที่แพ้ซ้ำ หรือเปลี่ยนไปใช้ยาทางเลือกแทน กรณีสั่งใช้ยาตัวอื่นที่อยู่ในกลุ่ม Antibiotic-Sulfonamides ควร monitor อย่างใกล้ชิด')])]);
 
-/* Beta-lactam */
-const blNote='<u>หมายเหตุ</u> : ประวัติการใช้ยากลุ่ม Beta-lactam ควรพิจารณาระยะเวลาการใช้ร่วมด้วย เนื่องจากการได้รับยาในระยะเวลาสั้นๆ อาจยังไม่สามารถกระตุ้นระบบภูมิคุ้มกันของร่างกายให้ทำงานอย่างเต็มที่';
+/* หน้า 4-5 · Beta-lactam */
+const blNote='หมายเหตุ : ประวัติการใช้ยากลุ่ม Beta-lactam ควรพิจารณาระยะเวลาการใช้ยาร่วมด้วย เนื่องจากการได้รับยาในระยะเวลาสั้นๆ อาจยังไม่สามารถกระตุ้นระบบภูมิคุ้มกันของร่างกายให้ทำงานอย่างเต็มที่ ทำให้ผู้ป่วยยังไม่แสดงอาการแพ้ยาชนิดนั้น จึงอาจนำไปสู่การประเมินที่ผิดพลาดได้';
 const blNever=[
  Q('เคยใช้ยากลุ่ม Beta-lactam มาก่อน',[
-  Q('เป็นยาที่มี R-chain เหมือนกัน',[N(RM+'<br>เคยใช้ยา x ได้ น่าจะแพ้แบบ whole molecule อาจพิจารณาใช้ยา beta-lactam ชนิดอื่นได้')]),
-  Q('เป็นยาที่มี R-chain ต่างกัน',[N(RM+'<br>เคยใช้ยา x ได้ น่าจะแพ้แบบ whole molecule หรือ R-chain ควรหลีกเลี่ยงการใช้ยาที่มี R-chain เหมือนกัน (ระบุ)')])]),
+  Q('เป็นยาที่มี R-chainเหมือนกัน',[
+   N(RM+'<br>เคยใช้ยา x ได้ น่าจะแพ้แบบ hole moleculeอาจพิจารณา ใช้ยาbeta-lactamชนิดอื่นได้')]),
+  Q('เป็นยาที่มี R-chainต่างกัน',[
+   N(RM+'<br>เคยใช้ยา x ได้ น่าจะแพ้แบบ hole moleculeหรือ R-chain ควรหลีกเลี่ยงการใช้ยาที่มี R-chain เหมือนกัน (ระบุ)')])]),
  Q('ไม่เคยใช้ยากลุ่ม Beta-lactam มาก่อน',[
-  Q('อาจแพ้แบบ whole molecule, R-chain หรือ Beta-lactam ring',[
-   Q('แพ้แบบ SJS, TEN, Anaphylaxis',[R(RM+'<br>ไม่ทราบประวัติการใช้ยา Beta-lactam มาก่อน<br><b><u>ห้ามใช้ยาในกลุ่มนี้</u></b>')]),
-   Q('แพ้แบบ angioedema, urticaria, BP drop, bronchospasm',[N(RM+'<br>ไม่ทราบประวัติการใช้ยา Beta-lactam มาก่อน ควรหลีกเลี่ยง ถ้าจำเป็นควรทำ desensitization')]),
-   Q('แพ้แบบ MP rash หรือแบบอื่น ๆ',[N(RM+'<br>ไม่ทราบประวัติการใช้ยา Beta-lactam มาก่อน ควรหลีกเลี่ยงการใช้ยาที่มี R-chain เหมือนกัน (ระบุ)')])])])];
+  Q('อาจแพ้แบบ hole molecule, R-chainหรือ Beta-lactam ring',[
+   Q('แพ้แบบ SJS, TEN, Anaphylaxis',[
+    R(RM+'<br>ไม่ทราบประวัติการใช้ยา Beta-lactamมาก่อน<br><b>ห้ามใช้ยาในกลุ่มนี้</b>')]),
+   Q('แพ้แบบ angioedema, urticaria, BP drop, bronchospasm,',[
+    N(RM+'<br>ไม่ทราบประวัติการใช้ยา Beta-lactam มาก่อน ควรหลีกเลี่ยงการใช้ยากลุ่มนี้ ถ้าจำเป็นต้องใช้ควรทำการ desensitization')]),
+   Q('แพ้แบบ MP rash หรือแบบอื่น ๆ',[
+    N(RM+'<br>ไม่ทราบประวัติการใช้ยา Beta-lactamมาก่อน ควรหลีกเลี่ยงการใช้ยาที่มี R-chainเหมือนกัน (ระบุ)')])])])];
 
-const blHole=()=>Q('อาจแพ้แบบ whole molecule, R-chain หรือ Beta-lactam ring',[
- Q('แพ้แบบ SJS, TEN, Anaphylaxis',[R(RM+'<br>ไม่ทราบประวัติการใช้ยา Beta-lactam ข้ามกลุ่ม<br><b><u>ห้ามใช้ยาในกลุ่มนี้</u></b>')]),
- Q('แพ้แบบ Angioedema, urticaria, BP drop, bronchospasm',[N(RM+'<br>ไม่ทราบประวัติการใช้ยา Beta-lactam ข้ามกลุ่ม ควรหลีกเลี่ยง ถ้าจำเป็นควรทำ Desensitization')]),
- Q('แพ้แบบ MP rash หรือแบบอื่น ๆ',[N(RM+'<br>ไม่ทราบประวัติการใช้ยา Beta-lactam ข้ามกลุ่ม ควรหลีกเลี่ยงการใช้ยาที่มี R-chain เหมือนกัน (ระบุ)')])]);
+const blHole=()=>Q('อาจแพ้แบบ hole molecule, R-chain หรือ Beta-lactam ring',[
+ Q('แพ้แบบ SJS, TEN, Anaphylaxis',[
+  R(RM+'<br>ไม่ทราบประวัติการใช้ยา Beta-lactam ข้ามกลุ่ม<br><b>ห้ามใช้ยาในกลุ่มนี้</b>')]),
+ Q('แพ้แบบ Angioedema, urticaria, BP drop, bronchospasm,',[
+  N(RM+'<br>ไม่ทราบประวัติการใช้ยา Beta-lactam ข้ามกลุ่ม ควรหลีกเลี่ยงการใช้ยากลุ่มนี้ ถ้าจำเป็นต้องใช้ควรทำการ Desensitization')]),
+ Q('แพ้แบบ MP rash หรือแบบอื่น ๆ',[
+  N(RM+'<br>ไม่ทราบประวัติการใช้ยา Beta-lactam ข้ามกลุ่ม ควรหลีกเลี่ยงการใช้ยาที่มี R-chain เหมือนกัน (ระบุ)')])]);
 const blEver=[
- Q('<u>เคยแพ้</u>ยาที่มี R-chain <u>เหมือนกัน</u>',[
-  Q('เคยใช้ยาที่มี R-chain ต่างกันได้',[N(RM+'<br>เคยใช้ยา X ได้ น่าจะแพ้แบบ R-chain ควรหลีกเลี่ยงการใช้ยาที่มี R-chain เหมือนกัน (ระบุ)')]),
+ Q('เคยแพ้ยาที่มี R-chain เหมือนกัน',[
+  Q('เคยใช้ยาที่มี R-chain ต่างกันได้',[
+   N(RM+'<br>เคยใช้ยา X ได้ น่าจะแพ้แบบ R-chain ควรหลีกเลี่ยงการใช้ยาที่มี R-chain เหมือนกัน (ระบุ)')]),
   Q('ไม่เคยใช้ยาที่มี R-chain ต่างกัน',[blHole()])]),
- Q('<u>เคยแพ้</u>ยาที่มี R-chain <u>ต่างกัน</u>',[
-  Q('ไม่ทราบประวัติการใช้ Beta-lactam อื่น',[blHole()]),
-  Q('เคยใช้ยา Beta-lactam บางชนิดได้',[N(RM+'<br>เคยใช้ยา X ได้ อาจแพ้แบบ whole molecule หรือ R-chain ควรหลีกเลี่ยงการใช้ยาที่มี R-chain เหมือนกัน (ระบุ)')])])];
+ Q('เคยแพ้ยาที่มี R-chain ต่างกัน',[
+  Q('ไม่ทราบประวัติการใช้ยา Beta-lactam อื่น',[blHole()]),
+  Q('เคยใช้ยา Beta-lactam บางชนิดได้',[
+   N(RM+'<br>เคยใช้ยา X ได้ อาจแพ้แบบ hole molecule หรือ R-chain ควรหลีกเลี่ยงการใช้ยาที่มี R-chain เหมือนกัน (ระบุ)')])])];
 
-/* แนวทาง Anaphylaxis 2017 (หน้า 7-8) */
-const anaphLeft=R(lst('หน้า 7 · การจัดการฉุกเฉิน Anaphylaxis (2017)',[
- '1. ประเมิน Airway, Breathing, Circulation, ระดับความรู้สึกตัว',
- '2. <b>หยุดยาที่สงสัยทันที</b> และเรียกทีมช่วยเหลือ',
- '3. จัดท่านอนราบ ยกขาสูง (ห้ามให้ผู้ป่วยลุกยืน)'
-]),[
- R('<b>Adrenaline (Epinephrine) 1:1,000 (1 mg/mL)</b><br>ฉีดเข้ากล้ามเนื้อ (IM) ต้นขาด้านนอก<br>• ผู้ใหญ่: <b>0.3–0.5 mg</b> (0.3–0.5 mL)<br>• เด็ก: <b>0.01 mg/kg</b> (สูงสุด 0.3 mg)<br><i>ฉีดซ้ำได้ทุก 5–15 นาที ถ้าอาการไม่ดีขึ้น</i>',[
-  Q('ให้สารน้ำ NSS / RLS IV load (กรณี BP drop)<br>• ผู้ใหญ่: 500–1,000 mL · เด็ก: 20 mL/kg<br>• ให้ออกซิเจน high-flow ตามความจำเป็น',[
-   N('<b>ยาเสริม (Adjuncts):</b><br>• Antihistamine (CPM / H1-blocker)<br>• H2-blocker (ถ้าจำเป็น)<br>• Corticosteroid (ลด biphasic reaction)<br>• Bronchodilator (ถ้ามี bronchospasm)')])])]);
+/* หน้า 7-8 · แนวทางการรักษาภาวะ anaphylaxis เบื้องต้น (เป๊ะๆ ตามไฟล์ ไม่มีคำว่า หน้า 7-8) */
+const anaphFlow=Q('อาการที่สงสัยว่าเป็น anaphylaxis',[
+ Q('วินิจฉัยตามเกณฑ์ภาวะ anaphylaxis',[
+  Q('ประเมินอาการเบื้องต้น airway, breathing, circulation',[
+   R('ฉีด epinephrine (1:1000) 0.01 มล./กก. IM<br>ขนาดสูงสุด คือ 0.3 มล. (เด็ก) และ 0.5 มล. (ผู้ใหญ่)<br>และตามทีมฉุกเฉินของโรงพยาบาล',[
+    Q('ประเมินการตอบสนอง',[
+     N('<div class="bh">ดีขึ้น</div>• พิจารณาสังเกตอาการ “อย่างน้อย 4-8 ชม."<br>• “พิจารณารับตัวไว้รักษาในโรงพยาบาล" เมื่อมีข้อบ่งชี้<br>• ให้ยา antihistamine (± prednisolone) (รับประทานต่อที่บ้าน 3-5 วัน)<br>• ให้ความรู้เรื่องภาวะ anaphylaxis<br>• "สอนการใช้ epinephrine"<br>ส่งปรึกษาแพทย์ผู้เชี่ยวชาญเฉพาะทาง (หากทำได้)'),
+     R('<div class="bh">ไม่ดีขึ้น</div>พิจารณาให้:<br>H1 and H2 antihistamines<br>Corticosteroids<br>พิจารณาให้ตามความจำเป็น<br>• ออกซิเจน<br>• สารน้ำ<br>• Inhaled bronchodilators<br>• Glucagon / Atropine (กรณีผู้ป่วยได้ beta-blocker)<br>• Vasopressors<br>• ใส่ท่อหายใจ<br><br>กรณีที่มี Cardiopulmonary arrest:<br>• CPR<br>• Epinephrine ขนาดสูง, IV<br>• ให้สารน้ำอย่างรวดเร็ว<br>• Atropine (กรณี bradycardia หรือ asystole)<br>ย้ายเข้า ICU')])])])])]);
 
-const anaphRight=Q(lst('หน้า 8 · การติดตามและการดูแลต่อเนื่อง (2017)',[
- '<b>เฝ้าระวัง Biphasic Reaction</b>',
- 'สังเกตอาการอย่างน้อย <b>4–6 ชม.</b> (หรือ 24 ชม. ในรายรุนแรง)'
-]),[
- Q('ส่งตรวจทางห้องปฏิบัติการ (ถ้าทำได้)',[
-  N('Serum Tryptase ภายใน 1–3 ชม. หลังเกิดอาการ และเทียบค่า baseline')]),
- Q('การป้องกันและออกบัตรแพ้ยา',[
-  N('• บันทึกประวัติแพ้ยาและออกบัตรแพ้ยาอย่างชัดเจน<br>• แนะนำผู้ป่วยหลีกเลี่ยงยาและยาในกลุ่มที่แพ้ข้ามกัน<br>• พิจารณาส่งปรึกษาแพทย์เฉพาะทางด้านภูมิแพ้')])]);
+const anaphExtra=`
+<div class="pgrid">
+  <div class="pcard">
+    <h3>ข้อบ่งชี้ในการรับผู้ป่วยไว้รักษาในโรงพยาบาล</h3>
+    1. Severe หรือ protracted anaphylaxis<br>
+    • ได้รับ epinephrine > 1 dose<br>
+    • Hypotension/circulatory collapse<br>
+    • Hypoxemia<br>
+    • ไม่ตอบสนองต่อการรักษา<br>
+    2. มีประวัติ severe / protracted / biphasic anaphylaxis<br>
+    3. มีโรคอื่นร่วม (asthma, arrhythmia, ได้รับยา beta blocker)<br>
+    4. ไม่มีคนช่วยสังเกตอาการ หรือ บ้านอยู่ไกล
+  </div>
+  <div class="pcard">
+    <h3>เกณฑ์การส่งต่อ (Referral criteria)</h3>
+    1. สาเหตุหรือการวินิจฉัยไม่ชัดเจน<br>
+    2. ผู้ป่วยต้องการทราบรายละเอียดเชิงลึกเกี่ยวกับโรค<br>
+    3. เกิด anaphylaxis ซ้ำ<br>
+    4. สาเหตุเกิดจากการแพ้พิษแมลงตระกูล Hymenoptera ได้แก่ ผึ้ง ต่อ แตน และมดมีพิษ เพื่อพิจารณาทำ venom immunotherapy<br>
+    5. ผู้ป่วยที่มีอาการหนักมาก<br>
+    6. ภาวะ anaphylaxis สัมพันธ์กับการออกกำลังกาย และ/หรือ อาหารที่รับประทาน<br>
+    7. เกิดอาการขณะทำงานหรือสงสัยว่ามีสาเหตุจากสารที่สัมผัสขณะทำงาน
+  </div>
+  <div class="pcard">
+    <h3>แนวทางการป้องกันการเป็นซ้ำ (Prevention)</h3>
+    • ให้ความรู้เกี่ยวกับภาวะ anaphylaxis<br>
+    • ให้หลีกเลี่ยงสิ่งที่ผู้ป่วยแพ้ (ถ้ามี) อย่างเคร่งครัด<br>
+    • สอนการปฏิบัติตัวแก่ผู้ป่วย เมื่อเกิดอาการ anaphylaxis<br>
+    • ให้บัตรประจำตัวผู้ป่วยที่บอกถึงโรคและการรักษาเบื้องต้น<br>
+    • ให้ผู้ป่วยพกยาฉีด epinephrine ติดตัวตลอดเวลา (พร้อมสาธิตวิธีใช้ที่ถูกต้อง)
+  </div>
+  <div class="pcard">
+    <h3>สาเหตุของภาวะ anaphylaxis</h3>
+    <b>1. Immunologic mechanisms ชนิด IgE-dependent</b><br>
+    • อาหาร ได้แก่ อาหารทะเล ปลา นม ไข่ และแป้งสาลี<br>
+    • ยาปฏิชีวนะ ได้แก่ beta-lactams (penicillin, cephalosporin), sulfonamides, quinolones และ macrolides<br>
+    • แมลง ได้แก่ Hymenoptera (ต่อหัวเสือ แตน ผึ้ง และกลุ่มมดมีพิษ)<br>
+    • สารก่อภูมิแพ้ในอากาศ (aeroallergens) จากสัตว์เลี้ยงหรือละอองเกสรหญ้า<br>
+    • สารก่อภูมิแพ้จากการประกอบอาชีพ (occupational allergens)<br>
+    • Radiocontrast media<br>
+    • อื่น ๆ ได้แก่ ยางธรรมชาติ น้ำอสุจิ และอาหารจำพวกแป้งที่ปนเปื้อนไรฝุ่น (ในผู้ป่วยบางรายที่แพ้ไรฝุ่น)<br>
+    <b>2. Immunologic mechanisms ชนิด IgE-independent</b><br>
+    • ยาในกลุ่ม non-steroidal anti-inflammatory drugs (NSAIDs)<br>
+    • Radiocontrast media<br>
+    • Monoclonal antibodies<br>
+    • อื่น ๆ เช่น protamine, immunoglobulin, albumin และ dextrans<br>
+    <b>3. Non-immunologic mechanisms</b><br>
+    • ได้แก่ ethanol, ยา opioids และปัจจัยทางกายภาพ (การออกกำลังกาย ความร้อน ความเย็นและแสงแดด)<br>
+    <b>4. Idiopathic anaphylaxis</b><br>
+    • ไม่พบสาเหตุ (ร้อยละ 8-60)
+  </div>
+</div>
+<div class="pcard" style="margin-top:16px">
+  <h3>เกณฑ์การวินิจฉัยภาวะ anaphylaxis โดยใช้อาการและอาการแสดง (เมื่อมีอาการเข้าเกณฑ์ 1 ใน 3 ข้อ)</h3>
+  <b>1. อาการที่เกิดขึ้นเฉียบพลัน (เป็นนาทีหรือหลายชั่วโมง) ของระบบผิวหนังหรือเยื่อบุ</b> เช่น ลมพิษ ผื่นแดง คัน อาการบวมของปาก ลิ้น และเพดานอ่อน ร่วมกับอาการในระบบอย่างน้อยหนึ่งอาการ ดังต่อไปนี้<br>
+  &nbsp;&nbsp;1.1 อาการทางระบบทางเดินหายใจ เช่น คัดจมูก น้ำมูกไหล เสียงแหบ หอบเหนื่อย wheeze stridor หรือสมรรถภาพปอดลดลง เช่น peak expiratory flow (PEF) ลดลง หรือระดับออกซิเจนในหลอดเลือดลดลง เป็นต้น<br>
+  &nbsp;&nbsp;1.2 ความดันโลหิตลดลงหรือการทำงานของระบบต่าง ๆ ล้มเหลว เช่น กล้ามเนื้ออ่อนแรง เป็นลม อุจจาระหรือปัสสาวะราด เป็นต้น<br>
+  <b>2. มีอาการเกิดขึ้นเฉียบพลัน (เป็นนาทีหรือหลายชั่วโมง) ตามระบบ ≥ 2 ข้อ ดังต่อไปนี้ หลังสัมผัสกับ “สารที่น่าจะเป็นสารก่อภูมิแพ้”</b><br>
+  &nbsp;&nbsp;2.1 อาการทางระบบผิวหนังหรือเยื่อบุ เช่น ลมพิษทั่วตัว ผื่นแดง คัน อาการบวมของปากลิ้นและเพดานอ่อน เป็นต้น<br>
+  &nbsp;&nbsp;2.2 มีอาการของระบบทางเดินหายใจ เช่น คัดจมูก น้ำมูกไหล เสียงแหบ หอบเหนื่อย wheeze stridor PEF ลดลง หรือ ระดับออกซิเจนในเลือดลดลง เป็นต้น<br>
+  &nbsp;&nbsp;2.3 ความดันโลหิตลดลงหรือมีการทำงานของระบบต่าง ๆ ล้มเหลว เช่น กล้ามเนื้ออ่อนแรง เป็นลม อุจจาระหรือปัสสาวะราด เป็นต้น<br>
+  &nbsp;&nbsp;2.4 มีอาการของระบบทางเดินอาหาร เช่น ปวดท้อง คลื่นไส้ อาเจียน เป็นต้น<br>
+  <b>3. ความดันโลหิตลดลงเฉียบพลัน (เป็นนาทีหรือหลายชั่วโมง) หลังสัมผัสกับ "สารที่ผู้ป่วยทราบว่าแพ้มาก่อน"</b><br>
+  &nbsp;&nbsp;3.1 เด็ก: ค่าความดัน systolic ที่ต่ำกว่าความดันปกติตามอายุ หรือลดลงมากกว่าร้อยละ 30 ของความดัน systolic เดิม*<br>
+  &nbsp;&nbsp;3.2 ผู้ใหญ่: ความดัน systolic ที่น้อยกว่า 90 mmHg หรือลดลงมากกว่าร้อยละ 30<br>
+  <small>* ความดัน systolic ที่ต่ำในเด็ก คือ &lt; 70 mmHg ในเด็กอายุ 1 เดือน-1 ปี | &lt; 70 mmHg + (2 x อายุ) ในเด็กอายุ 1-10 ปี | &lt; 90 mmHg ในเด็กอายุ 11-17 ปี</small>
+</div>
+<div class="pnote">จัดพิมพ์โดย สมาคมโรคภูมิแพ้ โรคหืด และวิทยาภูมิคุ้มกันแห่งประเทศไทย โดย คณะทำงานเพื่อการรักษาและป้องกันการแพ้ชนิดรุนแรงแห่งประเทศไทย</div>
+`;
 
 const PAGES=[
- {id:'nsaid',k:'#e05a2b',name:'NSAIDs',sub:'บัตรแพ้ยาแก้ปวด',title:'แนวทางการออกบัตรแพ้ยาแก้ปวด NSAIDs',roots:[nsaidLeft,nsaidMid,nsaidRight]},
+ {id:'nsaid',k:'#e05a2b',name:'NSAIDs',sub:'บัตรแพ้ยาแก้ปวด',title:'แนวทางการออกบัตรแพ้ยาแก้ปวด NSAIDS',roots:[nsaidLeft,nsaidMid,nsaidRight]},
  {id:'aed',k:'#7b3fe4',name:'ยากันชัก',sub:'ประวัติแพ้ยากันชัก',title:'การจัดการผู้ป่วยที่มีประวัติแพ้ยากันชัก',roots:[aedRoot]},
- {id:'sulfa',k:'#0a5cff',name:'Sulfonamides',sub:'ประวัติแพ้ยา Sulfonamides',title:'การจัดการผู้ป่วยที่มีประวัติแพ้ยา Sulfonamides',roots:[sulfaRoot],
-  note:'<u>หมายเหตุ</u> : กรณีที่มีการสั่งยากลุ่ม Non-antibiotic Sulfonamides ควรเฝ้าระวังการแพ้อย่างใกล้ชิด โดยเฉพาะในรายที่แพ้รุนแรง'},
- {id:'bl1',k:'#00a05a',name:'Beta-lactam',subHtml:'<span class="tag-never">กรณีไม่เคยแพ้มาก่อน</span>',title:'แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam <span class="tag-never" style="font-size:22px;vertical-align:middle">กรณีไม่เคยแพ้มาก่อน</span>',roots:blNever,note:blNote},
- {id:'bl2',k:'#e6261f',name:'Beta-lactam',subHtml:'<span class="tag-ever">กรณีเคยแพ้มาก่อน</span>',title:'แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam <span class="tag-ever" style="font-size:22px;vertical-align:middle">กรณีเคยแพ้มาก่อน</span>',roots:blEver,note:blNote},
- {id:'anaph',k:'#c2185b',name:'Anaphylaxis 2017',sub:'แนวทางหน้า 7–8',title:'แนวทางการดูแลรักษา Anaphylaxis 2017 (หน้า 7–8)',roots:[anaphLeft,anaphRight],
-  note:'<u>หมายเหตุ</u> : หากต้องการปรับคำและกล่องข้อมูลให้ตรงตามรูปหน้า 7–8 ของไฟล์ต้นฉบับทุกบรรทัด สามารถส่งรูปหน้า 7–8 มาให้เติมได้เลยครับ'},
- {id:'xr',k:'#141821',name:'ตารางแพ้ข้าม',sub:'ยากลุ่มต่างๆ ที่แพ้ข้ามกันได้',table:true,title:'ยาในกลุ่มต่างๆ ต่อไปนี้มีโอกาสแพ้ข้ามกันได้ ควรหลีกเลี่ยงการใช้ยาที่มีสูตรโครงสร้างในกลุ่มเดียวกันหรือใกล้เคียงกัน'}];
+ {id:'sulfa',k:'#0a5cff',name:'Sulfonamides',sub:'ประวัติแพ้ยา Sulfonamides',title:'การจัดการผู้ป่วยทีมีประวัติแพ้ยา Sulfonamides',roots:[sulfaRoot],
+  note:'หมายเหตุ : กรณีที่มีการสั่งยากลุ่ม Non-antibiotic Sulfonamides ถึงแม้จะมีรายงานการแพ้ข้ามกลุ่มกันได้น้อย แต่หากมีความจำเป็นต้องใช้ยา ก็ควรเฝ้าระวังการแพ้ต่ออย่างใกล้ชิด โดยเฉพาะในรายที่แพ้ยาที่มีอาการรุนแรง เช่น SJS, TEN, Anaphylaxis'},
+ {id:'bl1',k:'#00a05a',name:'Beta-lactam',subHtml:'<span class="tag-never">กรณีไม่เคยแพ้มาก่อน</span>',title:'แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam- <span class="tag-never" style="font-size:24px;vertical-align:middle">[กรณีไม่เคยแพ้ยากลุ่ม beta-lactam มาก่อน]</span>',roots:blNever,note:blNote},
+ {id:'bl2',k:'#e6261f',name:'Beta-lactam',subHtml:'<span class="tag-ever">กรณีเคยแพ้มาก่อน</span>',title:'แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam -- <span class="tag-ever" style="font-size:24px;vertical-align:middle">[กรณีเคยแพ้ยากลุ่ม Beta-lactam มาก่อน]</span>',roots:blEver,note:blNote},
+ {id:'anaph',k:'#c2185b',name:'Anaphylaxis 2017',sub:'แนวทางการรักษาภาวะ anaphylaxis เบื้องต้น',title:'แนวทางการดูแลรักษา Anaphylaxis 2017',roots:[anaphFlow],extra:anaphExtra},
+ {id:'xr',k:'#141821',name:'ตารางแพ้ข้าม',sub:'ยากลุ่มต่างๆ ที่แพ้ข้ามกันได้',table:true,title:'ยาในกลุ่มต่าง ๆ ต่อไปนี้มีโอกาสแพ้ข้ามกันได้ ควรหลีกเลี่ยงการใช้ยาที่มีสูตรโครงสร้างในกลุ่มเดียวกันหรือใกล้เคียงกัน'}];
 
+/* หน้า 6 · ตารางแพ้ข้าม */
 const XR=[
- {g:['β-lactam',13,'#00a05a'],s:['Penicillin & Cephalosporin',11],x:['R1 เหมือนกัน<br>ตรงตำแหน่งที่ 7',4],d:'Penicillin G, Cefoxitin, Cephalothin, Cephaloridine'},
- {d:'Ampicillin, Ampicillin+Sulbactam (Unasyn®, Sulbacin®), Cefaclor, Amoxycillin, Amoxicillin+clavulanic acid (Augmentin®), Cephalexin (Toflex®), Cephradine, Cefprozil, Cefatrizine, Cefadroxil'},
- {d:'Cefotaxime (Claforan®), Ceftriaxone, Cefepime, Cefpirome, Ceftizoxime, Cefpodoxime, Cefetamet, Cefteram'},
- {d:'Ceftazidime (Fortum®), Aztreonam'},
- {x:['R2 เหมือนกัน<br>ตรงตำแหน่งที่ 3',7],d:'Cephalexin (Toflex®), Cefadroxil, Cephradine'},
- {d:'Cefoperazone+Sulbactam (Salbactam®), Cefamandole, Cefotetan, Cefmetazole'},
- {d:'Cefotaxime (Claforan®),Cephalothin, Cephapirin'},
- {d:'Ceftazidime (Fortum®), Cefsulodin'},
+ {g:['B-lactam',13,'#00a05a'],s:['Penicillin & Cephalosporin',11],x:['R1 เหมือนกัน<br>ตรงตำแหน่งที่ 7',4],d:'Penicillin G, Cefoxitin, Cephalothin, Cephaloridine'},
+ {d:'Ampicillin, Ampicillin+Sulbactam (Unasyn, Sulbacin), Cefaclor, Amoxycillin, Amoxicillin+clavulanic acid (Augmentin®), Cephalexin (Toflex®), Cephradine, Cefprozil, Cefatrizine, Cefadroxil'},
+ {d:'Cefotaxime (Claforan), Ceftriaxone, Cefepime, Cefpirome, Ceftizoxime, Cefpodoxime, Cefetamet, Cefteram'},
+ {d:'Ceftazidime (Fortum), Aztreonam'},
+ {x:['R2 เหมือนกัน<br>ตรงตำแหน่งที่ 3',7],d:'Cephalexin (Toflex), Cefadroxil, Cephradine'},
+ {d:'Cefoperazone+Sulbactam (Salbactam), Cefamandole, Cefotetan, Cefmetazole'},
+ {d:'Cefotaxime (Claforan®), Cephalothin, Cephapirin'},
+ {d:'Ceftazidime (Fortum), Cefsulodin'},
  {d:'Cefuroxime, Cefoxitin'},
- {d:'Cefixime (Cefspan®), Cefdinir (Omnicef®)'},
+ {d:'Cefixime (Cefspan), Cefdinir (Omnicef)'},
  {d:'Ceftibuten, Ceftizoxime'},
- {s:['Carbapenems',1,2],d:'Imipenem+Cilastin (Tienam®), Meropenem, Ertapenem (Invenz®), Doripenem'},
+ {s:['Carbapenems',1,2],d:'Imipenem+Cilastin (Tienam), Meropenem, Ertapenem (Invenz), Doripenem'},
  {s:['Monobactams',1,2],d:'Aztreonam'},
- {g:['NSAIDs',6,'#e05a2b'],s:['Salicylic acids',1,2],d:'Aspirin, Salicylate, 5-Aminosalicylate (5-AS)'},
- {s:['Acetic acids',1,2],d:'Indomethacin, Sulindac (Clinoril®), Ketorolac (Ketolac®), Diclofenac'},
+ {g:['NSAIDS',6,'#e05a2b'],s:['Salicylic acids',1,2],d:'Aspirin, Salicylate, 5-Aminosalicylate (5-AS)'},
+ {s:['Acetic acids',1,2],d:'Indomethacin, Sulindac (Clinoril), Ketorolac (Ketolac), Diclofenac'},
  {s:['Propionic acids',1,2],d:'Ibuprofen, Naproxen, Ketoprofen, Nabumetone'},
- {s:['Oxicams',1,2],d:'Piroxicam, Meloxicam (Mobic®), Tenoxicam'},
- {s:['Fenamates',1,2],d:'Mefenamic acid (Ponstan®), Floctafenine (Idarac®)'},
- {s:['Coxib',1,2],d:'Celecoxib (Celebrex®), Etoricoxib (Arcoxia®), Parecoxib (Dynastat®), Nimesulide, Rofecoxib, Valdecoxib, Lumiracoxib'},
- {g:['Anticonvulsant',3,'#7b3fe4'],s:['Aromatic ring',1,2],d:'Phenytoin (Dilantin®), Phenobarbital, Carbamazepine, Lamotrigine (Lamictal®)'},
- {s:['Non-Aromatic ring',1,2],d:'Valproic acid (Depakine®), Gabapentin (Neurontin®), Topiramate (Topamax®), Levetiracetam (Keppra®)'},
- {s:['Benzodiazepines',1,2],d:'Diazepam (Valium®), Midazolam (Dormicum®), Clonazepam, Lorazepam, Clorazepate (Tranxene®)'},
- {g:['Sulfonamides',3,'#0a5cff'],s:['Antibiotic Sulfonamides',1,2],d:'Sulfamethoxazole+Trimetoprim (Bactrim®), Dapsone, Sulfadiazine'},
- {s:['Non- Antibiotic Sulfonamides',1,2],d:'Acetazolamide (Diamox®), Indapamide (Natrilix®), Furosemide (Lasix®), Probenecid, Hydrochlorothiazide (HCTZ), Glimepiride, Gliclazide, Glibenclamide, Glipizide, Celecoxib, Parecoxib, Topiramate, Sulfasalazine, Tamsulosin'},
+ {s:['Oxicams',1,2],d:'Piroxicam, Meloxicam (Mobic), Tenoxicam'},
+ {s:['Fenamates',1,2],d:'Mefenamic acid (Ponstan), Floctafenine (Idarac)'},
+ {s:['Coxib',1,2],d:'Celecoxib (Celebrex®), Etoricoxib (Arcoxia), Parecoxib (Dynastat), Nimesulide, Rofecoxib, Valdecoxib, Lumiracoxib'},
+ {g:['Anticonvulsant',3,'#7b3fe4'],s:['Aromatic ring',1,2],d:'Phenytoin (Dilantin), Phenobarbital, Carbamazepine, Lamotrigine (Lamictal)'},
+ {s:['NonAromatic -ring',1,2],d:'Valproic acid (Depakine®), Gabapentin (Neurontin), Topiramate (Topamax), Levetiracetam (Keppra)'},
+ {s:['Benzodiazepines',1,2],d:'Diazepam (Valium), Midazolam (Dormicum), Clonazepam, Lorazepam, Clorazepate (Tranxene)'},
+ {g:['Sulfonamides',3,'#0a5cff'],s:['Antibiotic Sulfonamides',1,2],d:'Sulfamethoxazole+Trimetoprim (Bactrim), Dapsone, Sulfadiazine'},
+ {s:['Non-Antibiotic Sulfonamides',1,2],d:'Acetazolamide (Diamox), Indapamide (Natrilix), Furosemide (Lasix), Probenecid, Hydrochlorothiazide (HCTZ, Moduretic), Glimepiride (Amaryl), Gliclazide (Diamicron®), Glibenclamide (Daonil), Glipizide (Minidiab), Sufapyridine (Salazopyrin EN), Sumatriptan, Celecoxib (Celebrex), Parecoxib (Dynastat), Topiramate (Topamax®), Sulfasalazine (Salazine), Tamsulosin (Hanal Ocas)'},
  {s:['Antiretroviral Sulfonamides',1,2],d:'Amprenavir, Darunavir'},
- {g:['Fluoroquinolones',1,'#c2185b'],s:['',1,2],d:'Norfloxacin, Ciprofloxacin, Levofloxacin (Cravit®), Moxifloxacin (Avelox®), Ofloxacin, Gatifloxacin, Sitafloxacin'},
- {g:['Corticosteroids',5,'#ef6c00'],s:['Group A'],x:['Cross A & D2',1],d:'Fluorometholone, Methylprednisolone acetate, Prednisolone, Hydrocortisone acetate'},
- {s:['Group B'],x:['Cross B & D1 & D2',1],d:'Budesonide, Triamcinolone acetonide'},
+ {g:['Fluoroquinolones',1,'#c2185b'],s:['',1,2],d:'Norfloxacin, Ciprofloxacin, Levofloxacin (Cravit), Moxifloxacin (Avelox), Ofloxacin, Gatifloxacin (Zymar), Gamifloxacin, Sitafloxacin (Gracevit)'},
+ {g:['Corticosteroids',5,'#ef6c00'],s:['Group A'],x:['Cross A & D2',1],d:'Fluorometholone (Flu-oph), Methylprednisolone acetate (Solu-Medrol), Prednisolone, Hydrocortisone acetate'},
+ {s:['Group B'],x:['Cross B & D1 & D2',1],d:'Budesonide (Budecort, Rhinocort, Symbicort®, Pulmicort®)<br>Triamcinolone acetonide (Kanolone, Kenalog)'},
  {s:['Group C'],x:['Cross C',1],d:'Betamethasone, Dexamethasone'},
- {s:['Group D1'],x:['Cross B & D1',1],d:'Beclomethasone dipropionate, Mometasone furoate, Betamethasone dipropionate, Clobetasol propionate, Fluticasone propionate'},
+ {s:['Group D1'],x:['Cross B & D1',1],d:'Beclomethasone dipropionate (Beconase), Mometasonefuroate (Nasonex®, Elomet), Betamethasone dipropionate, Clobetasol propionate (Dermovate®), Fluticasone propionate (Flixotide, Seretide®, Flixonase)'},
  {s:['Group D2'],x:['Cross A & B & D2',1],d:'Hydrocortisone aceponate, Hydrocortisone 17-butyrate, Methylprednisolone aceponate'}];
 const XFOOT='งานติดตามอาการไม่พึงประสงค์จากการใช้ยา กลุ่มงานเภสัชกรรม โรงพยาบาลมหาสารคาม';
 
@@ -746,6 +627,7 @@ function pRenderProt(){
  }else{
   h+=`<div class="tw"><div class="forest">${p.roots.map(r=>`<ul class="tr">${tree(r,true)}</ul>`).join('')}</div>`;
   if(p.note)h+=`<div class="pnote">${p.note}</div>`;
+  if(p.extra)h+=p.extra;
   h+='</div>'}
  g$('pbody').innerHTML=h;fitTrees();
  const q=g$('xq');if(q){q.addEventListener('input',e=>{xq=e.target.value.trim();const pos=e.target.selectionStart;pRenderProt();const q2=g$('xq');q2.focus();q2.setSelectionRange(pos,pos)})}}
