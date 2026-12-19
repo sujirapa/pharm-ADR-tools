@@ -4,51 +4,51 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ADR Workbench · ประเมิน ADR + Timeline</title>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@700;800&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#eef1f5,#0b0e13);--panel:light-dark(#fff,#151a21);--ink:light-dark(#141821,#eef1f5);--mute:light-dark(#5d6673,#98a2ae);--line:light-dark(#e2e6eb,#262d37);--soft:light-dark(#f4f6f9,#1c222b);--red:#e6261f;--blue:#0a5cff;--amber:#f5a400;--green:#00a05a;--gray:#7a8594}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "TH SarabunPSK","Sarabun",system-ui,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-.f{font-family:Figtree,"IBM Plex Sans Thai",sans-serif;font-weight:800}
+.f{font-family:"TH SarabunPSK","Sarabun",sans-serif;font-weight:700}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 .top{position:sticky;top:0;z-index:5;background:#141821;color:#fff;border-bottom:4px solid var(--blue)}
 .top>div{max-width:1240px;margin:auto;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.top h1{margin:0;font-size:20px;line-height:1.1}
-.top h1 small{display:block;font:500 12px "IBM Plex Sans Thai",system-ui,sans-serif;color:#aab4c0}
+.top h1{margin:0;font-size:26px;line-height:1.1}
+.top h1 small{display:block;font:400 15px "TH SarabunPSK","Sarabun",sans-serif;color:#aab4c0}
 .tabs{display:flex;gap:4px;background:#262c37;padding:4px;border-radius:10px;margin-left:auto;flex-wrap:wrap}
-.tabs a{color:#cfd6df;text-decoration:none;padding:8px 12px;border-radius:7px;font-weight:600;font-size:14px;min-height:40px;display:flex;align-items:center}
+.tabs a{color:#cfd6df;text-decoration:none;padding:6px 12px;border-radius:7px;font-weight:600;font-size:17px;min-height:38px;display:flex;align-items:center}
 .tabs a[aria-current]{background:#fff;color:#141821}
 
 .wrap{max-width:1240px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
 @media(max-width:960px){.wrap{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--panel);border-radius:12px;margin-bottom:12px;overflow:hidden;border:1px solid var(--line)}
-.card>h2{margin:0;padding:11px 14px;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:color-mix(in srgb,var(--c,var(--blue)) 13%,var(--panel));border-bottom:2px solid color-mix(in srgb,var(--c,var(--blue)) 45%,transparent);color:var(--ink)}
-.card>h2::before{content:"";width:26px;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--c,var(--blue)) 50%,#fff 50%);border:2px solid var(--c,var(--blue));transform:rotate(-35deg);margin-right:2px;flex:none}
-.card>h2 .req{font:600 11px "IBM Plex Sans Thai",system-ui,sans-serif;background:var(--red);color:#fff;border-radius:20px;padding:2px 8px}
-.card>h2 .hint{font:500 12px "IBM Plex Sans Thai",system-ui,sans-serif;color:var(--ink);opacity:.7;margin-left:auto;background:var(--panel);border-radius:20px;padding:2px 10px}
-.card.solid>h2{background:var(--blue);color:#fff;border-bottom:0;font-size:17px;padding:13px 14px}
+.card>h2{margin:0;padding:10px 14px;font-size:20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:color-mix(in srgb,var(--c,var(--blue)) 13%,var(--panel));border-bottom:2px solid color-mix(in srgb,var(--c,var(--blue)) 45%,transparent);color:var(--ink)}
+.card>h2::before{content:"";width:24px;height:11px;border-radius:6px;background:linear-gradient(90deg,var(--c,var(--blue)) 50%,#fff 50%);border:2px solid var(--c,var(--blue));transform:rotate(-35deg);margin-right:2px;flex:none}
+.card>h2 .req{font:600 13px "TH SarabunPSK","Sarabun",sans-serif;background:var(--red);color:#fff;border-radius:20px;padding:1px 8px}
+.card>h2 .hint{font:500 14px "TH SarabunPSK","Sarabun",sans-serif;color:var(--ink);opacity:.75;margin-left:auto;background:var(--panel);border-radius:20px;padding:1px 10px}
+.card.solid>h2{background:var(--blue);color:#fff;border-bottom:0;font-size:21px;padding:11px 14px}
 .card.solid>h2::before{background:linear-gradient(90deg,#fff 50%,#8fb4ff 50%);border-color:#fff}
 .card.solid{border-color:var(--blue)}
 .q{display:grid;grid-template-columns:26px minmax(0,1fr) auto 34px;gap:8px;align-items:center;padding:8px 14px;border-top:1px solid var(--line)}
 .q:first-of-type{border-top:0}
 .q:hover{background:color-mix(in srgb,var(--c,var(--blue)) 5%,var(--panel))}
-.q .n{font:800 13px Figtree,system-ui,sans-serif;color:#fff;background:var(--c,var(--blue));border-radius:50%;width:24px;height:24px;display:grid;place-items:center}
+.q .n{font:700 15px "TH SarabunPSK","Sarabun",sans-serif;color:#fff;background:var(--c,var(--blue));border-radius:50%;width:24px;height:24px;display:grid;place-items:center}
 .q .n:empty{background:none}
-.q .t{font-size:14px}
-.q .p{font:800 15px Figtree,system-ui,sans-serif;text-align:right;color:var(--c,var(--blue))}
+.q .t{font-size:16.5px}
+.q .p{font:700 17px "TH SarabunPSK","Sarabun",sans-serif;text-align:right;color:var(--c,var(--blue))}
 @media(max-width:700px){.q{grid-template-columns:24px minmax(0,1fr) 30px}.q .seg{grid-column:2/4;grid-row:2}.q .p{grid-row:1;grid-column:3}}
 .seg{display:inline-flex;gap:6px;flex-wrap:wrap}
 .seg input{position:absolute;opacity:0;pointer-events:none}
-.seg label{min-height:36px;padding:6px 14px;display:flex;align-items:center;gap:5px;font-size:13.5px;font-weight:500;border-radius:20px;cursor:pointer;user-select:none;white-space:nowrap;border:1.5px solid color-mix(in srgb,var(--k) 35%,transparent);background:color-mix(in srgb,var(--k) 8%,var(--panel));color:color-mix(in srgb,var(--k) 75%,var(--ink));transition:background .15s,transform .1s}
+.seg label{min-height:34px;padding:4px 13px;display:flex;align-items:center;gap:5px;font-size:16px;font-weight:600;border-radius:20px;cursor:pointer;user-select:none;white-space:nowrap;border:1.5px solid color-mix(in srgb,var(--k) 35%,transparent);background:color-mix(in srgb,var(--k) 8%,var(--panel));color:color-mix(in srgb,var(--k) 75%,var(--ink));transition:background .15s,transform .1s}
 .seg label:hover{background:color-mix(in srgb,var(--k) 18%,var(--panel))}
 .seg label:active{transform:scale(.97)}
-.seg label small{font-size:12px;opacity:.75}
+.seg label small{font-size:14px;opacity:.8}
 .seg label{--k:var(--c,var(--blue))}
 .seg label:nth-of-type(1){--k:var(--green)}
 .seg label:nth-of-type(2){--k:#e05a2b}
@@ -61,108 +61,107 @@ button{cursor:pointer}
 .seg input:checked+label small{opacity:.9}
 .seg input:focus-visible+label{outline:3px solid var(--amber);outline-offset:2px}
 .sum{display:flex;align-items:center;gap:10px;padding:9px 14px;background:var(--soft);border-top:2px solid var(--line);flex-wrap:wrap}
-.sum b{font-size:13px}
-.sum .why{font-size:12.5px;color:var(--mute);flex:1 1 180px}
-.badge{font:800 14px Figtree,"IBM Plex Sans Thai",system-ui,sans-serif;padding:5px 12px;border-radius:7px;background:transparent;border:1.5px dashed var(--line);color:var(--mute);white-space:nowrap}
+.sum b{font-size:16px}
+.sum .why{font-size:15px;color:var(--mute);flex:1 1 180px}
+.badge{font:700 16px "TH SarabunPSK","Sarabun",sans-serif;padding:4px 12px;border-radius:7px;background:transparent;border:1.5px dashed var(--line);color:var(--mute);white-space:nowrap}
 .badge.red{background:var(--red);border:1.5px solid var(--red);color:#fff}.badge.amber{background:var(--amber);border:1.5px solid var(--amber);color:#141821}.badge.blue{background:var(--blue);border:1.5px solid var(--blue);color:#fff}.badge.green{background:var(--green);border:1.5px solid var(--green);color:#fff}.badge.gray{background:var(--gray);border:1.5px solid var(--gray);color:#fff}
-.tx{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:16px}
+.tx{width:100%;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:17px}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
-.minibtn{min-height:36px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:13px}
+.minibtn{min-height:36px;padding:4px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:15.5px;font-weight:600}
 .tools{display:flex;gap:8px;flex-wrap:wrap;padding:8px 14px;border-top:1px solid var(--line)}
 
 aside{position:sticky;top:76px}
 @media(max-width:960px){aside{position:static}}
 .panel{background:var(--panel);border-radius:12px;border:1px solid var(--line);overflow:hidden}
-.panel h3{margin:0;padding:12px 14px;font-size:15px;background:#141821;color:#fff}
-.ov{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:12px 14px;align-items:center;font-size:13.5px}
+.panel h3{margin:0;padding:10px 14px;font-size:19px;background:#141821;color:#fff}
+.ov{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:12px 14px;align-items:center;font-size:16px}
 .big{display:flex;align-items:baseline;gap:10px;padding:14px;border-bottom:1px solid var(--line)}
-.big span:first-child{font:800 46px/1 Figtree,system-ui,sans-serif}
-.steps{margin:0;padding:10px 14px 0 32px;font-size:13px;color:var(--mute)}
-.copy{display:block;width:calc(100% - 28px);margin:12px 14px;min-height:50px;border:0;border-radius:10px;background:var(--blue);color:#fff;font:700 16px "IBM Plex Sans Thai",system-ui,sans-serif}
+.big span:first-child{font:700 48px/1 "TH SarabunPSK","Sarabun",sans-serif}
+.steps{margin:0;padding:10px 14px 0 32px;font-size:15px;color:var(--mute)}
+.copy{display:block;width:calc(100% - 28px);margin:12px 14px;min-height:46px;border:0;border-radius:10px;background:var(--blue);color:#fff;font:700 18px "TH SarabunPSK","Sarabun",sans-serif}
 .copy.ok{background:var(--green)}
-#warn{margin:0 14px 10px;padding-left:18px;color:var(--red);font-size:12.5px}
+#warn{margin:0 14px 10px;padding-left:18px;color:var(--red);font-size:15px}
 details{border-top:1px solid var(--line)}
-summary{padding:10px 14px;cursor:pointer;font-size:13px;color:var(--mute)}
-#out{display:block;width:calc(100% - 28px);margin:0 14px 14px;min-height:240px;font:12px/1.45 "IBM Plex Sans Thai",monospace;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);resize:vertical}
+summary{padding:10px 14px;cursor:pointer;font-size:15.5px;color:var(--mute)}
+#out{display:block;width:calc(100% - 28px);margin:0 14px 14px;min-height:240px;font:14px/1.4 "TH SarabunPSK","Sarabun",monospace;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);resize:vertical}
 
 .tl{max-width:1240px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:16px;align-items:start}
 @media(max-width:960px){.tl{grid-template-columns:minmax(0,1fr)}}
-.lbl{display:block;font-size:12.5px;font-weight:600;color:var(--mute);margin:8px 0 3px}
+.lbl{display:block;font-size:15px;font-weight:600;color:var(--mute);margin:8px 0 3px}
 .pad{padding:12px 14px}
 .ev{display:grid;grid-template-columns:86px 104px minmax(0,1fr);gap:6px;padding:8px 14px;border-top:1px solid var(--line);align-items:start}
-.ev .tx{font-size:14px;padding:6px 8px}
+.ev .tx{font-size:16px;padding:5px 8px}
 .ev .sub{grid-column:3}
-.ev .act{grid-column:1/3;display:flex;gap:4px;align-items:center;font-size:12.5px;color:var(--mute)}
-.ev .act button{min-width:32px;min-height:32px;border:1px solid var(--line);border-radius:6px;background:var(--panel);font-size:13px}
+.ev .act{grid-column:1/3;display:flex;gap:4px;align-items:center;font-size:14.5px;color:var(--mute)}
+.ev .act button{min-width:32px;min-height:32px;border:1px solid var(--line);border-radius:6px;background:var(--panel);font-size:15px}
 .ev.sec{background:var(--soft)}
-#bulk{width:100%;min-height:120px;font:13px/1.5 "IBM Plex Sans Thai",monospace;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+#bulk{width:100%;min-height:120px;font:15px/1.45 "TH SarabunPSK","Sarabun",monospace;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
 .prev{background:#fff;border-radius:12px;border:1px solid var(--line);padding:10px}
 .prev img{display:block;width:100%;height:auto}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .btns .copy{width:auto;margin:0;flex:1 1 160px}
-#tlMsg{font-size:13px;color:var(--mute);margin:0}
+#tlMsg{font-size:15px;color:var(--mute);margin:0}
 .tl>section:last-child{position:sticky;top:76px}@media(max-width:960px){.tl>section:last-child{position:static}}
 
 .pw{max-width:1240px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
 @media(max-width:960px){.pw{grid-template-columns:minmax(0,1fr)}}
 .pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-bottom:12px}
 .pick button{border:2px solid var(--k);background:color-mix(in srgb,var(--k) 8%,var(--panel));border-radius:12px;padding:10px 12px;text-align:left;min-height:64px}
-.pick button b{display:block;font:800 18px Figtree,"IBM Plex Sans Thai",system-ui,sans-serif;color:var(--k)}
-.pick button span{font-size:12px;color:var(--mute)}
+.pick button b{display:block;font:700 20px "TH SarabunPSK","Sarabun",sans-serif;color:var(--k)}
+.pick button span{font-size:14.5px;color:var(--mute)}
 .pick button[aria-pressed=true]{background:var(--k);color:#fff}.pick button[aria-pressed=true] b,.pick button[aria-pressed=true] span{color:#fff}
-.tri{width:100%;border-collapse:collapse;font-size:13px}
+.tri{width:100%;border-collapse:collapse;font-size:15.5px}
 .tri td,.tri th{padding:7px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
-.tri th{background:var(--soft);font-weight:600}
-.ck{display:flex;gap:10px;align-items:flex-start;padding:7px 14px;border-top:1px solid var(--line);font-size:14px;cursor:pointer}
+.tri th{background:var(--soft);font-weight:700}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:7px 14px;border-top:1px solid var(--line);font-size:16.5px;cursor:pointer}
 .ck:first-child{border-top:0}
-.ck input{width:20px;height:20px;margin-top:1px;accent-color:var(--c,var(--blue));flex:none}
-.ck small{color:var(--mute);display:block;font-size:12.5px}
+.ck input{width:20px;height:20px;margin-top:2px;accent-color:var(--c,var(--blue));flex:none}
+.ck small{color:var(--mute);display:block;font-size:14.5px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 14px}
 @media(max-width:700px){.grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-.grid3 label{font-size:12.5px;color:var(--mute);font-weight:600}
-.grid3 .tx{font-size:15px;padding:7px 9px;margin-top:2px}
-.mon{width:100%;border-collapse:collapse;font-size:13.5px}
+.grid3 label{font-size:15px;color:var(--mute);font-weight:600}
+.grid3 .tx{font-size:16.5px;padding:5px 9px;margin-top:2px}
+.mon{width:100%;border-collapse:collapse;font-size:15.5px}
 .mon td,.mon th{padding:7px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
-.mon th{background:var(--soft);font-size:12.5px;color:var(--mute)}
-.lat{padding:8px 14px;font-size:13.5px}
-.info{padding:10px 14px;font-size:13.5px;border-top:1px solid var(--line)}
-.info b{color:var(--c)}
-.guide{margin:8px 14px;padding:10px 12px;border-radius:8px;background:color-mix(in srgb,var(--c) 9%,var(--panel));border:1px dashed color-mix(in srgb,var(--c) 45%,transparent);font-size:13px;line-height:1.6}
-.hint2{display:block;color:var(--mute);font-size:12px;margin-top:2px}
-.sug{display:block;font-size:12px;color:var(--green);font-weight:600}.sug.off{color:var(--red)}.sug:empty{display:none}
-.nextg{margin:0;padding:8px 14px 10px 32px;font-size:13px;background:var(--soft)}.nextg:empty{display:none}.nextg li{margin:3px 0}
-#pNote{display:block;width:calc(100% - 28px);margin:0 14px 14px;min-height:260px;font:12px/1.45 "IBM Plex Sans Thai",monospace;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);resize:vertical}
+.mon th{background:var(--soft);font-size:14.5px;color:var(--mute)}
+.lat{padding:8px 14px;font-size:16px}
+.guide{margin:8px 14px;padding:10px 12px;border-radius:8px;background:color-mix(in srgb,var(--c) 9%,var(--panel));border:1px dashed color-mix(in srgb,var(--c) 45%,transparent);font-size:15.5px;line-height:1.5}
+.hint2{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.sug{display:block;font-size:14px;color:var(--green);font-weight:600}.sug.off{color:var(--red)}.sug:empty{display:none}
+.nextg{margin:0;padding:8px 14px 10px 32px;font-size:15px;background:var(--soft)}.nextg:empty{display:none}.nextg li{margin:3px 0}
+#pNote{display:block;width:calc(100% - 28px);margin:0 14px 14px;min-height:260px;font:14px/1.4 "TH SarabunPSK","Sarabun",monospace;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);resize:vertical}
 
 .fz{max-width:1240px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:16px;align-items:start}
 @media(max-width:960px){.fz{grid-template-columns:minmax(0,1fr)}}
 .fz .card{--c:#00838f}
 .fz .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:10px 14px}
-.fz label.l{font-size:12.5px;color:var(--mute);font-weight:600}
+.fz label.l{font-size:15px;color:var(--mute);font-weight:600}
 .fz .tx{margin-top:2px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 14px 12px}
-.chips button{min-height:36px;padding:6px 12px;border-radius:20px;border:1.5px solid color-mix(in srgb,#00838f 40%,transparent);background:color-mix(in srgb,#00838f 7%,var(--panel));font-size:13.5px}
+.chips button{min-height:36px;padding:4px 12px;border-radius:20px;border:1.5px solid color-mix(in srgb,#00838f 40%,transparent);background:color-mix(in srgb,#00838f 7%,var(--panel));font-size:15.5px;font-weight:600}
 .chips button[aria-pressed=true]{background:#00838f;color:#fff;border-color:#00838f}
 .res2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px 14px}
 @media(max-width:700px){.res2{grid-template-columns:minmax(0,1fr)}}
 .tile{border-radius:10px;padding:12px;background:var(--soft);border-left:5px solid #00838f}
-.tile small{display:block;color:var(--mute);font-size:12px}
-.tile b{display:block;font:800 26px/1.15 Figtree,"IBM Plex Sans Thai",system-ui,sans-serif}
-.tile span{font-size:13px}
-.itab{width:100%;border-collapse:collapse;font-size:14px}
+.tile small{display:block;color:var(--mute);font-size:14px}
+.tile b{display:block;font:700 28px/1.1 "TH SarabunPSK","Sarabun",sans-serif}
+.tile span{font-size:15px}
+.itab{width:100%;border-collapse:collapse;font-size:16px}
 .itab th,.itab td{padding:7px 12px;border-top:1px solid var(--line);text-align:right}
 .itab th:first-child,.itab td:first-child{text-align:left}
-.itab th{background:var(--soft);font-size:12.5px;color:var(--mute)}
+.itab th{background:var(--soft);font-size:15px;color:var(--mute)}
 .itab tr.cur td{background:color-mix(in srgb,#00838f 14%,var(--panel));font-weight:700}
 .itab tr.hi td{color:var(--red)}
 .alerts{list-style:none;margin:0;padding:8px 14px 12px}
-.alerts li{padding:8px 10px;border-radius:8px;margin-top:6px;font-size:13.5px;background:color-mix(in srgb,var(--k) 12%,var(--panel));border-left:4px solid var(--k)}
-.verd{margin:12px 14px 0;padding:14px;border-radius:10px;color:#fff;background:var(--k)}.verd b{display:block;font:800 22px Figtree,"IBM Plex Sans Thai",system-ui,sans-serif}.verd ul{margin:6px 0 0;padding-left:18px;font-size:13.5px}.verd small{opacity:.85;font-size:12.5px}
-.mix{padding:10px 14px;font-size:14px;border-top:1px solid var(--line)}
+.alerts li{padding:8px 10px;border-radius:8px;margin-top:6px;font-size:15.5px;background:color-mix(in srgb,var(--k) 12%,var(--panel));border-left:4px solid var(--k)}
+.verd{margin:12px 14px 0;padding:14px;border-radius:10px;color:#fff;background:var(--k)}.verd b{display:block;font:700 24px "TH SarabunPSK","Sarabun",sans-serif}.verd ul{margin:6px 0 0;padding-left:18px;font-size:15.5px}.verd small{opacity:.85;font-size:14px}
+.mix{padding:10px 14px;font-size:16px;border-top:1px solid var(--line)}
 
+/* แนวทางการออกบัตร (Protocol) */
 .prt{--ln:light-dark(#4a5361,#9aa5b3);max-width:1240px;margin:auto;padding:16px}
 .prt .pick{margin-bottom:12px}
-.prt .pick button{min-height:72px}
-.ptitle{margin:6px 2px 12px;font:600 20px/1.55 "IBM Plex Sans Thai",system-ui,sans-serif}
+.prt .pick button{min-height:68px}
+.ptitle{margin:6px 2px 12px;font:700 22px/1.4 "TH SarabunPSK","Sarabun",sans-serif}
 .tw{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 14px 26px;margin-bottom:12px;overflow-x:auto}
 .forest{display:flex;flex-wrap:wrap;align-items:flex-start;gap:36px 24px}
 .forest>.tr{flex:none;margin:0 auto}
@@ -179,30 +178,30 @@ summary{padding:10px 14px;cursor:pointer;font-size:13px;color:var(--mute)}
 .tr li:first-child::after{border-radius:7px 0 0 0}
 .tr>li{padding-top:0}
 .tr>li::before,.tr>li::after{display:none}
-.bx{position:relative;width:max-content;max-width:300px;min-width:140px;border:2px solid var(--bc);background:color-mix(in srgb,var(--bc) 9%,var(--panel));border-radius:10px;padding:11px 14px;font-size:15.5px;line-height:1.7;color:var(--ink);text-align:left}
+.bx{position:relative;width:max-content;max-width:300px;min-width:140px;border:2px solid var(--bc);background:color-mix(in srgb,var(--bc) 9%,var(--panel));border-radius:10px;padding:10px 14px;font-size:17px;line-height:1.5;color:var(--ink);text-align:left}
 .bx.kq{--bc:var(--blue)}
 .bx.kn{--bc:#c97a00}
 .bx.kr{--bc:var(--red)}
 .bx.kh{--bc:#7b3fe4;max-width:380px}
 .bx.kw{max-width:420px}
-.bx p{margin:0 0 9px}.bx p:last-child{margin-bottom:0}
-.bx .bh{font-weight:600;padding-bottom:7px;margin-bottom:7px;border-bottom:2px solid var(--bc)}
+.bx p{margin:0 0 8px}.bx p:last-child{margin-bottom:0}
+.bx .bh{font-weight:700;padding-bottom:6px;margin-bottom:6px;border-bottom:2px solid var(--bc)}
 .bx.ar::before{content:"";position:absolute;left:50%;top:-9px;transform:translateX(-50%);border:6px solid transparent;border-top:8px solid var(--ln);border-bottom:0}
 .bx u{text-decoration-thickness:1.5px;text-underline-offset:3px}
-.pnote{border:2px solid var(--ink);border-radius:10px;padding:12px 16px;margin:26px 4px 0;font-size:15.5px;line-height:1.75;background:var(--panel)}
+.pnote{border:2px solid var(--ink);border-radius:10px;padding:12px 16px;margin:22px 4px 0;font-size:17px;line-height:1.6;background:var(--panel)}
 .pnote u{text-underline-offset:3px}
 .xbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
 .xbar .tx{max-width:340px}
-.xbar span{font-size:13px;color:var(--mute)}
+.xbar span{font-size:15px;color:var(--mute)}
 .xw{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow-x:auto}
-.xt{border-collapse:collapse;width:100%;min-width:780px;font-size:15px;line-height:1.65}
-.xt td{border:1px solid var(--line);padding:9px 13px;vertical-align:middle}
+.xt{border-collapse:collapse;width:100%;min-width:780px;font-size:16.5px;line-height:1.5}
+.xt td{border:1px solid var(--line);padding:8px 12px;vertical-align:middle}
 .xt td.g{font-weight:700;width:150px;background:color-mix(in srgb,var(--gc) 14%,var(--panel));border-left:5px solid var(--gc)}
 .xt td.s{background:color-mix(in srgb,var(--gc) 6%,var(--panel));width:190px}
 .xt td.x{background:color-mix(in srgb,var(--gc) 6%,var(--panel));width:150px}
 .xt td.e{background:var(--panel)}
 .xt mark{background:#ffd84d;color:#141821;border-radius:3px;padding:0 2px}
-.xfoot{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;font-size:14px;color:var(--mute)}
+.xfoot{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;font-size:15.5px;color:var(--mute)}
 @media(max-width:820px){
  .forest{flex-direction:column;align-items:stretch}
  .tr ul{display:block;padding:0 0 0 14px;margin-left:12px;border-left:2px solid var(--ln)}
@@ -225,8 +224,8 @@ summary{padding:10px 14px;cursor:pointer;font-size:13px;color:var(--mute)}
   <a href="#adr" id="tabA">ประเมิน ADR</a>
   <a href="#timeline" id="tabT">สร้าง Timeline</a>
   <a href="#fentanyl" id="tabF">คำนวณ Fentanyl</a>
-  <a href="#pathway" id="tabP">เส้นทาง ADR / พิษจากยา</a>
-  <a href="#protocol" id="tabR">บัตรแพ้ยา · Protocol</a>
+  <a href="#pathway" id="tabP">แบบประเมิน ADR / พิษจากยา</a>
+  <a href="#protocol" id="tabR">แนวทางการออกบัตร</a>
 </nav>
 </div></header>
 
@@ -284,7 +283,7 @@ summary{padding:10px 14px;cursor:pointer;font-size:13px;color:var(--mute)}
 
 <div class="card" style="--c:var(--red)"><h2 class="f">2 · Naranjo's Algorithm <span class="req">ครบ 10 ข้อ</span><span class="hint">ประเมินเฉพาะ Type B</span></h2><div id="nq"></div>
 <div class="tools"><button type="button" class="minibtn" id="restU">ข้อที่ยังว่าง = ไม่ทราบ</button><button type="button" class="minibtn" id="clearN">ล้าง Naranjo</button></div>
-<div class="sum"><b>รวม <span class="f" id="nTot" style="font-size:20px">0</span></b><span class="why" id="nWhy"></span><span class="badge" id="nSum">รอตอบ</span></div></div>
+<div class="sum"><b>รวม <span class="f" id="nTot" style="font-size:22px">0</span></b><span class="why" id="nWhy"></span><span class="badge" id="nSum">รอตอบ</span></div></div>
 
 <div class="card" style="--c:var(--blue)"><h2 class="f">3 · WHO-UMC causality <span class="req">ต้องตอบ</span></h2><div id="wq"></div>
 <div class="sum"><b>สรุป</b><span class="why" id="whoWhy"></span><span class="badge" id="whoSum">รอตอบ</span></div></div>
@@ -338,7 +337,7 @@ summary{padding:10px 14px;cursor:pointer;font-size:13px;color:var(--mute)}
 </div>
 
 <div class="card" style="--c:var(--amber)"><h2 class="f">วางทีละหลายบรรทัด</h2><div class="pad">
-<p style="margin:0 0 6px;font-size:13px;color:var(--mute)">หนึ่งบรรทัดต่อหนึ่งเหตุการณ์: <b>วันที่ | ประเภท | เหตุการณ์ | รายละเอียด</b> · ประเภท = ยา, หยุดยา, อาการ, ประเมิน, อื่น · ขึ้นต้น <b>#</b> = หัวข้อช่วง · ขึ้นต้น <b>!</b> = เน้น · วางจาก Excel (Tab) ได้</p>
+<p style="margin:0 0 6px;font-size:15px;color:var(--mute)">หนึ่งบรรทัดต่อหนึ่งเหตุการณ์: <b>วันที่ | ประเภท | เหตุการณ์ | รายละเอียด</b> · ประเภท = ยา, หยุดยา, อาการ, ประเมิน, อื่น · ขึ้นต้น <b>#</b> = หัวข้อช่วง · ขึ้นต้น <b>!</b> = เน้น · วางจาก Excel (Tab) ได้</p>
 <textarea id="bulk" placeholder="# ปี 2569 · admit ครั้งนี้&#10;13/12/69 | ยา | เริ่ม rifampicin 300 mg hs&#10;!16/12/69 | อาการ | ตุ่มคล้ายหนองที่ลำตัว | hold rifampicin"></textarea>
 <div class="btns"><button type="button" class="minibtn" id="bulkAdd">เพิ่มต่อท้าย</button><button type="button" class="minibtn" id="bulkRep">แทนที่ทั้งหมด</button></div>
 </div></div>
@@ -356,7 +355,7 @@ summary{padding:10px 14px;cursor:pointer;font-size:13px;color:var(--mute)}
 <main id="pathway" class="pw" hidden>
 <section>
 <div class="pick" id="pick"></div>
-<details class="card" style="--c:var(--ink)"><summary style="padding:10px 14px;font-weight:600;color:var(--ink)">ไม่แน่ใจว่าเป็นแบบไหน? ดูตารางคัดแยกจากอาการ</summary>
+<details class="card" style="--c:var(--ink)"><summary style="padding:10px 14px;font-weight:700;color:var(--ink)">ไม่แน่ใจว่าเป็นแบบไหน? ดูตารางคัดแยกจากอาการ</summary>
 <table class="tri"><tr><th>อาการเด่น</th><th>ระยะหลังได้ยา</th><th>นึกถึง</th></tr>
 <tr><td>ได้ metformin + ซึม หอบ ความดันต่ำ, lactate สูง + pH ต่ำ</td><td>ไม่แน่นอน (มักมี AKI / ติดเชื้อ / ขาดน้ำร่วม)</td><td><b>MALA</b></td></tr>
 <tr><td>ผื่นกว้าง + ไข้ + หน้าบวม + ต่อมน้ำเหลืองโต, Eo สูง / atypical lymph, ตับหรือไตผิดปกติ</td><td>2–8 สัปดาห์</td><td><b>DRESS</b></td></tr>
@@ -368,16 +367,16 @@ summary{padding:10px 14px;cursor:pointer;font-size:13px;color:var(--mute)}
 <tr><td>ลมพิษ หายใจลำบาก ความดันต่ำ</td><td>นาที – ชั่วโมง</td><td>Anaphylaxis: รักษาฉุกเฉินก่อน ใช้หน้าประเมิน ADR</td></tr>
 <tr><td>ผื่นนูนแดงไม่มีไข้ ไม่มีเยื่อบุ ไม่มีอวัยวะผิดปกติ</td><td>4–14 วัน</td><td>MP rash ธรรมดา: ใช้หน้าประเมิน ADR</td></tr>
 </table>
-<p style="margin:0;padding:8px 14px 12px;font-size:12.5px;color:var(--red)">สัญญาณอันตราย (red flag) ที่ต้องแจ้งแพทย์ทันที: ผิวเจ็บ ตุ่มน้ำ ผิวหลุด แผลเยื่อบุ ไข้สูง หน้าบวม ต่อมน้ำเหลืองโต Eo สูง ตับ/ไตผิดปกติ</p></details>
+<p style="margin:0;padding:8px 14px 12px;font-size:15px;color:var(--red)">สัญญาณอันตราย (red flag) ที่ต้องแจ้งแพทย์ทันที: ผิวเจ็บ ตุ่มน้ำ ผิวหลุด แผลเยื่อบุ ไข้สูง หน้าบวม ต่อมน้ำเหลืองโต Eo สูง ตับ/ไตผิดปกติ</p></details>
 <div id="pBody"></div>
 </section>
 <aside><div class="panel">
-<h3 class="f" id="pHead">Note ตามเส้นทาง</h3>
+<h3 class="f" id="pHead">Note แบบประเมิน ADR</h3>
 <div class="ov" id="pOv"></div>
 <button type="button" class="copy" id="pCopy">Copy note ลงชาร์ต</button>
 <button type="button" class="copy" id="pCopy1" style="background:#141821;margin-top:0">Copy สรุปเคส 1 บรรทัด</button>
-<ul id="pWarn" style="margin:0 14px 10px;padding-left:18px;color:var(--red);font-size:12.5px"></ul>
-<details open><summary>ดูข้อความที่จะวาง</summary><textarea id="pNote" readonly aria-label="note ตามเส้นทาง"></textarea></details>
+<ul id="pWarn" style="margin:0 14px 10px;padding-left:18px;color:var(--red);font-size:15px"></ul>
+<details open><summary>ดูข้อความที่จะวาง</summary><textarea id="pNote" readonly aria-label="note แบบประเมิน ADR"></textarea></details>
 </div></aside>
 </main>
 
@@ -390,11 +389,11 @@ summary{padding:10px 14px;cursor:pointer;font-size:13px;color:var(--mute)}
 <div><label class="l" for="fh">ส่วนสูง (cm) <small>ไว้คิด IBW</small></label><input class="tx" id="fh" inputmode="decimal"></div>
 <div><label class="l" for="fs">เพศ</label><select class="tx" id="fs"><option value="m">ชาย</option><option value="f">หญิง</option></select></div>
 </div>
-<div style="padding:0 14px 4px;font-size:12.5px;color:var(--mute);font-weight:600">น้ำหนักที่ใช้คำนวณ</div>
+<div style="padding:0 14px 4px;font-size:15px;color:var(--mute);font-weight:600">น้ำหนักที่ใช้คำนวณ</div>
 <div class="chips" id="fwb"><button type="button" data-v="tbw" aria-pressed="true">น้ำหนักจริง</button><button type="button" data-v="ibw">IBW</button><button type="button" data-v="adj">Adjusted BW</button></div>
-<div id="fwInfo" style="padding:0 14px 12px;font-size:13px;color:var(--mute)"></div>
+<div id="fwInfo" style="padding:0 14px 12px;font-size:15px;color:var(--mute)"></div>
 </div>
-<div class="card"><h2 class="f">ข้อบ่งใช้</h2><div class="chips" id="find"></div><div id="findInfo" style="padding:0 14px 12px;font-size:13px;color:var(--mute)"></div></div>
+<div class="card"><h2 class="f">ข้อบ่งใช้</h2><div class="chips" id="find"></div><div id="findInfo" style="padding:0 14px 12px;font-size:15px;color:var(--mute)"></div></div>
 <div class="card"><h2 class="f">ความเข้มข้นยา infusion</h2><div class="chips" id="fcon"></div>
 <div class="grid2" id="fcust" hidden><div><label class="l" for="fcm">fentanyl รวม (mcg)</label><input class="tx" id="fcm" inputmode="decimal"></div><div><label class="l" for="fcv">ปริมาตรรวม (mL)</label><input class="tx" id="fcv" inputmode="decimal"></div></div></div>
 <div class="card"><h2 class="f">ปัจจัยผู้ป่วย / สัญญาณชีพ <span class="hint">ใช้ประเมินความเหมาะสม</span></h2>
@@ -487,7 +486,6 @@ function build(){
   const L=[],miss=[],ov=[];
   const drug=val('drug');
   L.push('===== ประเมิน ADR =====');if(drug)L.push('ยาที่ประเมิน: '+drug);
-  // 1 Type
   const ta=T.map((q,i)=>idx('t'+i));const typ=ta.every(x=>x>=0)?(ta.includes(0)?'A':'B'):null;
   L.push('','ประเมิน Type ADR');T.forEach((q,i)=>L.push(`${i+1}. ${q} = ${yn(ta[i],'ใช่','ไม่ใช่')}`));
   L.push('สรุป ADR type = '+(typ?'Type '+typ:'__'));
@@ -495,7 +493,6 @@ function build(){
   if(typ)set('typ','Type '+typ,typ==='A'?'amber':'blue',typ==='A'?'ตอบ "ใช่" ข้อ '+tYes.join(', '):'ไม่มีข้อใดตอบ "ใช่" · ประเมิน Naranjo ต่อ');
   else{set('typ','รอตอบ','',`ตอบแล้ว ${ta.filter(x=>x>=0).length}/3`);miss.push('Type ADR')}
   ov.push(['Type ADR',$('typSum')]);
-  // 2 Naranjo
   let tot=0,done=0;
   L.push('',"แบบประเมินอาการไม่พึงประสงค์จากการใช้ยา (Naranjo's Algorithm)");
   N.forEach(([q,s],i)=>{const j=idx('n'+i);const v=j<0?null:s[j];if(j>=0){tot+=v;done++}$('p'+i).textContent=j<0?'':sg(v);
@@ -506,7 +503,6 @@ function build(){
   if(done<10){set('n','รอตอบ','',`ตอบแล้ว ${done}/10 ข้อ`);$('bLvl').textContent='Naranjo';if(typ!=='A')miss.push(`Naranjo อีก ${10-done} ข้อ`)}
   else{set('n',cn,LV[cn],`ช่วงคะแนน ${rg}`);$('bLvl').textContent=cn}
   ov.push(['Naranjo',$('nSum')]);
-  // 3 WHO
   const wa=WQ.map((x,i)=>idx('wu'+i));let wl=null,wy='';
   if(wa.every(x=>x>=0)){const[t1,t2,t3,t4,t5,t6]=wa;
     if(t6===1){wl='Unclassified';wy='ข้อมูลไม่พอหรือขัดแย้ง'}
@@ -520,7 +516,6 @@ function build(){
   L.push('สรุป WHO-UMC = '+(wl?wl+' ('+wy+')':'__'));
   if(wl)set('who',wl,LV[wl],wy);else{set('who','รอตอบ','',`ตอบแล้ว ${wa.filter(x=>x>=0).length}/6`);miss.push('WHO-UMC')}
   ov.push(['WHO-UMC',$('whoSum')]);
-  // 4-5 Preventable + ME
   const pa=P.map((q,i)=>idx('pv'+i)),me=idx('me'),mt=pick('met'),nc=pick('nc');
   const pv=pa.includes(0)||me===1?'Preventable':pa.every(x=>x>=0)&&me>=0?'Non-preventable':null;
   const pYes=pa.map((x,i)=>x===0?R[i]:0).filter(Boolean);
@@ -534,7 +529,6 @@ function build(){
   if(pa.some(x=>x<0))miss.push('Preventability');
   if(me<0){set('me','รอตอบ','','');miss.push('ME หรือไม่')}else if(me===0)set('me','ไม่ใช่ ME','green','');else set('me','เป็น ME'+(mt?' · '+mt.split('_')[1]:''),'red',nc?'NCC MERP '+nc.split('_')[1]:'ยังไม่เลือก NCC MERP');
   ov.push(['Preventable',$('preSum')],['Medication error',$('meSum')]);
-  // 6 allergy
   const r=idx('r'),g=idx('g'),sj=idx('s');
   L.push('','ลักษณะการแพ้');
   L.push('การแพ้ยาซ้ำ = '+yn(r,'ใช่','ไม่ใช่')+(r===0&&val('r_drug')?' : '+val('r_drug'):''));
@@ -593,11 +587,12 @@ function wrap(ctx,text,w){if(!text)return[];const seg=window.Intl&&Intl.Segmente
   const out=[];let line='';for(const s of seg){if(ctx.measureText(line+s).width>w&&line.trim()){out.push(line.trim());line=s.trimStart()}else line+=s}if(line.trim())out.push(line.trim());return out}
 function draw(){
   const W=1000,S=2,X0=36,DX=180,SX=206,TX=232,TW=W-TX-36;
-  const fontT='600 17px "IBM Plex Sans Thai",Tahoma,sans-serif',fontB='400 17px "IBM Plex Sans Thai",Tahoma,sans-serif',fontS='400 14px "IBM Plex Sans Thai",Tahoma,sans-serif',fontD='500 15px "IBM Plex Sans Thai",Tahoma,sans-serif';
+  const FF='"TH SarabunPSK","Sarabun",Tahoma,sans-serif';
+  const fontT='700 20px '+FF,fontB='400 20px '+FF,fontS='400 17px '+FF,fontD='600 18px '+FF;
   const ctx=cv.getContext('2d');
   let y=36;const items=[];
   const title=val('tTitle')||'Timeline การใช้ยาและอาการไม่พึงประสงค์';
-  ctx.font='700 24px "IBM Plex Sans Thai",Tahoma,sans-serif';const tl=wrap(ctx,title,W-72);y+=tl.length*32;
+  ctx.font='700 28px '+FF;const tl=wrap(ctx,title,W-72);y+=tl.length*32;
   const sub=[val('tName'),val('tHN')&&'HN '+val('tHN'),val('tAN')&&'AN '+val('tAN'),val('tWard')].filter(Boolean).join(' · ');
   y+=sub?28:4;y+=40;const legY=y;y+=48;
   for(const e of ev){if(e.ty==='sec'){items.push({e,y,h:40});y+=52;continue}
@@ -606,18 +601,18 @@ function draw(){
   const H=Math.max(y+20,200);
   cv.width=W*S;cv.height=H*S;ctx.setTransform(S,0,0,S,0,0);
   ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);ctx.textBaseline='alphabetic';
-  let yy=36;ctx.fillStyle='#141821';ctx.font='700 24px "IBM Plex Sans Thai",Tahoma,sans-serif';tl.forEach(l=>{yy+=28;ctx.fillText(l,X0,yy)});yy+=4;
-  if(sub){ctx.font='400 15px "IBM Plex Sans Thai",Tahoma,sans-serif';ctx.fillStyle='#5d6673';ctx.fillText(sub,X0,yy+22)}
+  let yy=36;ctx.fillStyle='#141821';ctx.font='700 28px '+FF;tl.forEach(l=>{yy+=28;ctx.fillText(l,X0,yy)});yy+=4;
+  if(sub){ctx.font='400 18px '+FF;ctx.fillStyle='#5d6673';ctx.fillText(sub,X0,yy+22)}
   ctx.fillStyle='#0a5cff';ctx.fillRect(X0,legY-14,W-72,3);
-  let lx=X0;ctx.font='400 14px "IBM Plex Sans Thai",Tahoma,sans-serif';
+  let lx=X0;ctx.font='400 17px '+FF;
   for(const k of['drug','stop','rx','asm','oth']){const[n,c,f]=TY[k];dot(ctx,lx+7,legY+8,c,f);ctx.fillStyle='#5d6673';ctx.fillText(n,lx+20,legY+13);lx+=36+ctx.measureText(n).width}
   const pts=items.filter(i=>i.e.ty!=='sec');
   if(pts.length>1){ctx.strokeStyle='#c3cad3';ctx.lineWidth=2;for(let k=0;k<pts.length-1;k++){ctx.beginPath();ctx.moveTo(SX,pts[k].y+8);ctx.lineTo(SX,pts[k+1].y+8);ctx.stroke()}}
   for(const it of items){const{e}=it;
-    if(e.ty==='sec'){ctx.fillStyle='#eef1f5';rr(ctx,X0,it.y-6,W-72,40,8);ctx.fill();ctx.fillStyle='#141821';ctx.font='700 16px "IBM Plex Sans Thai",Tahoma,sans-serif';ctx.fillText(e.t||'หัวข้อ',X0+14,it.y+20);continue}
+    if(e.ty==='sec'){ctx.fillStyle='#eef1f5';rr(ctx,X0,it.y-6,W-72,40,8);ctx.fill();ctx.fillStyle='#141821';ctx.font='700 19px '+FF;ctx.fillText(e.t||'หัวข้อ',X0+14,it.y+20);continue}
     const[,c,f]=TY[e.ty];
     if(e.hi){ctx.fillStyle=c+'14';ctx.strokeStyle=c;ctx.lineWidth=1.5;rr(ctx,TX-12,it.y-12,W-TX-24,it.h+12,8);ctx.fill();ctx.stroke()}
-    ctx.font=e.hi?'700 15px "IBM Plex Sans Thai",Tahoma,sans-serif':fontD;ctx.fillStyle=e.hi?'#141821':'#5d6673';ctx.textAlign='right';ctx.fillText(e.d,DX,it.y+14);ctx.textAlign='left';
+    ctx.font=e.hi?'700 18px '+FF:fontD;ctx.fillStyle=e.hi?'#141821':'#5d6673';ctx.textAlign='right';ctx.fillText(e.d,DX,it.y+14);ctx.textAlign='left';
     dot(ctx,SX,it.y+8,c,f);
     let ty=it.y+14;ctx.fillStyle='#141821';ctx.font=e.hi?fontT:fontB;it.tt.forEach(l=>{ctx.fillText(l,TX,ty);ty+=24});
     ctx.font=fontS;ctx.fillStyle='#5d6673';ty-=4;it.ss.forEach(l=>{ctx.fillText(l,TX,ty);ty+=20})}
@@ -632,7 +627,7 @@ function tlText(){const L=['Timeline: '+(val('tTitle')||'การใช้ย�
 $('cpTxt').onclick=()=>copyText(tlText(),$('cpTxt'),()=>'Copy ข้อความ');
 $('cpImg').onclick=async()=>{const b=$('cpImg');try{const blob=await new Promise(r=>cv.toBlob(r,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);b.textContent='Copy รูปแล้ว ✓';b.classList.add('ok')}catch(e){b.textContent='คลิกขวาที่รูป › คัดลอกรูปภาพ'}setTimeout(()=>{b.textContent='Copy รูป';b.classList.remove('ok')},2200)};
 
-/* ---------- Pathways ---------- */
+/* ---------- แบบประเมิน ADR / พิษจากยา (Pathways) ---------- */
 const lvl=(t,cuts)=>{for(const[min,l,c]of cuts)if(t>=min)return[l,c];return cuts.at(-1).slice(1)};
 const num=v=>{const x=parseFloat(String(v??'').replace(/,/g,''));return isNaN(x)?null:x};
 const f1=x=>Math.round(x*10)/10;
@@ -717,7 +712,7 @@ fent:{name:'Fentanyl',full:'Chest wall rigidity + คำนวณขนาด fe
  when:['ได้ fentanyl IV bolus ฉีดเร็ว หรือขนาดสูง (> 5 mcg/kg)','เกิดภายใน 1–2 นาทีหลังฉีด','หน้าอก/ท้องแข็ง ช่วยหายใจด้วย bag ไม่ได้ (wooden chest)','SpO2 ตก, ETCO2 สูงหรือวัดไม่ได้'],
  bed:[['ขนาดที่ได้จริง และฉีดนานกี่นาที',''],['SpO2, RR, ETCO2 ขณะเกิดเหตุ',''],['การแก้ไข: naloxone / NMB / ใส่ท่อช่วยหายใจ','']],
  labs:[['wt','น้ำหนัก','kg'],['age','อายุ','ปี'],['dose','ขนาดที่สั่ง (bolus)','mcg/kg'],['given','ขนาดที่ได้จริง','mcg'],['push','ฉีด bolus นาน','นาที'],['conc','ความเข้มข้นยาที่เตรียม','mcg/mL'],['inf','Infusion','mcg/kg/hr']],
- calc(s){const W=num(s.wt),A=num(s.age),D=num(s.dose),G=num(s.given),P=num(s.push),C=num(s.conc)||50,I=num(s.inf);const r=[];
+ calc(s){const W=num(s.wt),D=num(s.dose),G=num(s.given),P=num(s.push),C=num(s.conc)||50,I=num(s.inf);const r=[];
   if(W&&D){const mcg=W*D;r.push(['Bolus ที่สั่ง',[`${f1(mcg)} mcg = ${f1(mcg/C)} mL`,D>2?'red':D>1?'amber':'green'],`${D} mcg/kg × ${W} kg`])}
   if(W&&G){const pk=G/W;r.push(['ขนาดที่ได้จริง',[`${f1(pk)} mcg/kg`,pk>5?'red':pk>2?'amber':'green'],pk>5?'เกิน 5 mcg/kg เสี่ยง chest wall rigidity สูง':'อยู่ในช่วงทั่วไป'])}
   if(P!==null)r.push(['อัตราการฉีด',[P<1?'เร็วเกินไป':P<3?'ค่อนข้างเร็ว':'เหมาะสม',P<1?'red':P<3?'amber':'green'],'ควรฉีดช้า ๆ อย่างน้อย 3–5 นาที']);
@@ -764,11 +759,10 @@ function pRender(){const p=PW[cur];
  if(p.calc)h+=`<div id="pCalc"></div>`;
  h+=`</div>`;
  h+=`<div class="card" style="--c:${p.k}"><h2 class="f">6 · แผนติดตาม (monitor) <span class="hint">ติ๊กข้อที่ใส่ในแผน</span></h2><table class="mon"><tr><th></th><th>ติดตาม</th><th>ความถี่</th><th>เป้าหมาย</th></tr>${p.mon.map(([a,b,c],i)=>`<tr><td><input type="checkbox" data-f="m${i}"${g('m'+i)!==false?' checked':''} style="width:20px;height:20px;accent-color:${p.k}"></td><td>${a}</td><td>${b}</td><td>${c}</td></tr>`).join('')}</table></div>`;
- h+=`<div class="card" style="--c:${p.k}"><h2 class="f">7 · คำแนะนำ / ยาที่ต้องเลี่ยง</h2><div style="padding:10px 14px"><textarea class="tx" data-f="adv" rows="5" style="width:100%;font-size:14px">${esc(g('adv')??p.avoid)}</textarea></div></div>`;
+ h+=`<div class="card" style="--c:${p.k}"><h2 class="f">7 · คำแนะนำ / ยาที่ต้องเลี่ยง</h2><div style="padding:10px 14px"><textarea class="tx" data-f="adv" rows="5" style="width:100%;font-size:16px">${esc(g('adv')??p.avoid)}</textarea></div></div>`;
  $('pBody').innerHTML=h;pBuild()}
 function pBuild(){const p=PW[cur],s=ps[cur]||(ps[cur]={});const L=[],ov=[],miss=[];
- const dt=x=>{if(!x)return'__';const[y,m,d]=x.split('-');return`${+d}/${+m}/${(+y+543)%100}`};
- L.push(`===== ADR pathway: ${p.name} (${p.full}) =====`);
+ L.push(`===== แบบประเมิน ADR: ${p.name} (${p.full}) =====`);
  const W=p.when.filter((x,i)=>s['w'+i]);L.push('นึกถึงเพราะ: '+(W.length?'':'__'));W.forEach(x=>L.push('- '+x));if(!W.length)miss.push('ข้อที่พบ (ข้อ 1)');
  L.push('','ยาที่สงสัย: '+(s.drug||'__'));if(!s.drug)miss.push('ยาที่สงสัย');
  if(s.d0&&s.d1){const d=Math.round((Date.parse(s.d1)-Date.parse(s.d0))/864e5);$('pLat').innerHTML=`ระยะเวลาเกิดอาการ <b>${d} วัน</b>`}
@@ -845,6 +839,94 @@ function start(d){d=d||{};if(d.f)for(const[k,v]of Object.entries(d.f)){const e=$
 document.fonts&&document.fonts.ready.then(()=>draw());
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
+</script>
+
+<script>
+/* ---------- แนวทางการออกบัตร (Protocol) ---------- */
+(()=>{
+const $=i=>document.getElementById(i);
+const bx=(cls,body,ar)=>`<div class="bx ${cls}${ar?' ar':''}">${body}</div>`;
+const nd=(cls,body,kids=[],ar=0)=>`<li>${bx(cls,body,ar)}${kids.length?`<ul>${kids.join('')}</ul>`:''}</li>`;
+const tree=root=>`<ul class="tr">${root}</ul>`;
+const P=(k,n,s)=>`<button type="button" data-p="${k}" style="--k:${s[0]}"><b>${n}</b><span>${s[1]}</span></button>`;
+
+const PT={
+card:{c:'#0a5cff',name:'แนวทางการออกบัตรแพ้ยา',sub:'1 · คัดแยกออกบัตร / ข้อควรระวัง',
+ html:`<h2 class="ptitle">แนวทางการออกบัตรแพ้ยา</h2>
+ <div class="tw"><div class="forest">
+  ${tree(nd('kq','<p>อาการที่เกิดขึ้น สามารถอธิบายได้จากฤทธิ์ทางเภสัชวิทยา (type A) หรือไม่</p>',[
+    nd('kn','ไม่ใช่',[
+      nd('kq','ผู้ป่วยมีประวัติเคยได้ยาอื่นมาก่อนหรือไม่',[
+        nd('kn','<p><u>มี</u> (พิจารณาประเมินเพิ่มตามหลัก Naranjo’s algorithm หรือ WHO-UMC)</p>',[
+          nd('kq','<p>ผู้ป่วยมีระดับคะแนนความน่าจะเป็น ≥ possible หรือไม่</p>',[
+            nd('kr','<u>มี</u> = ออกบัตรแพ้ยา',[],1),
+            nd('kr','<u>ไม่มี</u> = ไม่ออกบัตรแพ้ยา',[],1)
+          ],1)
+        ],1),
+        nd('kn','<p><u>ไม่มี</u> (ยาที่ได้รับมีเพียงตัวเดียว)</p>',[
+          nd('kr','ออกบัตรแพ้ยา',[],1)
+        ],1)
+      ],1)
+    ],1),
+    nd('kn','<p>ใช่ (พิจารณาออกบัตรเป็น “ข้อควรระวังในการใช้ยา”)</p>',[],1)
+  ]))}
+ </div>
+ <div class="pnote"><u>หมายเหตุ</u> กรณี<u>สงสัยการแพ้ยา</u> แต่ยัง<u>ไม่สรุป</u>ยาที่แพ้ ให้ใส่<u>ชื่อยาทุกตัวที่สงสัย</u> และระบุข้อความ “<b>อยู่ระหว่างการประเมิน</b>”</div>
+ </div>`},
+
+allop:{c:'#e6261f',name:'Allopurinol',sub:'2 · แนวทางการให้ยาต่อ / ออกบัตร',
+ html:`<h2 class="ptitle">แนวทางการออกบัตรแพ้ยา Allopurinol</h2>
+ <div class="tw"><div class="forest">
+  ${tree(nd('kq','<p>เกิดผื่นแพ้ยาที่มีความรุนแรงหรือไม่ เช่น SJS, TEN, DRESS, AGEP, EEM</p>',[
+    nd('kn','<p><b>ใช่</b> (ผื่นแพ้ยารุนแรง)</p>',[
+      nd('kr','<p>ออกบัตรแพ้ยา + หยุดยาตลอดชีวิต</p><p>พิจารณาเปลี่ยนเป็น <b>Febuxostat</b> (ติดตามอาการแพ้ข้ามกลุ่ม)</p>',[],1)
+    ],1),
+    nd('kn','<p><b>ไม่ใช่</b> (ผื่น MP rash / ผื่นไม่รุนแรง)</p>',[
+      nd('kr','<p>หยุดยาชั่วคราว + ประเมินความจำเป็นในการใช้ยา</p><p>หากจำเป็นต้องใช้ต่อ พิจารณาทำ <b>Desensitization</b> ภายใต้การดูแลของแพทย์</p>',[],1)
+    ],1)
+  ]))}
+ </div></div>`},
+
+tb:{c:'#f5a400',name:'Anti-TB drugs',sub:'3 · ผื่นแพ้ยา / แพ้ยาซ้ำ',
+ html:`<h2 class="ptitle">แนวทางการออกบัตรแพ้ยาและจัดการ Anti-TB drugs</h2>
+ <div class="tw"><div class="forest">
+  ${tree(nd('kq','<p>อาการไม่พึงประสงค์จากยาต้านวัณโรค</p>',[
+    nd('kn','ผื่นแพ้ยารุนแรง (SCARs)',[
+      nd('kr','<p>หยุดยาทั้งหมดทันที · ออกบัตรแพ้ยาระบุ <b>อยู่ระหว่างการประเมิน</b> จนกว่าจะสรุปยาที่แพ้ได้</p>',[],1)
+    ],1),
+    nd('kn','ผื่นไม่รุนแรง (MP rash)',[
+      nd('kr','<p>หยุดยาชั่วคราว · รอผื่นหาย · ทำ <b>Sequential rechallenge</b> ทีละตัวเพื่อหายาที่เป็นสาเหตุ</p><p>เมื่อพบยาที่แพ้ ให้ออกบัตรแพ้ยาระบุชื่อยานั้น</p>',[],1)
+    ],1)
+  ]))}
+ </div></div>`},
+
+cross:{c:'#00a05a',name:'ยาที่แพ้ข้ามกลุ่ม',sub:'4 · ตารางสรุป Cross-reactivity',
+ html:`<h2 class="ptitle">ตารางสรุปกลุ่มยาที่ควรระวังการแพ้ข้ามกลุ่ม (Cross-reactivity)</h2>
+ <div class="xbar"><input class="tx" id="xq" placeholder="ค้นหาชื่อยา หรือกลุ่มยา..."><span id="xn"></span></div>
+ <div class="xw"><table class="xt" id="xt">
+ <thead><tr style="background:var(--soft);font-weight:700"><td>กลุ่มยา</td><td>ยาเดิมที่แพ้</td><td>กลุ่ม/ยาที่ควรระวัง</td><td>แนวทางการจัดการ</td></tr></thead>
+ <tbody>
+  <tr style="--gc:#0a5cff"><td class="g">Beta-lactams</td><td class="s">Penicillin / Amoxicillin / Ampicillin</td><td class="x">R1 side chain คล้ายกัน (เช่น Cephalexin, Cefadroxil)</td><td class="e">เลี่ยงยากลุ่มเดียวกัน; เลือก Cephalosporin ที่มี R1 ต่างกัน หรือ Carbapenem / Aztreonam ตามความรุนแรง</td></tr>
+  <tr style="--gc:#e6261f"><td class="g">NSAIDs</td><td class="s">Diclofenac / Ibuprofen / Naproxen / Aspirin</td><td class="x">COX-1 inhibitors ทุกตัว (กรณี cross-reactive)</td><td class="e">แยกประวัติ cross-reactive vs selective · พิจารณา Paracetamol หรือ Selective COX-2 (Celecoxib/Etoricoxib)</td></tr>
+  <tr style="--gc:#f5a400"><td class="g">Sulfonamides</td><td class="s">Co-trimoxazole / Sulfasalazine / Dapsone</td><td class="x">Antibiotic sulfonamides</td><td class="e">มักไม่แพ้ข้ามไปกลุ่ม non-antibiotic (เช่น furosemide, thiazide, celecoxib) แต่ควรระวังในรายที่แพ้รุนแรง (SCARs)</td></tr>
+  <tr style="--gc:#7b3fe4"><td class="g">Anticonvulsants</td><td class="s">Carbamazepine / Phenytoin / Phenobarbital</td><td class="x">Aromatic anticonvulsants</td><td class="e">ห้ามใช้ข้ามกลุ่มในรายที่แพ้รุนแรง (SJS/TEN, DRESS) · พิจารณา Levetiracetam, Valproate หรือ Gabapentin</td></tr>
+ </tbody></table></div>`}
+};
+
+const KS=Object.keys(PT);let pk='card';
+function render(){
+ $('ppick').innerHTML=KS.map(k=>P(k,PT[k].name,[PT[k].c,PT[k].sub])).join('');
+ $('ppick').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pk));
+ $('pbody').innerHTML=PT[pk].html;
+ if(pk==='cross'){
+  const q=$('xq'),rows=[...$('xt').querySelectorAll('tbody tr')];
+  const fil=()=>{const v=q.value.trim().toLowerCase();let c=0;rows.forEach(r=>{const ok=!v||r.textContent.toLowerCase().includes(v);r.hidden=!ok;if(ok)c++});$('xn').textContent=`แสดง ${c}/${rows.length} กลุ่ม`};
+  q.oninput=fil;fil();
+ }
+}
+$('ppick').onclick=e=>{const b=e.target.closest('button');if(b){pk=b.dataset.p;render()}};
+render();
+})();
 </script>
 </body>
 </html>
