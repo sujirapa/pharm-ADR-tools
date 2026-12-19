@@ -845,6 +845,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 
 <script>
+<script>
 /* ---------- แนวทางการออกบัตร (Protocol) ---------- */
 (()=>{
 const $=i=>document.getElementById(i);
@@ -878,8 +879,8 @@ nsaid:{c:'#e6261f',name:'NSAIDs',sub:'แนวทางการออกบั
     ],1),
     nd('kn','<p><b>ไม่เคยใช้ NSAIDs มาก่อน</b></p>',[
       nd('kr','<p>กรณีแพ้แบบ MP rash, fixed drug : เป็น <b>true allergy</b></p><p><u>หมายเหตุในบัตรแพ้ยาว่า</u> ควรหลีกเลี่ยงยาที่มีโครงสร้างเหมือนกัน (ระบุ)</p>',[],1),
-      nd('kr','<p>กรณีแพ้แบบ urticaria, asthma, angioedema, anaphylaxis + มีประวัติ asthma, ภูมิแพ้ : เป็น <b>Pseudoallergy</b></p><p>* กรณีแพ้แบบ urticaria, asthma, angioedema, anaphylaxis แต่ไม่มีประวัติ asthma, ภูมิแพ้ อาจเป็น <b>true or pseudoallergy</b></p><p><u>หมายเหตุในบัตรแพ้ยาว่า</u> ควรหลีกเลี่ยงการใช้ NSAIDs ที่ยับยั้ง COX-1 หากมีความจำเป็นต้องใช้ยา ควรเลี่ยงไปใช้กลุ่มอื่นหรือใช้ยา COX-II แทน</p>',[],1),
-      nd('kr','<p>* กรณีแพ้แบบ SJS, TEN : เป็น <b>true allergy</b></p><p><u>หมายเหตุในบัตรแพ้ยาว่า</u> ควรหลีกเลี่ยงยากลุ่ม NSAIDs และเลือกใช้ยาแก้ปวดกลุ่มอื่นแทน</p>',[],1)
+      nd('kr','<p>กรณีแพ้แบบ urticaria, asthma, angioedema, anaphylaxis + มีประวัติ asthma, ภูมิแพ้ : เป็น <b>Pseudoallergy</b></p><p>กรณีแพ้แบบ urticaria, asthma, angioedema, anaphylaxis แต่ไม่มีประวัติ asthma, ภูมิแพ้ อาจเป็น <b>true or pseudoallergy</b></p><p><u>หมายเหตุในบัตรแพ้ยาว่า</u> ควรหลีกเลี่ยงการใช้ NSAIDs ที่ยับยั้ง COX-1 หากมีความจำเป็นต้องใช้ยา ควรเลี่ยงไปใช้กลุ่มอื่นหรือใช้ยา COX-II แทน</p>',[],1),
+      nd('kr','<p>กรณีแพ้แบบ SJS, TEN : เป็น <b>true allergy</b></p><p><u>หมายเหตุในบัตรแพ้ยาว่า</u> ควรหลีกเลี่ยงยากลุ่ม NSAIDs และเลือกใช้ยาแก้ปวดกลุ่มอื่นแทน</p>',[],1)
     ],1)
   ]))}
  </div></div>`},
@@ -1048,20 +1049,9 @@ anaph:{c:'#c2185b',name:'Anaphylaxis 2017',sub:'แนวทางการร�
     ],1)
   ]))}
  </div>
- <div class="card" style="--c:#c2185b"><h2 class="f">ข้อบ่งชี้ในการรับผู้ป่วยไว้รักษาในโรงพยาบาล</h2><div class="pad">
-<b>1.</b> Severe หรือ protracted anaphylaxis (ได้รับ epinephrine &gt; 1 dose, Hypotension/circulatory collapse, Hypoxemia, ไม่ตอบสนองต่อการรักษา)<br>
-<b>2.</b> มีประวัติ severe / protracted/biphasic anaphylaxis<br>
-<b>3.</b> มีโรคอื่นร่วม (asthma, arrhythmia, ได้รับยา beta blocker)<br>
-<b>4.</b> ไม่มีคนช่วยสังเกตอาการ หรือ บ้านอยู่ไกล
+ <div class="card" style="--c:#c2185b"><h2 class="f">ข้อบ่งชี้ในการรับผู้ป่วยไว้รักษาในโรงพยาบาล</h2><div class="pad"><b>1.</b> Severe หรือ protracted anaphylaxis (ได้รับ epinephrine &gt; 1 dose, Hypotension/circulatory collapse, Hypoxemia, ไม่ตอบสนองต่อการรักษา)<br><b>2.</b> มีประวัติ severe / protracted/biphasic anaphylaxis<br><b>3.</b> มีโรคอื่นร่วม (asthma, arrhythmia, ได้รับยา beta blocker)<br><b>4.</b> ไม่มีคนช่วยสังเกตอาการ หรือ บ้านอยู่ไกล
  </div></div>
- <div class="card" style="--c:#0a5cff"><h2 class="f">เกณฑ์การส่งต่อ (Referral criteria)</h2><div class="pad">
-<b>1.</b> สาเหตุหรือการวินิจฉัยไม่ชัดเจน<br>
-<b>2.</b> ผู้ป่วยต้องการทราบรายละเอียดเชิงลึกเกี่ยวกับโรค<br>
-<b>3.</b> เกิด anaphylaxis ซ้ำ<br>
-<b>4.</b> สาเหตุเกิดจากการแพ้พิษแมลงตระกูล Hymenoptera ได้แก่ ผึ้ง ต่อ แตน และมดมีพิษ เพื่อพิจารณาทํา venom immunotherapy<br>
-<b>5.</b> ผู้ป่วยที่มีอาการหนักมาก<br>
-<b>6.</b> ภาวะ anaphylaxis สัมพันธ์กับการออกกำลังกาย และ/หรือ อาหารที่รับประทาน<br>
-<b>7.</b> เกิดอาการขณะทำงานหรือสงสัยว่ามีสาเหตุจากสารที่สัมผัสขณะทำงาน
+ <div class="card" style="--c:#0a5cff"><h2 class="f">เกณฑ์การส่งต่อ (Referral criteria)</h2><div class="pad"><b>1.</b> สาเหตุหรือการวินิจฉัยไม่ชัดเจน<br><b>2.</b> ผู้ป่วยต้องการทราบรายละเอียดเชิงลึกเกี่ยวกับโรค<br><b>3.</b> เกิด anaphylaxis ซ้ำ<br><b>4.</b> สาเหตุเกิดจากการแพ้พิษแมลงตระกูล Hymenoptera ได้แก่ ผึ้ง ต่อ แตน และมดมีพิษ เพื่อพิจารณาทํา venom immunotherapy<br><b>5.</b> ผู้ป่วยที่มีอาการหนักมาก<br><b>6.</b> ภาวะ anaphylaxis สัมพันธ์กับการออกกำลังกาย และ/หรือ อาหารที่รับประทาน<br><b>7.</b> เกิดอาการขณะทำงานหรือสงสัยว่ามีสาเหตุจากสารที่สัมผัสขณะทำงาน
  </div></div>
  <div class="card" style="--c:#00a05a"><h2 class="f">แนวทางการป้องกันการเป็นซ้ำ (Prevention)</h2><div class="pad">
 • ให้ความรู้เกี่ยวกับภาวะ anaphylaxis<br>
@@ -1070,17 +1060,7 @@ anaph:{c:'#c2185b',name:'Anaphylaxis 2017',sub:'แนวทางการร�
 • ให้บัตรประจำตัวผู้ป่วยที่บอกถึงโรคและการรักษาเบื้องต้น<br>
 • ให้ผู้ป่วยพกยาฉีด epinephrine ติดตัวตลอดเวลา (พร้อมสาธิตวิธีใช้ที่ถูกต้อง)
  </div></div>
- <div class="card" style="--c:#7b3fe4"><h2 class="f">สาเหตุและเกณฑ์การวินิจฉัยภาวะ Anaphylaxis (Checklist)</h2><div class="pad" style="line-height:1.6">
-<b>สาเหตุของภาวะ anaphylaxis</b><br>
-<b>1. Immunologic mechanisms ชนิด IgE-dependent:</b> อาหาร (อาหารทะเล ปลา นม ไข่ แป้งสาลี), ยาปฏิชีวนะ (beta-lactams, sulfonamides, quinolones, macrolides), แมลง Hymenoptera, aeroallergens, occupational allergens, radiocontrast media, อื่น ๆ (ยางธรรมชาติ น้ำอสุจิ)<br>
-<b>2. Immunologic mechanisms ชนิด IgE-independent:</b> NSAIDs, radiocontrast media, monoclonal antibodies, อื่น ๆ (protamine, immunoglobulin, albumin, dextrans)<br>
-<b>3. Non-immunologic mechanisms:</b> ethanol, ยา opioids, ปัจจัยทางกายภาพ (ออกกำลังกาย ความร้อน ความเย็น แสงแดด)<br>
-<b>4. Idiopathic anaphylaxis:</b> ไม่พบสาเหตุ (ร้อยละ 8-60)
-<hr style="border:0;border-top:1px solid var(--line);margin:12px 0">
-<b>เกณฑ์การวินิจฉัย (เข้าเกณฑ์ 1 ใน 3 ข้อ)</b><br>
-<b>1. ไม่มีประวัติสัมผัสสารที่น่าจะเป็นสารก่อภูมิแพ้:</b> อาการระบบผิวหนังหรือเยื่อบุเฉียบพลัน <u>ร่วมกับ</u> อาการระบบหายใจ <u>หรือ</u> ความดันโลหิตลดลง<br>
-<b>2. มีประวัติสัมผัสสารที่น่าจะเป็นสารก่อภูมิแพ้:</b> มีอาการเฉียบพลัน <b>≥ 2 ระบบ</b> จาก (ผิวหนัง/เยื่อบุ, ระบบหายใจ, ความดันโลหิตลดลง, ระบบทางเดินอาหาร)<br>
-<b>3. มีประวัติสัมผัสสารที่ทราบว่าแพ้:</b> ความดันโลหิตลดลงเฉียบพลัน (ผู้ใหญ่ SBP &lt; 90 mmHg หรือลดลง &gt; 30% · เด็ก &lt; 70 mmHg [1 ด.–1 ปี], &lt; 70+(2×อายุ) [1–10 ปี], &lt; 90 mmHg [11–17 ปี])
+ <div class="card" style="--c:#7b3fe4"><h2 class="f">สาเหตุและเกณฑ์การวินิจฉัยภาวะ Anaphylaxis (Checklist)</h2><div class="pad" style="line-height:1.6"><b>สาเหตุของภาวะ anaphylaxis</b><br><b>1. Immunologic mechanisms ชนิด IgE-dependent:</b> อาหาร (อาหารทะเล ปลา นม ไข่ แป้งสาลี), ยาปฏิชีวนะ (beta-lactams, sulfonamides, quinolones, macrolides), แมลง Hymenoptera, aeroallergens, occupational allergens, radiocontrast media, อื่น ๆ (ยางธรรมชาติ น้ำอสุจิ)<br><b>2. Immunologic mechanisms ชนิด IgE-independent:</b> NSAIDs, radiocontrast media, monoclonal antibodies, อื่น ๆ (protamine, immunoglobulin, albumin, dextrans)<br><b>3. Non-immunologic mechanisms:</b> ethanol, ยา opioids, ปัจจัยทางกายภาพ (ออกกำลังกาย ความร้อน ความเย็น แสงแดด)<br><b>4. Idiopathic anaphylaxis:</b> ไม่พบสาเหตุ (ร้อยละ 8-60)<hr style="border:0;border-top:1px solid var(--line);margin:12px 0"><b>เกณฑ์การวินิจฉัยภาวะ anaphylaxis โดยใช้อาการและอาการแสดง (เมื่อมีอาการเข้าเกณฑ์ 1 ใน 3 ข้อ)</b><br><b>1. ไม่มีประวัติสัมผัสสารที่น่าจะเป็นสารก่อภูมิแพ้:</b> อาการระบบผิวหนังหรือเยื่อบุเฉียบพลัน <u>ร่วมกับ</u> อาการระบบหายใจ <u>หรือ</u> ความดันโลหิตลดลง<br><b>2. มีประวัติสัมผัสสารที่น่าจะเป็นสารก่อภูมิแพ้:</b> มีอาการเฉียบพลัน <b>≥ 2 ระบบ</b> จาก (ผิวหนัง/เยื่อบุ, ระบบหายใจ, ความดันโลหิตลดลง, ระบบทางเดินอาหาร)<br><b>3. มีประวัติสัมผัสสารที่ทราบว่าแพ้:</b> ความดันโลหิตลดลงเฉียบพลัน (ผู้ใหญ่ SBP &lt; 90 mmHg หรือลดลง &gt; 30% · เด็ก &lt; 70 mmHg [1 ด.–1 ปี], &lt; 70+(2×อายุ) [1–10 ปี], &lt; 90 mmHg [11–17 ปี])
  </div></div>
  </div>`}
 };
@@ -1093,13 +1073,9 @@ function render(){
  if(pk==='cross_full'){
   const q=$('xq'),rows=[...$('xt').querySelectorAll('tbody tr')];
   const fil=()=>{const v=q.value.trim().toLowerCase();let c=0;rows.forEach(r=>{const ok=!v||r.textContent.toLowerCase().includes(v);r.hidden=!ok;if(ok)c++});$('xn').textContent=`แสดง ${c}/${rows.length} แถว`};
-  q.oninput=fil;fil();
- }
+  q.oninput=fil;fil(); }
 }
 $('ppick').onclick=e=>{const b=e.target.closest('button');if(b){pk=b.dataset.p;render()}};
 render();
-})();
-</script>
-</body>
-</html>
-```[cite: 22, 23, 24, 25, 26, 27, 29]
+})();</script></body></html>
+```[cite: 30, 31, 32, 33, 34, 35, 36, 37]
