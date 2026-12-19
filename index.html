@@ -851,7 +851,8 @@ const tree=root=>`<ul class="tr">${root}</ul>`;
 const P=(k,n,s)=>`<button type="button" data-p="${k}" style="--k:${s[0]}"><b>${n}</b><span>${s[1]}</span></button>`;
 
 const PT={
-card:{c:'#0a5cff',name:'แนวทางการออกบัตรแพ้ยา',sub:'1 · คัดแยกออกบัตร / ข้อควรระวัง',
+/* --- 4 หัวข้อเดิม --- */
+card:{c:'#0a5cff',name:'แนวทางการออกบัตรแพ้ยา',sub:'เดิม 1 · คัดแยกออกบัตร / ข้อควรระวัง',
  html:`<h2 class="ptitle">แนวทางการออกบัตรแพ้ยา</h2>
  <div class="tw"><div class="forest">
   ${tree(nd('kq','<p>อาการที่เกิดขึ้น สามารถอธิบายได้จากฤทธิ์ทางเภสัชวิทยา (type A) หรือไม่</p>',[
@@ -874,7 +875,7 @@ card:{c:'#0a5cff',name:'แนวทางการออกบัตรแพ�
  <div class="pnote"><u>หมายเหตุ</u> กรณี<u>สงสัยการแพ้ยา</u> แต่ยัง<u>ไม่สรุป</u>ยาที่แพ้ ให้ใส่<u>ชื่อยาทุกตัวที่สงสัย</u> และระบุข้อความ “<b>อยู่ระหว่างการประเมิน</b>”</div>
  </div>`},
 
-allop:{c:'#e6261f',name:'Allopurinol',sub:'2 · แนวทางการให้ยาต่อ / ออกบัตร',
+allop:{c:'#e6261f',name:'Allopurinol',sub:'เดิม 2 · แนวทางการให้ยาต่อ / ออกบัตร',
  html:`<h2 class="ptitle">แนวทางการออกบัตรแพ้ยา Allopurinol</h2>
  <div class="tw"><div class="forest">
   ${tree(nd('kq','<p>เกิดผื่นแพ้ยาที่มีความรุนแรงหรือไม่ เช่น SJS, TEN, DRESS, AGEP, EEM</p>',[
@@ -887,7 +888,7 @@ allop:{c:'#e6261f',name:'Allopurinol',sub:'2 · แนวทางการใ�
   ]))}
  </div></div>`},
 
-tb:{c:'#f5a400',name:'Anti-TB drugs',sub:'3 · ผื่นแพ้ยา / แพ้ยาซ้ำ',
+tb:{c:'#f5a400',name:'Anti-TB drugs',sub:'เดิม 3 · ผื่นแพ้ยา / แพ้ยาซ้ำ',
  html:`<h2 class="ptitle">แนวทางการออกบัตรแพ้ยาและจัดการ Anti-TB drugs</h2>
  <div class="tw"><div class="forest">
   ${tree(nd('kq','<p>อาการไม่พึงประสงค์จากยาต้านวัณโรค</p>',[
@@ -900,7 +901,7 @@ tb:{c:'#f5a400',name:'Anti-TB drugs',sub:'3 · ผื่นแพ้ยา / แ
   ]))}
  </div></div>`},
 
-cross:{c:'#00a05a',name:'ยาที่แพ้ข้ามกลุ่ม',sub:'4 · ตารางสรุป Cross-reactivity',
+cross:{c:'#00a05a',name:'ยาที่แพ้ข้ามกลุ่ม (สรุปเดิม)',sub:'เดิม 4 · ตารางสรุป Cross-reactivity',
  html:`<h2 class="ptitle">ตารางสรุปกลุ่มยาที่ควรระวังการแพ้ข้ามกลุ่ม (Cross-reactivity)</h2>
  <div class="xbar"><input class="tx" id="xq" placeholder="ค้นหาชื่อยา หรือกลุ่มยา..."><span id="xn"></span></div>
  <div class="xw"><table class="xt" id="xt">
@@ -910,7 +911,226 @@ cross:{c:'#00a05a',name:'ยาที่แพ้ข้ามกลุ่ม',su
   <tr style="--gc:#e6261f"><td class="g">NSAIDs</td><td class="s">Diclofenac / Ibuprofen / Naproxen / Aspirin</td><td class="x">COX-1 inhibitors ทุกตัว (กรณี cross-reactive)</td><td class="e">แยกประวัติ cross-reactive vs selective · พิจารณา Paracetamol หรือ Selective COX-2 (Celecoxib/Etoricoxib)</td></tr>
   <tr style="--gc:#f5a400"><td class="g">Sulfonamides</td><td class="s">Co-trimoxazole / Sulfasalazine / Dapsone</td><td class="x">Antibiotic sulfonamides</td><td class="e">มักไม่แพ้ข้ามไปกลุ่ม non-antibiotic (เช่น furosemide, thiazide, celecoxib) แต่ควรระวังในรายที่แพ้รุนแรง (SCARs)</td></tr>
   <tr style="--gc:#7b3fe4"><td class="g">Anticonvulsants</td><td class="s">Carbamazepine / Phenytoin / Phenobarbital</td><td class="x">Aromatic anticonvulsants</td><td class="e">ห้ามใช้ข้ามกลุ่มในรายที่แพ้รุนแรง (SJS/TEN, DRESS) · พิจารณา Levetiracetam, Valproate หรือ Gabapentin</td></tr>
- </tbody></table></div>`}
+ </tbody></table></div>`},
+
+/* --- 6 หัวข้อใหม่จากไฟล์ True allergy_2.pdf (ไม่แก้คำ) --- */
+nsaid:{c:'#e6261f',name:'NSAIDs',sub:'ใหม่ 1 · แนวทางการออกบัตรแพ้ยาแก้ปวด NSAIDs',
+ html:`<h2 class="ptitle">แนวทางการออกบัตรแพ้ยาแก้ปวด NSAIDS</h2>
+ <div class="tw"><div class="forest">
+  ${tree(nd('kq','<p>แนวทางการออกบัตรแพ้ยาแก้ปวด NSAIDS</p>',[
+    nd('kn','<p>เคยใช้ยา NSAIDs มาก่อน ไม่แพ้</p>',[
+      nd('kq','<p>เป็นยาที่โครงสร้างต่างกัน</p>',[
+        nd('kr','<p><b>True allergy</b></p><p>หมายเหตุในบัตรแพ้ยาว่า ควรหลีกเลี่ยงยาที่มีโครงสร้างเหมือนกัน (ระบุ)</p>',[],1)
+      ],1),
+      nd('kq','<p>เป็นยาที่โครงสร้างเหมือนกัน</p>',[
+        nd('kr','<p><b>True allergy - เป็นไปได้น้อย ควรประเมินซ้ำ</b></p><p>หมายเหตุในบัตรแพ้ยาว่า สามารถใช้ยาชนิดอื่นในกลุ่มเดียวกันได้ (ระบุ)</p>',[],1)
+      ],1)
+    ],1),
+    nd('kn','<p>เคยแพ้ยา NSAIDs มาก่อน</p>',[
+      nd('kq','<p>แพ้ยาที่โครงสร้างต่างกัน</p>',[
+        nd('kr','<p>กรณีแพ้แบบ MP rash, fixed drug : เป็น true allergy</p><p>หมายเหตุ ในบัตรแพ้ยาว่า ควรหลีกเลี่ยงยาที่มีโครงสร้างเหมือนกัน (ระบุ)</p>',[],1),
+        nd('kr','<p>**กรณีแพ้แบบ urticaria, angioedema, asthma, anaphylaxis : อาจเป็น true or pseudoallergy</p><p>หมายเหตุในบัตรแพ้ยาว่า ควรหลีกเลี่ยงการใช้ NSAIDS ที่ยับยั้ง COX-1 หากมีความจำเป็นต้องใช้ยาควรเลี่ยงไปใช้กลุ่มอื่นหรือ COX-II แทน หรือถ้ามีประวัติใช้ NSAIDS ตัวใดได้ ให้เลือกใช้ตัวนั้น</p>',[],1),
+        nd('kr','<p>กรณีแพ้แบบ SJS, TEN: เป็น true allergy</p><p>หมายเหตุ ในบัตรแพ้ยาว่า ควรหลีกเลี่ยงยา NSAIDS และเลือกใช้ยาแก้ปวดกลุ่มอื่นแทน</p>',[],1)
+      ],1),
+      nd('kq','<p>แพ้ยาที่โครงสร้างเหมือนกัน</p>',[
+        nd('kr','<p>หมายเหตุในบัตรแพ้ยาว่า ควรหลีกเลี่ยงยาที่มีโครงสร้างเหมือนกัน (ระบุ)</p>',[],1)
+      ],1)
+    ],1),
+    nd('kn','<p>ไม่เคยใช้ NSAIDs มาก่อน</p>',[
+      nd('kr','<p>กรณีแพ้แบบ MP rash, fixed drug : เป็น true allergy</p><p>หมายเหตุในบัตรแพ้ยาว่า ควรหลีกเลี่ยงยาที่มีโครงสร้างเหมือนกัน (ระบุ)</p>',[],1),
+      nd('kr','<p>กรณีแพ้แบบ urticaria, asthma, angioedema, anaphylaxis + มีประวัติ asthma, ภูมิแพ้ : เป็น Pseudoallergy</p><p>* กรณีแพ้แบบ urticaria, asthma, angioedema, anaphylaxis แต่ไม่มีประวัติ asthma, ภูมิแพ้ อาจเป็น true or pseudoallergy</p><p>หมายเหตุในบัตรแพ้ยาว่า ควรหลีกเลี่ยงการใช้ NSAIDs ที่ยับยั้ง COX-1 หากมีความจำเป็นต้องใช้ยา ควรเลี่ยงไปใช้กลุ่มอื่นหรือใช้ยา COX-II แทน</p>',[],1),
+      nd('kr','<p>* กรณีแพ้แบบ SJS, TEN: เป็น true allergy</p><p>หมายเหตุในบัตรแพ้ยาว่า ควรหลีกเลี่ยงยากลุ่ม NSAIDs และเลือกใช้ยาแก้ปวดกลุ่มอื่นแทน</p>',[],1)
+    ],1)
+  ]))}
+ </div></div>`},
+
+anticonv:{c:'#f5a400',name:'ยากันชัก',sub:'ใหม่ 2 · การจัดการผู้ป่วยที่มีประวัติแพ้ยากันชัก',
+ html:`<h2 class="ptitle">การจัดการผู้ป่วยที่มีประวัติแพ้ยากันชัก</h2>
+ <div class="tw"><div class="forest">
+  ${tree(nd('kq','<p>มีประวัติแพ้ยากันชัก</p>',[
+    nd('kn','<div class="bh">แพ้ยาในกลุ่ม Aromatic ring</div><p>- Phenytoin (Dilantin®)<br>- Phenobarbital (Gardenal®)<br>- Lamotrigine (Lamictal)<br>- Carbamazepine (Tegretol)</p>',[
+      nd('kq','<p>อาการแพ้ไม่รุนแรง เช่น MP rash, Pruritus, fixed drug eruption, other</p>',[
+        nd('kr','<p>หลีกเลี่ยงการใช้ยาที่เคยแพ้ หรือเลือกใช้ยาที่เคยใช้แล้วไม่แพ้ หากจำเป็นต้องใช้ยาตัวอื่นในกลุ่ม Aromatic ring ควรสังเกตอาการหลังใช้ยาต่ออย่างใกล้ชิด หรือเปลี่ยนไปใช้กลุ่ม Non-Aromatic ring แทน</p>',[],1)
+      ],1),
+      nd('kq','<p>อาการแพ้รุนแรง เช่น ผื่นแพ้แบบ SJS, TEN, DRESS, Anaphylaxis</p>',[
+        nd('kr','<p>หลีกเลี่ยงการใช้ยาในกลุ่ม Aromatic ring ให้ consult แพทย์เพื่อเปลี่ยนไปใช้ยาในกลุ่ม Non-Aromatic ring แทน และสังเกตอาการต่ออย่างใกล้ชิด</p>',[],1)
+      ],1)
+    ],1),
+    nd('kn','<div class="bh">แพ้ยาในกลุ่ม Non-Aromatic ring</div><p>- Valproic acid (Depakine®)<br>- Gabapentin (Neurontin)<br>- Benzodiazepines ex. Diazepam, Midazolam, Clonazepam, Clorazepate, Lorazepam<br>- Topiramate (Topamax)<br>- Levetiracetam (Keppra)</p>',[
+      nd('kq','<p>อาการแพ้ไม่รุนแรง เช่น MP rash, Pruritus, fixed drug eruption, other</p>',[
+        nd('kr','<p>ยังไม่มีข้อมูลเรื่องการแพ้ข้ามกันที่ชัดเจน จึงควรหลีกเลี่ยงการใช้ยาที่เคยมีประวัติแพ้ กรณีสั่งใช้ยาอื่นในกลุ่ม Non-Aromatic ring ควรสังเกตอาการหลังใช้ยาต่ออย่างใกล้ชิด</p>',[],1)
+      ],1),
+      nd('kq','<p>อาการแพ้รุนแรง เช่น ผื่นแพ้แบบ SJS, TEN, DRESS, Anaphylaxis</p>',[
+        nd('kr','<p>ยังไม่มีข้อมูลเรื่องการแพ้ข้ามกันที่ชัดเจน จึงควรหลีกเลี่ยงการใช้ยาที่เคยมีประวัติแพ้ กรณีสั่งใช้ยาอื่นในกลุ่ม Non-Aromatic ring ควรสังเกตอาการหลังใช้ยาต่ออย่างใกล้ชิด</p>',[],1)
+      ],1)
+    ],1)
+  ]))}
+ </div></div>`},
+
+sulfa:{c:'#7b3fe4',name:'Sulfonamides',sub:'ใหม่ 3 · การจัดการผู้ป่วยที่มีประวัติแพ้ยา sulfonamides',
+ html:`<h2 class="ptitle">การจัดการผู้ป่วยทีมีประวัติแพ้ยา Sulfonamides</h2>
+ <div class="tw"><div class="forest">
+  ${tree(nd('kq','<p>มีประวัติแพ้ยา Antibiotic-Sulfonamides</p>',[
+    nd('kn','<p>อาการแพ้แบบรุนแรง เช่น SJS, TEN, Anaphylaxis</p>',[
+      nd('kr','<p>Absolute contraindication ห้ามใช้ยาในกลุ่ม Antibiotic-Sulfonamides อีก</p>',[
+        nd('kr','<p>หากมีการสั่งใช้ยาในกลุ่ม Antibiotic-Sulfonamides อีก ควร consult แพทย์ทุกครั้ง</p>',[],1)
+      ],1)
+    ],1),
+    nd('kn','<p>แพ้แบบ urticaria, angioedema, bronchospasm, BP drop</p>',[
+      nd('kr','<p>หลีกเลี่ยงการใช้ยาตัวอื่นในกลุ่ม Antibiotic-Sulfonamides หรือถ้าจำเป็นไม่มียาทางเลือกให้ใช้ ควรทำ desensitization</p>',[],1)
+    ],1),
+    nd('kn','<p>แพ้แบบอื่น ๆ เช่น MP rash, Fixed drug eruption หรือไม่ทราบ</p>',[
+      nd('kr','<p>หลีกเลี่ยงการใช้ยาที่แพ้ซ้ำ หรือเปลี่ยนไปใช้ยาทางเลือกแทน กรณีสั่งใช้ยาตัวอื่นที่อยู่ในกลุ่ม Antibiotic-Sulfonamides ควร monitor อย่างใกล้ชิด</p>',[],1)
+    ],1)
+  ]))}
+ </div>
+ <div class="pnote">หมายเหตุ : กรณีที่มีการสั่งยากลุ่ม Non-antibiotic Sulfonamides ถึงแม้จะมีรายงานการแพ้ข้ามกลุ่มกันได้น้อย แต่หากมีความจำเป็นต้องใช้ยา ก็ควรเฝ้าระวังการแพ้ต่ออย่างใกล้ชิด โดยเฉพาะในรายที่แพ้ยาที่มีอาการรุนแรง เช่น SJS, TEN, Anaphylaxis</div>
+ </div>`},
+
+bl_no:{c:'#0a5cff',name:'Beta-lactam (ไม่เคยแพ้)',sub:'ใหม่ 4.1 · กรณีไม่เคยแพ้ยากลุ่ม beta-lactam มาก่อน',
+ html:`<h2 class="ptitle">แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam- [กรณีไม่เคยแพ้ยากลุ่ม beta-lactam มาก่อน]</h2>
+ <div class="tw"><div class="forest">
+  ${tree(nd('kq','<p>เคยใช้ยากลุ่ม Beta-lactam มาก่อน</p>',[
+    nd('kn','<p>เป็นยาที่มี R-chainเหมือนกัน</p>',[
+      nd('kr','<p>หมายเหตุในบัตรแพ้ยาว่า เคยใช้ยา x ได้ น่าจะแพ้แบบ hole moleculeอาจพิจารณาใช้ยาbeta-lactamชนิดอื่นได้</p>',[],1)
+    ],1),
+    nd('kn','<p>เป็นยาที่มี R-chainต่างกัน</p>',[
+      nd('kr','<p>หมายเหตุในบัตรแพ้ยาว่า เคยใช้ยา x ได้ น่าจะแพ้แบบ hole moleculeหรือ R-chain ควรหลีกเลี่ยงการใช้ยาที่มี R-chain เหมือนกัน (ระบุ)</p>',[],1)
+    ],1)
+  ]))}
+  ${tree(nd('kq','<p>ไม่เคยใช้ยากลุ่ม Beta-lactam มาก่อน</p>',[
+    nd('kn','<p>อาจแพ้แบบ hole molecule, R-chainหรือ Beta-lactam ring</p>',[
+      nd('kq','<p>แพ้แบบ SJS, TEN, Anaphylaxis</p>',[
+        nd('kr','<p>หมายเหตุในบัตรแพ้ยาว่า ไม่ทราบประวัติการใช้ยา Beta-lactamมาก่อน <u>ห้ามใช้ยาในกลุ่มนี้</u></p>',[],1)
+      ],1),
+      nd('kq','<p>แพ้แบบ angioedema, urticaria, BP drop, bronchospasm,</p>',[
+        nd('kr','<p>หมายเหตุในบัตรแพ้ยาว่า ไม่ทราบประวัติการใช้ยา Beta-lactam มาก่อน ควรหลีกเลี่ยงการใช้ยากลุ่มนี้ ถ้าจำเป็นต้องใช้ควรทำการ desensitization</p>',[],1)
+      ],1),
+      nd('kq','<p>แพ้แบบ MP rash หรือแบบอื่น ๆ</p>',[
+        nd('kr','<p>หมายเหตุในบัตรแพ้ยาว่า ไม่ทราบประวัติการใช้ยา Beta-lactamมาก่อน ควรหลีกเลี่ยงการใช้ยาที่มี R-chainเหมือนกัน (ระบุ)</p>',[],1)
+      ],1)
+    ],1)
+  ]))}
+ </div>
+ <div class="pnote">หมายเหตุ : ประวัติการใช้ยากลุ่ม Beta-lactam ควรพิจารณาระยะเวลาการใช้ยาร่วมด้วย เนื่องจากการได้รับยาในระยะเวลาสั้นๆ อาจยังไม่สามารถกระตุ้นระบบภูมิคุ้มกันของร่างกายให้ทำงานอย่างเต็มที่ ทำให้ผู้ป่วยยังไม่แสดงอาการแพ้ยาชนิดนั้น จึงอาจนำไปสู่การประเมินที่ผิดพลาดได้</div>
+ </div>`},
+
+bl_yes:{c:'#00838f',name:'Beta-lactam (เคยแพ้)',sub:'ใหม่ 4.2 · กรณีเคยแพ้ยากลุ่ม Beta-lactam มาก่อน',
+ html:`<h2 class="ptitle">แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam -- [กรณีเคยแพ้ยากลุ่ม Beta-lactam มาก่อน]</h2>
+ <div class="tw"><div class="forest">
+  ${tree(nd('kq','<p>เคยแพ้ยาที่มี R-chain เหมือนกัน</p>',[
+    nd('kn','<p>เคยใช้ยาที่มี R-chain ต่างกันได้</p>',[
+      nd('kr','<p>หมายเหตุในบัตรแพ้ยาว่า เคยใช้ยา X ได้ น่าจะแพ้แบบ R-chain ควรหลีกเลี่ยงการใช้ยาที่มี R-chain เหมือนกัน (ระบุ)</p>',[],1)
+    ],1),
+    nd('kn','<p>ไม่เคยใช้ยาที่มี R-chain ต่างกัน</p>',[
+      nd('kq','<p>อาจแพ้แบบ hole molecule, R-chain หรือ Beta-lactam ring</p>',[
+        nd('kq','<p>แพ้แบบ SJS, TEN, Anaphylaxis</p>',[
+          nd('kr','<p>หมายเหตุในบัตรแพ้ยาว่า ไม่ทราบประวัติการใช้ยา Beta-lactam ข้ามกลุ่ม <u>ห้ามใช้ยาในกลุ่มนี้</u></p>',[],1)
+        ],1),
+        nd('kq','<p>แพ้แบบ Angioedema, urticaria, BP drop, bronchospasm,</p>',[
+          nd('kr','<p>หมายเหตุในบัตรแพ้ยาว่า ไม่ทราบประวัติการใช้ยา Beta-lactam ข้ามกลุ่ม ควรหลีกเลี่ยงการใช้ยากลุ่มนี้ ถ้าจำเป็นต้องใช้ควรทำการ Desensitization</p>',[],1)
+        ],1),
+        nd('kq','<p>แพ้แบบ MP rash หรือแบบอื่น ๆ</p>',[
+          nd('kr','<p>หมายเหตุในบัตรแพ้ยาว่า ไม่ทราบประวัติการใช้ยา Beta-lactam ข้ามกลุ่ม ควรหลีกเลี่ยงการใช้ยาที่มี R-chain เหมือนกัน (ระบุ)</p>',[],1)
+        ],1)
+      ],1)
+    ],1),
+    nd('kn','<p>ไม่ทราบประวัติการใช้ยา Beta-lactam อื่น</p>',[
+      nd('kq','<p>ใช้เกณฑ์เดียวกับ ไม่เคยใช้ยาที่มี R-chain ต่างกัน (อาจแพ้แบบ hole molecule, R-chain หรือ Beta-lactam ring)</p>',[],1)
+    ],1)
+  ]))}
+  ${tree(nd('kq','<p>เคยแพ้ยาที่มี R-chain ต่างกัน</p>',[
+    nd('kn','<p>เคยใช้ยา Beta-lactam บางชนิดได้</p>',[
+      nd('kr','<p>หมายเหตุในบัตรแพ้ยาว่า เคยใช้ยา X ได้ อาจแพ้แบบ hole molecule หรือ R-chain ควรหลีกเลี่ยงการใช้ยาที่มี R-chain เหมือนกัน (ระบุ)</p>',[],1)
+    ],1)
+  ]))}
+ </div>
+ <div class="pnote">หมายเหตุ : ประวัติการใช้ยากลุ่ม Beta-lactam ควรพิจารณาระยะเวลาการใช้ยาร่วมด้วย เนื่องจากการได้รับยาในระยะเวลาสั้นๆ อาจยังไม่สามารถกระตุ้นระบบภูมิคุ้มกันของร่างกายให้ทำงานอย่างเต็มที่ ทำให้ผู้ป่วยยังไม่แสดงอาการแพ้ยาชนิดนั้น จึงอาจนำไปสู่การประเมินที่ผิดพลาดได้</div>
+ </div>`},
+
+cross_full:{c:'#00a05a',name:'ตารางยาแพ้ข้ามกลุ่ม (เต็ม)',sub:'ใหม่ 5 · ยาในกลุ่มต่างๆที่มีโอกาสแพ้ข้าม',
+ html:`<h2 class="ptitle">ยาในกลุ่มต่าง ๆ ต่อไปนี้มีโอกาสแพ้ข้ามกันได้ ควรหลีกเลี่ยงการใช้ยาที่มีสูตรโครงสร้างในกลุ่มเดียวกันหรือใกล้เคียงกัน</h2>
+ <div class="xbar"><input class="tx" id="xq" placeholder="ค้นหาชื่อยา หรือกลุ่มยา..."><span id="xn"></span></div>
+ <div class="xw"><table class="xt" id="xt">
+ <thead><tr style="background:var(--soft);font-weight:700"><td>กลุ่มยา</td><td>กลุ่มย่อย</td><td>รายชื่อยา</td></tr></thead>
+ <tbody>
+  <tr style="--gc:#0a5cff"><td class="g" rowspan="11">B-lactam</td><td class="s" rowspan="4">R1 เหมือนกัน ตรงตำแหน่งที่ 7</td><td class="e">Penicillin G, Cefoxitin, Cephalothin, Cephaloridine</td></tr>
+  <tr style="--gc:#0a5cff"><td class="e">Ampicillin, Ampicillin+Sulbactam (Unasyn, Sulbacin), Cefaclor, Amoxycillin, Amoxicillin+clavulanic acid (Augmentin"), Cephalexin (Toflex"), Cephradine, Cefprozil, Cefatrizine, Cefadroxil</td></tr>
+  <tr style="--gc:#0a5cff"><td class="e">Cefotaxime (Claforan), Ceftriaxone, Cefepime, Cefpirome, Ceftizoxime, Cefpodoxime, Cefetamet, Cefteram</td></tr>
+  <tr style="--gc:#0a5cff"><td class="e">Ceftazidime (Fortum), Aztreonam</td></tr>
+  <tr style="--gc:#0a5cff"><td class="s" rowspan="5">R2 เหมือนกัน ตรงตำแหน่งที่ 3</td><td class="e">Cephalexin (Toflex), Cefadroxil, Cephradine</td></tr>
+  <tr style="--gc:#0a5cff"><td class="e">Cefoperazone+Sulbactam (Salbactam), Cefamandole, Cefotetan, Cefmetazole</td></tr>
+  <tr style="--gc:#0a5cff"><td class="e">Cefotaxime (Claforan®), Cephalothin, Cephapirin · Ceftazidime (Fortum), Cefsulodin · Cefuroxime, Cefoxitin</td></tr>
+  <tr style="--gc:#0a5cff"><td class="e">Cefixime (Cefspan), Cefdinir (Omnicef)</td></tr>
+  <tr style="--gc:#0a5cff"><td class="e">Ceftibuten, Ceftizoxime</td></tr>
+  <tr style="--gc:#0a5cff"><td class="s">Carbapenems</td><td class="e">Imipenem+Cilastin (Tienam), Meropenem, Ertapenem (Invenz), Doripenem</td></tr>
+  <tr style="--gc:#0a5cff"><td class="s">Monobactams</td><td class="e">Aztreonam</td></tr>
+
+  <tr style="--gc:#e6261f"><td class="g" rowspan="6">NSAIDS</td><td class="s">Salicylic acids</td><td class="e">Aspirin, Salicylate, 5-Aminosalicylate (5-AS)</td></tr>
+  <tr style="--gc:#e6261f"><td class="s">Acetic acids</td><td class="e">Indomethacin, Sulindac (Clinoni), Ketorolac (Ketolac), Diclofenac</td></tr>
+  <tr style="--gc:#e6261f"><td class="s">Propionic acids</td><td class="e">Ibuprofen, Naproxen, Ketoprofen, Nabumetone</td></tr>
+  <tr style="--gc:#e6261f"><td class="s">Oxicams</td><td class="e">Piroxicam, Meloxicam (Mobic), Tenoxicam</td></tr>
+  <tr style="--gc:#e6261f"><td class="s">Fenamates</td><td class="e">Mefenamic acid (Ponstan), Floctafenine (Idarac)</td></tr>
+  <tr style="--gc:#e6261f"><td class="s">Coxib</td><td class="e">Celecoxib (Celebrex®), Etoricoxib (Arcoxia), Parecoxib (Dynastat), Nimesulide, Rofecoxib, Valdecoxib, Lumiracoxib</td></tr>
+
+  <tr style="--gc:#f5a400"><td class="g" rowspan="3">Anticonvulsant</td><td class="s">Aromatic ring</td><td class="e">Phenytoin (Dilantin), Phenobarbital, Carbamazepine, Lamotrigine (Lamictal)</td></tr>
+  <tr style="--gc:#f5a400"><td class="s">NonAromatic -ring</td><td class="e">Valproic acid (Depakine®), Gabapentin (Neurontin), Topiramate (Topamax ), Levetiracetam (Keppra)</td></tr>
+  <tr style="--gc:#f5a400"><td class="s">Benzodiazepines</td><td class="e">Diazepam (Valium), Midazolam (Dormicum), Clonazepam, Lorazepam, Clorazepate (Tranxene)</td></tr>
+
+  <tr style="--gc:#7b3fe4"><td class="g" rowspan="3">Sulfonamides</td><td class="s">Antibiotic Sulfonamides</td><td class="e">Sulfamethoxazole+Trimetoprim (Bactrim), Dapsone, Sulfadiazine</td></tr>
+  <tr style="--gc:#7b3fe4"><td class="s">Non-Antibiotic Sulfonamides</td><td class="e">Acetazolamide (Diamox), Indapamide (Natrilix), Furosemide (Lasix), Probenecid, Hydrochlorothiazide (HCTZ, Moduretic), Glimepiride (Amaryl), Gliclazide (Diamicron®), Glibenclamide (Daonil), Glipizide (Minidiab), Sufapyridine (Salazopyrin EN), Sumatriptan, Celecoxib (Celebrex), Parecoxib (Dynastat), Topiramate (Topamax®), Sulfasalazine (Salazine), Tamsulosin (Hanal Ocas)</td></tr>
+  <tr style="--gc:#7b3fe4"><td class="s">Antiretroviral Sulfonamides</td><td class="e">Amprenavir, Darunavir</td></tr>
+
+  <tr style="--gc:#00838f"><td class="g">Fluoroquinolones</td><td class="s">—</td><td class="e">Norfloxacin, Ciprofloxacin, Levofloxacin (Cravit), Moxifloxacin (Avelox), Ofloxacin, Gatifloxacin (Zymar), Gamifloxacin, Sitafloxacin (Gracevit)</td></tr>
+
+  <tr style="--gc:#c2185b"><td class="g" rowspan="5">Corticosteroids</td><td class="s">Group A (Cross A &amp; D2)</td><td class="e">Fluorometholone (Flu-oph), Methylprednisolone acetate (Solu-Medrol), Prednisolone, Hydrocortisone acetate</td></tr>
+  <tr style="--gc:#c2185b"><td class="s">Group B (Cross B &amp; D1 &amp; D2)</td><td class="e">Budesonide (Budecort, Rhinocort, Symbicort®, Pulmicort®), Triamcinolone acetonide (Kanolone, Kenalog)</td></tr>
+  <tr style="--gc:#c2185b"><td class="s">Group C (Cross C)</td><td class="e">Betamethasone, Dexamethasone</td></tr>
+  <tr style="--gc:#c2185b"><td class="s">Group D1 (Cross B &amp; D1)</td><td class="e">Beclomethasone dipropionate (Beconase), Mometasonefuroate (Nasonex", Elomet), Betamethasone dipropionate, Clobetasol propionate (Dermovate®), Fluticasone propionate (Flixotide, Seretide®, Flixonase)</td></tr>
+  <tr style="--gc:#c2185b"><td class="s">Group D2 (Cross A &amp; B &amp; D2)</td><td class="e">Hydrocortisone aceponate, Hydrocortisone 17-butyrate, Methylprednisolone aceponate</td></tr>
+ </tbody></table>
+ <div class="xfoot"><span>งานติดตามอาการไม่พึงประสงค์จากการใช้ยา กลุ่มงานเภสัชกรรม โรงพยาบาลมหาสารคาม</span></div>
+ </div>`},
+
+anaph:{c:'#c2185b',name:'Anaphylaxis 2017',sub:'ใหม่ 6 · แนวทางการรักษาภาวะ anaphylaxis เบื้องต้น',
+ html:`<h2 class="ptitle">แนวทางการรักษาภาวะ anaphylaxis เบื้องต้น (Clinical Practice Guidelines for Anaphylaxis 2017)</h2>
+ <div class="tw"><div class="forest">
+  ${tree(nd('kq','<p>อาการที่สงสัยว่าเป็น anaphylaxis</p>',[
+    nd('kn','<p>วินิจฉัยตามเกณฑ์ภาวะ anaphylaxis</p>',[
+      nd('kq','<p>ประเมินอาการเบื้องต้น airway, breathing, circulation</p>',[
+        nd('kr','<p><b>ฉีด epinephrine (1:1000) 0.01 มล./กก. IM</b><br>ขนาดสูงสุด คือ 0.3 มล. (เด็ก) และ 0.5 มล. (ผู้ใหญ่)<br>และตามทีมฉุกเฉินของโรงพยาบาล</p>',[
+          nd('kq','<p>ประเมินการตอบสนอง</p>',[
+            nd('kn','<div class="bh">ดีขึ้น</div><p>• พิจารณาสังเกตอาการ “อย่างน้อย 4-8 ชม."<br>• “พิจารณารับตัวไว้รักษาในโรงพยาบาล" เมื่อมีข้อบ่งชี้<br>• ให้ยา antihistamine (± prednisolone) (รับประทานต่อที่บ้าน 3-5 วัน)<br>• ให้ความรู้เรื่องภาวะ anaphylaxis<br>• "สอนการใช้ epinephrine"<br>• ส่งปรึกษาแพทย์ผู้เชี่ยวชาญเฉพาะทาง (หากทำได้)</p>',[],1),
+            nd('kr','<div class="bh">ไม่ดีขึ้น</div><p>พิจารณาให้: H1 and H2 antihistamines, Corticosteroids<br>พิจารณาให้ตามความจำเป็น: ออกซิเจน, สารน้ำ, Inhaled bronchodilators, Glucagon/Atropine (กรณีผู้ป่วยได้ beta-blocker), Vasopressors, ใส่ท่อหายใจ</p><p><b>กรณีที่มี Cardiopulmonary arrest:</b> CPR · Epinephrine ขนาดสูง, IV · ให้สารน้ำอย่างรวดเร็ว · Atropine (กรณี bradycardia หรือ asystole) · ย้ายเข้า ICU</p>',[],1)
+          ],1)
+        ],1)
+      ],1)
+    ],1)
+  ]))}
+ </div>
+ <div class="card" style="--c:#c2185b"><h2 class="f">ข้อบ่งชี้ในการรับผู้ป่วยไว้รักษาในโรงพยาบาล</h2><div class="pad">
+  1. Severe หรือ protracted anaphylaxis (ได้รับ epinephrine &gt; 1 dose, Hypotension/circulatory collapse, Hypoxemia, ไม่ตอบสนองต่อการรักษา)<br>
+  2. มีประวัติ severe / protracted/biphasic anaphylaxis<br>
+  3. มีโรคอื่นร่วม (asthma, arrhythmia, ได้รับยา beta blocker)<br>
+  4. ไม่มีคนช่วยสังเกตอาการ หรือ บ้านอยู่ไกล
+ </div></div>
+ <div class="card" style="--c:#0a5cff"><h2 class="f">เกณฑ์การส่งต่อ (Referral criteria)</h2><div class="pad">
+  1. สาเหตุหรือการวินิจฉัยไม่ชัดเจน<br>
+  2. ผู้ป่วยต้องการทราบรายละเอียดเชิงลึกเกี่ยวกับโรค<br>
+  3. เกิด anaphylaxis ซ้ำ<br>
+  4. สาเหตุเกิดจากการแพ้พิษแมลงตระกูล Hymenoptera ได้แก่ ผึ้ง ต่อ แตน และมดมีพิษ เพื่อพิจารณาทํา venom immunotherapy<br>
+  5. ผู้ป่วยที่มีอาการหนักมาก<br>
+  6. ภาวะ anaphylaxis สัมพันธ์กับการออกกำลังกาย และ/หรือ อาหารที่รับประทาน<br>
+  7. เกิดอาการขณะทำงานหรือสงสัยว่ามีสาเหตุจากสารที่สัมผัสขณะทำงาน
+ </div></div>
+ <div class="card" style="--c:#00a05a"><h2 class="f">แนวทางการป้องกันการเป็นซ้ำ (Prevention)</h2><div class="pad">
+  • ให้ความรู้เกี่ยวกับภาวะ anaphylaxis<br>
+  • ให้หลีกเลี่ยงสิ่งที่ผู้ป่วยแพ้ (ถ้ามี) อย่างเคร่งครัด<br>
+  • สอนการปฏิบัติตัวแก่ผู้ป่วย เมื่อเกิดอาการ anaphylaxis<br>
+  • ให้บัตรประจำตัวผู้ป่วยที่บอกถึงโรคและการรักษาเบื้องต้น<br>
+  • ให้ผู้ป่วยพกยาฉีด epinephrine ติดตัวตลอดเวลา (พร้อมสาธิตวิธีใช้ที่ถูกต้อง)
+ </div></div>
+ </div>`}
 };
 
 const KS=Object.keys(PT);let pk='card';
@@ -918,9 +1138,9 @@ function render(){
  $('ppick').innerHTML=KS.map(k=>P(k,PT[k].name,[PT[k].c,PT[k].sub])).join('');
  $('ppick').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pk));
  $('pbody').innerHTML=PT[pk].html;
- if(pk==='cross'){
+ if(pk==='cross'||pk==='cross_full'){
   const q=$('xq'),rows=[...$('xt').querySelectorAll('tbody tr')];
-  const fil=()=>{const v=q.value.trim().toLowerCase();let c=0;rows.forEach(r=>{const ok=!v||r.textContent.toLowerCase().includes(v);r.hidden=!ok;if(ok)c++});$('xn').textContent=`แสดง ${c}/${rows.length} กลุ่ม`};
+  const fil=()=>{const v=q.value.trim().toLowerCase();let c=0;rows.forEach(r=>{const ok=!v||r.textContent.toLowerCase().includes(v);r.hidden=!ok;if(ok)c++});$('xn').textContent=`แสดง ${c}/${rows.length} แถว`};
   q.oninput=fil;fil();
  }
 }
