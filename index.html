@@ -159,8 +159,10 @@ summary{padding:10px 14px;cursor:pointer;font-size:15.5px;color:var(--mute)}
 
 /* แนวทางการออกบัตร (Protocol) */
 .prt{--ln:light-dark(#4a5361,#9aa5b3);max-width:1240px;margin:auto;padding:16px}
-.prt .pick{margin-bottom:12px}
-.prt .pick button{min-height:68px}
+.prt .pick{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:14px}
+.prt .pick button{flex:1 1 200px;max-width:260px;min-height:76px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:12px 14px}
+.prt .pick button b{font-size:22px;line-height:1.2}
+.prt .pick button span{font-size:16px;line-height:1.3}
 .ptitle{margin:6px 2px 12px;font:700 22px/1.4 "TH SarabunPSK","Sarabun",sans-serif;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .pbadge{display:inline-block;padding:2px 12px;border-radius:20px;font-size:16px;font-weight:700;color:#fff;letter-spacing:.2px}
 .tw{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 14px 26px;margin-bottom:12px;overflow-x:auto}
@@ -225,7 +227,7 @@ summary{padding:10px 14px;cursor:pointer;font-size:15.5px;color:var(--mute)}
   <a href="#adr" id="tabA">ประเมิน ADR</a>
   <a href="#timeline" id="tabT">สร้าง Timeline</a>
   <a href="#fentanyl" id="tabF">คำนวณ Fentanyl</a>
-  <a href="#pathway" id="tabP">แบบประเมิน ADR / พิษจากยา</a>
+  <a href="#pathway" id="tabP">แบบประเมิน ADR</a>
   <a href="#protocol" id="tabR">แนวทางการออกบัตร</a>
 </nav>
 </div></header>
@@ -628,7 +630,7 @@ function tlText(){const L=['Timeline: '+(val('tTitle')||'การใช้ย�
 $('cpTxt').onclick=()=>copyText(tlText(),$('cpTxt'),()=>'Copy ข้อความ');
 $('cpImg').onclick=async()=>{const b=$('cpImg');try{const blob=await new Promise(r=>cv.toBlob(r,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);b.textContent='Copy รูปแล้ว ✓';b.classList.add('ok')}catch(e){b.textContent='คลิกขวาที่รูป › คัดลอกรูปภาพ'}setTimeout(()=>{b.textContent='Copy รูป';b.classList.remove('ok')},2200)};
 
-/* ---------- แบบประเมิน ADR / พิษจากยา (Pathways) ---------- */
+/* ---------- แบบประเมิน ADR (Pathways) ---------- */
 const lvl=(t,cuts)=>{for(const[min,l,c]of cuts)if(t>=min)return[l,c];return cuts.at(-1).slice(1)};
 const num=v=>{const x=parseFloat(String(v??'').replace(/,/g,''));return isNaN(x)?null:x};
 const f1=x=>Math.round(x*10)/10;
@@ -852,55 +854,6 @@ const tree=root=>`<ul class="tr">${root}</ul>`;
 const P=(k,n,s)=>`<button type="button" data-p="${k}" style="--k:${s[0]}"><b>${n}</b><span>${s[1]}</span></button>`;
 
 const PT={
-card:{c:'#0a5cff',name:'แนวทางการออกบัตรแพ้ยา',sub:'คัดแยกออกบัตร / ข้อควรระวัง',
- html:`<h2 class="ptitle">แนวทางการออกบัตรแพ้ยา</h2>
- <div class="tw"><div class="forest">
-  ${tree(nd('kq','<p>อาการที่เกิดขึ้น สามารถอธิบายได้จากฤทธิ์ทางเภสัชวิทยา (type A) หรือไม่</p>',[
-    nd('kn','ไม่ใช่',[
-      nd('kq','ผู้ป่วยมีประวัติเคยได้ยาอื่นมาก่อนหรือไม่',[
-        nd('kn','<p><u>มี</u> (พิจารณาประเมินเพิ่มตามหลัก Naranjo’s algorithm หรือ WHO-UMC)</p>',[
-          nd('kq','<p>ผู้ป่วยมีระดับคะแนนความน่าจะเป็น ≥ possible หรือไม่</p>',[
-            nd('kr','<u>มี</u> = ออกบัตรแพ้ยา',[],1),
-            nd('kr','<u>ไม่มี</u> = ไม่ออกบัตรแพ้ยา',[],1)
-          ],1)
-        ],1),
-        nd('kn','<p><u>ไม่มี</u> (ยาที่ได้รับมีเพียงตัวเดียว)</p>',[
-          nd('kr','ออกบัตรแพ้ยา',[],1)
-        ],1)
-      ],1)
-    ],1),
-    nd('kn','<p>ใช่ (พิจารณาออกบัตรเป็น “ข้อควรระวังในการใช้ยา”)</p>',[],1)
-  ]))}
- </div>
- <div class="pnote"><u>หมายเหตุ</u> กรณี<u>สงสัยการแพ้ยา</u> แต่ยัง<u>ไม่สรุป</u>ยาที่แพ้ ให้ใส่<u>ชื่อยาทุกตัวที่สงสัย</u> และระบุข้อความ “<b>อยู่ระหว่างการประเมิน</b>”</div>
- </div>`},
-
-allop:{c:'#e6261f',name:'Allopurinol',sub:'แนวทางการให้ยาต่อ / ออกบัตร',
- html:`<h2 class="ptitle">แนวทางการออกบัตรแพ้ยา Allopurinol</h2>
- <div class="tw"><div class="forest">
-  ${tree(nd('kq','<p>เกิดผื่นแพ้ยาที่มีความรุนแรงหรือไม่ เช่น SJS, TEN, DRESS, AGEP, EEM</p>',[
-    nd('kn','<p><b>ใช่</b> (ผื่นแพ้ยารุนแรง)</p>',[
-      nd('kr','<p>ออกบัตรแพ้ยา + หยุดยาตลอดชีวิต</p><p>พิจารณาเปลี่ยนเป็น <b>Febuxostat</b> (ติดตามอาการแพ้ข้ามกลุ่ม)</p>',[],1)
-    ],1),
-    nd('kn','<p><b>ไม่ใช่</b> (ผื่น MP rash / ผื่นไม่รุนแรง)</p>',[
-      nd('kr','<p>หยุดยาชั่วคราว + ประเมินความจำเป็นในการใช้ยา</p><p>หากจำเป็นต้องใช้ต่อ พิจารณาทำ <b>Desensitization</b> ภายใต้การดูแลของแพทย์</p>',[],1)
-    ],1)
-  ]))}
- </div></div>`},
-
-tb:{c:'#f5a400',name:'Anti-TB drugs',sub:'ผื่นแพ้ยา / แพ้ยาซ้ำ',
- html:`<h2 class="ptitle">แนวทางการออกบัตรแพ้ยาและจัดการ Anti-TB drugs</h2>
- <div class="tw"><div class="forest">
-  ${tree(nd('kq','<p>อาการไม่พึงประสงค์จากยาต้านวัณโรค</p>',[
-    nd('kn','ผื่นแพ้ยารุนแรง (SCARs)',[
-      nd('kr','<p>หยุดยาทั้งหมดทันที · ออกบัตรแพ้ยาระบุ <b>อยู่ระหว่างการประเมิน</b> จนกว่าจะสรุปยาที่แพ้ได้</p>',[],1)
-    ],1),
-    nd('kn','ผื่นไม่รุนแรง (MP rash)',[
-      nd('kr','<p>หยุดยาชั่วคราว · รอผื่นหาย · ทำ <b>Sequential rechallenge</b> ทีละตัวเพื่อหายาที่เป็นสาเหตุ</p><p>เมื่อพบยาที่แพ้ ให้ออกบัตรแพ้ยาระบุชื่อยานั้น</p>',[],1)
-    ],1)
-  ]))}
- </div></div>`},
-
 nsaid:{c:'#e6261f',name:'NSAIDs',sub:'แนวทางการออกบัตรแพ้ยาแก้ปวด NSAIDs',
  html:`<h2 class="ptitle">แนวทางการออกบัตรแพ้ยาแก้ปวด NSAIDS</h2>
  <div class="tw"><div class="forest">
@@ -1120,7 +1073,7 @@ anaph:{c:'#c2185b',name:'Anaphylaxis 2017',sub:'แนวทางการร�
  </div>`}
 };
 
-const KS=Object.keys(PT);let pk='card';
+const KS=Object.keys(PT);let pk='nsaid';
 function render(){
  $('ppick').innerHTML=KS.map(k=>P(k,PT[k].name,[PT[k].c,PT[k].sub])).join('');
  $('ppick').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pk));
