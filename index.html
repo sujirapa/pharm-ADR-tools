@@ -161,7 +161,8 @@ summary{padding:10px 14px;cursor:pointer;font-size:15.5px;color:var(--mute)}
 .prt{--ln:light-dark(#4a5361,#9aa5b3);max-width:1240px;margin:auto;padding:16px}
 .prt .pick{margin-bottom:12px}
 .prt .pick button{min-height:68px}
-.ptitle{margin:6px 2px 12px;font:700 22px/1.4 "TH SarabunPSK","Sarabun",sans-serif}
+.ptitle{margin:6px 2px 12px;font:700 22px/1.4 "TH SarabunPSK","Sarabun",sans-serif;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pbadge{display:inline-block;padding:2px 12px;border-radius:20px;font-size:16px;font-weight:700;color:#fff;letter-spacing:.2px}
 .tw{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 14px 26px;margin-bottom:12px;overflow-x:auto}
 .forest{display:flex;flex-wrap:wrap;align-items:flex-start;gap:36px 24px}
 .forest>.tr{flex:none;margin:0 auto}
@@ -851,8 +852,7 @@ const tree=root=>`<ul class="tr">${root}</ul>`;
 const P=(k,n,s)=>`<button type="button" data-p="${k}" style="--k:${s[0]}"><b>${n}</b><span>${s[1]}</span></button>`;
 
 const PT={
-/* --- 4 หัวข้อเดิม --- */
-card:{c:'#0a5cff',name:'แนวทางการออกบัตรแพ้ยา',sub:'เดิม 1 · คัดแยกออกบัตร / ข้อควรระวัง',
+card:{c:'#0a5cff',name:'แนวทางการออกบัตรแพ้ยา',sub:'คัดแยกออกบัตร / ข้อควรระวัง',
  html:`<h2 class="ptitle">แนวทางการออกบัตรแพ้ยา</h2>
  <div class="tw"><div class="forest">
   ${tree(nd('kq','<p>อาการที่เกิดขึ้น สามารถอธิบายได้จากฤทธิ์ทางเภสัชวิทยา (type A) หรือไม่</p>',[
@@ -875,7 +875,7 @@ card:{c:'#0a5cff',name:'แนวทางการออกบัตรแพ�
  <div class="pnote"><u>หมายเหตุ</u> กรณี<u>สงสัยการแพ้ยา</u> แต่ยัง<u>ไม่สรุป</u>ยาที่แพ้ ให้ใส่<u>ชื่อยาทุกตัวที่สงสัย</u> และระบุข้อความ “<b>อยู่ระหว่างการประเมิน</b>”</div>
  </div>`},
 
-allop:{c:'#e6261f',name:'Allopurinol',sub:'เดิม 2 · แนวทางการให้ยาต่อ / ออกบัตร',
+allop:{c:'#e6261f',name:'Allopurinol',sub:'แนวทางการให้ยาต่อ / ออกบัตร',
  html:`<h2 class="ptitle">แนวทางการออกบัตรแพ้ยา Allopurinol</h2>
  <div class="tw"><div class="forest">
   ${tree(nd('kq','<p>เกิดผื่นแพ้ยาที่มีความรุนแรงหรือไม่ เช่น SJS, TEN, DRESS, AGEP, EEM</p>',[
@@ -888,7 +888,7 @@ allop:{c:'#e6261f',name:'Allopurinol',sub:'เดิม 2 · แนวทาง�
   ]))}
  </div></div>`},
 
-tb:{c:'#f5a400',name:'Anti-TB drugs',sub:'เดิม 3 · ผื่นแพ้ยา / แพ้ยาซ้ำ',
+tb:{c:'#f5a400',name:'Anti-TB drugs',sub:'ผื่นแพ้ยา / แพ้ยาซ้ำ',
  html:`<h2 class="ptitle">แนวทางการออกบัตรแพ้ยาและจัดการ Anti-TB drugs</h2>
  <div class="tw"><div class="forest">
   ${tree(nd('kq','<p>อาการไม่พึงประสงค์จากยาต้านวัณโรค</p>',[
@@ -901,20 +901,7 @@ tb:{c:'#f5a400',name:'Anti-TB drugs',sub:'เดิม 3 · ผื่นแพ�
   ]))}
  </div></div>`},
 
-cross:{c:'#00a05a',name:'ยาที่แพ้ข้ามกลุ่ม (สรุปเดิม)',sub:'เดิม 4 · ตารางสรุป Cross-reactivity',
- html:`<h2 class="ptitle">ตารางสรุปกลุ่มยาที่ควรระวังการแพ้ข้ามกลุ่ม (Cross-reactivity)</h2>
- <div class="xbar"><input class="tx" id="xq" placeholder="ค้นหาชื่อยา หรือกลุ่มยา..."><span id="xn"></span></div>
- <div class="xw"><table class="xt" id="xt">
- <thead><tr style="background:var(--soft);font-weight:700"><td>กลุ่มยา</td><td>ยาเดิมที่แพ้</td><td>กลุ่ม/ยาที่ควรระวัง</td><td>แนวทางการจัดการ</td></tr></thead>
- <tbody>
-  <tr style="--gc:#0a5cff"><td class="g">Beta-lactams</td><td class="s">Penicillin / Amoxicillin / Ampicillin</td><td class="x">R1 side chain คล้ายกัน (เช่น Cephalexin, Cefadroxil)</td><td class="e">เลี่ยงยากลุ่มเดียวกัน; เลือก Cephalosporin ที่มี R1 ต่างกัน หรือ Carbapenem / Aztreonam ตามความรุนแรง</td></tr>
-  <tr style="--gc:#e6261f"><td class="g">NSAIDs</td><td class="s">Diclofenac / Ibuprofen / Naproxen / Aspirin</td><td class="x">COX-1 inhibitors ทุกตัว (กรณี cross-reactive)</td><td class="e">แยกประวัติ cross-reactive vs selective · พิจารณา Paracetamol หรือ Selective COX-2 (Celecoxib/Etoricoxib)</td></tr>
-  <tr style="--gc:#f5a400"><td class="g">Sulfonamides</td><td class="s">Co-trimoxazole / Sulfasalazine / Dapsone</td><td class="x">Antibiotic sulfonamides</td><td class="e">มักไม่แพ้ข้ามไปกลุ่ม non-antibiotic (เช่น furosemide, thiazide, celecoxib) แต่ควรระวังในรายที่แพ้รุนแรง (SCARs)</td></tr>
-  <tr style="--gc:#7b3fe4"><td class="g">Anticonvulsants</td><td class="s">Carbamazepine / Phenytoin / Phenobarbital</td><td class="x">Aromatic anticonvulsants</td><td class="e">ห้ามใช้ข้ามกลุ่มในรายที่แพ้รุนแรง (SJS/TEN, DRESS) · พิจารณา Levetiracetam, Valproate หรือ Gabapentin</td></tr>
- </tbody></table></div>`},
-
-/* --- 6 หัวข้อใหม่จากไฟล์ True allergy_2.pdf (ไม่แก้คำ) --- */
-nsaid:{c:'#e6261f',name:'NSAIDs',sub:'ใหม่ 1 · แนวทางการออกบัตรแพ้ยาแก้ปวด NSAIDs',
+nsaid:{c:'#e6261f',name:'NSAIDs',sub:'แนวทางการออกบัตรแพ้ยาแก้ปวด NSAIDs',
  html:`<h2 class="ptitle">แนวทางการออกบัตรแพ้ยาแก้ปวด NSAIDS</h2>
  <div class="tw"><div class="forest">
   ${tree(nd('kq','<p>แนวทางการออกบัตรแพ้ยาแก้ปวด NSAIDS</p>',[
@@ -944,7 +931,7 @@ nsaid:{c:'#e6261f',name:'NSAIDs',sub:'ใหม่ 1 · แนวทางกา
   ]))}
  </div></div>`},
 
-anticonv:{c:'#f5a400',name:'ยากันชัก',sub:'ใหม่ 2 · การจัดการผู้ป่วยที่มีประวัติแพ้ยากันชัก',
+anticonv:{c:'#f5a400',name:'ยากันชัก',sub:'การจัดการผู้ป่วยที่มีประวัติแพ้ยากันชัก',
  html:`<h2 class="ptitle">การจัดการผู้ป่วยที่มีประวัติแพ้ยากันชัก</h2>
  <div class="tw"><div class="forest">
   ${tree(nd('kq','<p>มีประวัติแพ้ยากันชัก</p>',[
@@ -967,7 +954,7 @@ anticonv:{c:'#f5a400',name:'ยากันชัก',sub:'ใหม่ 2 · ก
   ]))}
  </div></div>`},
 
-sulfa:{c:'#7b3fe4',name:'Sulfonamides',sub:'ใหม่ 3 · การจัดการผู้ป่วยที่มีประวัติแพ้ยา sulfonamides',
+sulfa:{c:'#7b3fe4',name:'Sulfonamides',sub:'การจัดการผู้ป่วยที่มีประวัติแพ้ยา sulfonamides',
  html:`<h2 class="ptitle">การจัดการผู้ป่วยทีมีประวัติแพ้ยา Sulfonamides</h2>
  <div class="tw"><div class="forest">
   ${tree(nd('kq','<p>มีประวัติแพ้ยา Antibiotic-Sulfonamides</p>',[
@@ -987,9 +974,9 @@ sulfa:{c:'#7b3fe4',name:'Sulfonamides',sub:'ใหม่ 3 · การจัด
  <div class="pnote">หมายเหตุ : กรณีที่มีการสั่งยากลุ่ม Non-antibiotic Sulfonamides ถึงแม้จะมีรายงานการแพ้ข้ามกลุ่มกันได้น้อย แต่หากมีความจำเป็นต้องใช้ยา ก็ควรเฝ้าระวังการแพ้ต่ออย่างใกล้ชิด โดยเฉพาะในรายที่แพ้ยาที่มีอาการรุนแรง เช่น SJS, TEN, Anaphylaxis</div>
  </div>`},
 
-bl_no:{c:'#0a5cff',name:'Beta-lactam (ไม่เคยแพ้)',sub:'ใหม่ 4.1 · กรณีไม่เคยแพ้ยากลุ่ม beta-lactam มาก่อน',
- html:`<h2 class="ptitle">แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam- [กรณีไม่เคยแพ้ยากลุ่ม beta-lactam มาก่อน]</h2>
- <div class="tw"><div class="forest">
+bl_no:{c:'#0a5cff',name:'Beta-lactam · ไม่เคยแพ้',sub:'กรณีไม่เคยแพ้ยากลุ่ม beta-lactam มาก่อน',
+ html:`<h2 class="ptitle"><span class="pbadge" style="background:#0a5cff">ไม่เคยแพ้มาก่อน</span> แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam- [กรณีไม่เคยแพ้ยากลุ่ม beta-lactam มาก่อน]</h2>
+ <div class="tw" style="border-top:5px solid #0a5cff"><div class="forest">
   ${tree(nd('kq','<p>เคยใช้ยากลุ่ม Beta-lactam มาก่อน</p>',[
     nd('kn','<p>เป็นยาที่มี R-chainเหมือนกัน</p>',[
       nd('kr','<p>หมายเหตุในบัตรแพ้ยาว่า เคยใช้ยา x ได้ น่าจะแพ้แบบ hole moleculeอาจพิจารณาใช้ยาbeta-lactamชนิดอื่นได้</p>',[],1)
@@ -1015,9 +1002,9 @@ bl_no:{c:'#0a5cff',name:'Beta-lactam (ไม่เคยแพ้)',sub:'ให�
  <div class="pnote">หมายเหตุ : ประวัติการใช้ยากลุ่ม Beta-lactam ควรพิจารณาระยะเวลาการใช้ยาร่วมด้วย เนื่องจากการได้รับยาในระยะเวลาสั้นๆ อาจยังไม่สามารถกระตุ้นระบบภูมิคุ้มกันของร่างกายให้ทำงานอย่างเต็มที่ ทำให้ผู้ป่วยยังไม่แสดงอาการแพ้ยาชนิดนั้น จึงอาจนำไปสู่การประเมินที่ผิดพลาดได้</div>
  </div>`},
 
-bl_yes:{c:'#00838f',name:'Beta-lactam (เคยแพ้)',sub:'ใหม่ 4.2 · กรณีเคยแพ้ยากลุ่ม Beta-lactam มาก่อน',
- html:`<h2 class="ptitle">แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam -- [กรณีเคยแพ้ยากลุ่ม Beta-lactam มาก่อน]</h2>
- <div class="tw"><div class="forest">
+bl_yes:{c:'#d90429',name:'Beta-lactam · เคยแพ้',sub:'กรณีเคยแพ้ยากลุ่ม Beta-lactam มาก่อน',
+ html:`<h2 class="ptitle"><span class="pbadge" style="background:#d90429">เคยแพ้มาก่อน</span> แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam -- [กรณีเคยแพ้ยากลุ่ม Beta-lactam มาก่อน]</h2>
+ <div class="tw" style="border-top:5px solid #d90429"><div class="forest">
   ${tree(nd('kq','<p>เคยแพ้ยาที่มี R-chain เหมือนกัน</p>',[
     nd('kn','<p>เคยใช้ยาที่มี R-chain ต่างกันได้</p>',[
       nd('kr','<p>หมายเหตุในบัตรแพ้ยาว่า เคยใช้ยา X ได้ น่าจะแพ้แบบ R-chain ควรหลีกเลี่ยงการใช้ยาที่มี R-chain เหมือนกัน (ระบุ)</p>',[],1)
@@ -1048,7 +1035,7 @@ bl_yes:{c:'#00838f',name:'Beta-lactam (เคยแพ้)',sub:'ใหม่ 4.
  <div class="pnote">หมายเหตุ : ประวัติการใช้ยากลุ่ม Beta-lactam ควรพิจารณาระยะเวลาการใช้ยาร่วมด้วย เนื่องจากการได้รับยาในระยะเวลาสั้นๆ อาจยังไม่สามารถกระตุ้นระบบภูมิคุ้มกันของร่างกายให้ทำงานอย่างเต็มที่ ทำให้ผู้ป่วยยังไม่แสดงอาการแพ้ยาชนิดนั้น จึงอาจนำไปสู่การประเมินที่ผิดพลาดได้</div>
  </div>`},
 
-cross_full:{c:'#00a05a',name:'ตารางยาแพ้ข้ามกลุ่ม (เต็ม)',sub:'ใหม่ 5 · ยาในกลุ่มต่างๆที่มีโอกาสแพ้ข้าม',
+cross_full:{c:'#00a05a',name:'ตารางยาแพ้ข้ามกลุ่ม',sub:'ยาในกลุ่มต่างๆที่มีโอกาสแพ้ข้าม',
  html:`<h2 class="ptitle">ยาในกลุ่มต่าง ๆ ต่อไปนี้มีโอกาสแพ้ข้ามกันได้ ควรหลีกเลี่ยงการใช้ยาที่มีสูตรโครงสร้างในกลุ่มเดียวกันหรือใกล้เคียงกัน</h2>
  <div class="xbar"><input class="tx" id="xq" placeholder="ค้นหาชื่อยา หรือกลุ่มยา..."><span id="xn"></span></div>
  <div class="xw"><table class="xt" id="xt">
@@ -1092,7 +1079,7 @@ cross_full:{c:'#00a05a',name:'ตารางยาแพ้ข้ามกล�
  <div class="xfoot"><span>งานติดตามอาการไม่พึงประสงค์จากการใช้ยา กลุ่มงานเภสัชกรรม โรงพยาบาลมหาสารคาม</span></div>
  </div>`},
 
-anaph:{c:'#c2185b',name:'Anaphylaxis 2017',sub:'ใหม่ 6 · แนวทางการรักษาภาวะ anaphylaxis เบื้องต้น',
+anaph:{c:'#c2185b',name:'Anaphylaxis 2017',sub:'แนวทางการรักษาภาวะ anaphylaxis เบื้องต้น',
  html:`<h2 class="ptitle">แนวทางการรักษาภาวะ anaphylaxis เบื้องต้น (Clinical Practice Guidelines for Anaphylaxis 2017)</h2>
  <div class="tw"><div class="forest">
   ${tree(nd('kq','<p>อาการที่สงสัยว่าเป็น anaphylaxis</p>',[
@@ -1109,26 +1096,26 @@ anaph:{c:'#c2185b',name:'Anaphylaxis 2017',sub:'ใหม่ 6 · แนวท�
   ]))}
  </div>
  <div class="card" style="--c:#c2185b"><h2 class="f">ข้อบ่งชี้ในการรับผู้ป่วยไว้รักษาในโรงพยาบาล</h2><div class="pad">
-  1. Severe หรือ protracted anaphylaxis (ได้รับ epinephrine &gt; 1 dose, Hypotension/circulatory collapse, Hypoxemia, ไม่ตอบสนองต่อการรักษา)<br>
-  2. มีประวัติ severe / protracted/biphasic anaphylaxis<br>
-  3. มีโรคอื่นร่วม (asthma, arrhythmia, ได้รับยา beta blocker)<br>
-  4. ไม่มีคนช่วยสังเกตอาการ หรือ บ้านอยู่ไกล
+1. Severe หรือ protracted anaphylaxis (ได้รับ epinephrine &gt; 1 dose, Hypotension/circulatory collapse, Hypoxemia, ไม่ตอบสนองต่อการรักษา)<br>
+2. มีประวัติ severe / protracted/biphasic anaphylaxis<br>
+3. มีโรคอื่นร่วม (asthma, arrhythmia, ได้รับยา beta blocker)<br>
+4. ไม่มีคนช่วยสังเกตอาการ หรือ บ้านอยู่ไกล
  </div></div>
  <div class="card" style="--c:#0a5cff"><h2 class="f">เกณฑ์การส่งต่อ (Referral criteria)</h2><div class="pad">
-  1. สาเหตุหรือการวินิจฉัยไม่ชัดเจน<br>
-  2. ผู้ป่วยต้องการทราบรายละเอียดเชิงลึกเกี่ยวกับโรค<br>
-  3. เกิด anaphylaxis ซ้ำ<br>
-  4. สาเหตุเกิดจากการแพ้พิษแมลงตระกูล Hymenoptera ได้แก่ ผึ้ง ต่อ แตน และมดมีพิษ เพื่อพิจารณาทํา venom immunotherapy<br>
-  5. ผู้ป่วยที่มีอาการหนักมาก<br>
-  6. ภาวะ anaphylaxis สัมพันธ์กับการออกกำลังกาย และ/หรือ อาหารที่รับประทาน<br>
-  7. เกิดอาการขณะทำงานหรือสงสัยว่ามีสาเหตุจากสารที่สัมผัสขณะทำงาน
+1. สาเหตุหรือการวินิจฉัยไม่ชัดเจน<br>
+2. ผู้ป่วยต้องการทราบรายละเอียดเชิงลึกเกี่ยวกับโรค<br>
+3. เกิด anaphylaxis ซ้ำ<br>
+4. สาเหตุเกิดจากการแพ้พิษแมลงตระกูล Hymenoptera ได้แก่ ผึ้ง ต่อ แตน และมดมีพิษ เพื่อพิจารณาทํา venom immunotherapy<br>
+5. ผู้ป่วยที่มีอาการหนักมาก<br>
+6. ภาวะ anaphylaxis สัมพันธ์กับการออกกำลังกาย และ/หรือ อาหารที่รับประทาน<br>
+7. เกิดอาการขณะทำงานหรือสงสัยว่ามีสาเหตุจากสารที่สัมผัสขณะทำงาน
  </div></div>
  <div class="card" style="--c:#00a05a"><h2 class="f">แนวทางการป้องกันการเป็นซ้ำ (Prevention)</h2><div class="pad">
-  • ให้ความรู้เกี่ยวกับภาวะ anaphylaxis<br>
-  • ให้หลีกเลี่ยงสิ่งที่ผู้ป่วยแพ้ (ถ้ามี) อย่างเคร่งครัด<br>
-  • สอนการปฏิบัติตัวแก่ผู้ป่วย เมื่อเกิดอาการ anaphylaxis<br>
-  • ให้บัตรประจำตัวผู้ป่วยที่บอกถึงโรคและการรักษาเบื้องต้น<br>
-  • ให้ผู้ป่วยพกยาฉีด epinephrine ติดตัวตลอดเวลา (พร้อมสาธิตวิธีใช้ที่ถูกต้อง)
+- ให้ความรู้เกี่ยวกับภาวะ anaphylaxis<br>
+- ให้หลีกเลี่ยงสิ่งที่ผู้ป่วยแพ้ (ถ้ามี) อย่างเคร่งครัด<br>
+- สอนการปฏิบัติตัวแก่ผู้ป่วย เมื่อเกิดอาการ anaphylaxis<br>
+- ให้บัตรประจำตัวผู้ป่วยที่บอกถึงโรคและการรักษาเบื้องต้น<br>
+- ให้ผู้ป่วยพกยาฉีด epinephrine ติดตัวตลอดเวลา (พร้อมสาธิตวิธีใช้ที่ถูกต้อง)
  </div></div>
  </div>`}
 };
@@ -1138,7 +1125,7 @@ function render(){
  $('ppick').innerHTML=KS.map(k=>P(k,PT[k].name,[PT[k].c,PT[k].sub])).join('');
  $('ppick').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pk));
  $('pbody').innerHTML=PT[pk].html;
- if(pk==='cross'||pk==='cross_full'){
+ if(pk==='cross_full'){
   const q=$('xq'),rows=[...$('xt').querySelectorAll('tbody tr')];
   const fil=()=>{const v=q.value.trim().toLowerCase();let c=0;rows.forEach(r=>{const ok=!v||r.textContent.toLowerCase().includes(v);r.hidden=!ok;if(ok)c++});$('xn').textContent=`แสดง ${c}/${rows.length} แถว`};
   q.oninput=fil;fil();
