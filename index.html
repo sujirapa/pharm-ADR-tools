@@ -218,6 +218,30 @@ summary{padding:10px 14px;cursor:pointer;font-size:15.5px;color:var(--mute)}
  .bx.ar::before{display:none}
  .tw{padding:16px 10px}
 }
+
+/* ปรับให้พอดีจอมือถือ */
+@media(max-width:700px){
+  body{font-size:15px}
+  .top>div{padding:8px 12px;gap:8px}
+  .top h1{font-size:21px;width:100%}
+  .top h1 small{font-size:13px}
+  .tabs{width:100%;margin-left:0;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+  .tabs a{font-size:14px;padding:6px 4px;min-height:36px;justify-content:center;text-align:center;line-height:1.2}
+  .wrap,.tl,.pw,.fz,.prt{padding:10px}
+  .card>h2{font-size:17px;padding:8px 10px}
+  .ptitle{font-size:18px;margin:4px 0 10px}
+  .prt .pick{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .prt .pick button{max-width:none;min-height:60px;padding:8px 6px}
+  .prt .pick button b{font-size:16px}
+  .prt .pick button span{font-size:12.5px}
+  .bx{font-size:15px;padding:8px 10px}
+  .pnote{font-size:14.5px;padding:10px 12px}
+  .xt{font-size:14px;min-width:600px}
+  .xbar .tx{max-width:100%}
+  .seg label{font-size:14.5px;padding:4px 10px;min-height:32px}
+  .q{padding:8px 10px}
+  .ev{grid-template-columns:76px 90px minmax(0,1fr);padding:8px 10px}
+}
 </style>
 </head>
 <body>
@@ -1060,8 +1084,8 @@ anaph:{c:'#c2185b',name:'Anaphylaxis 2017',sub:'แนวทางการร�
  </div></div>
  <div class="card" style="--c:#7b3fe4"><h2 class="f">สาเหตุและเกณฑ์การวินิจฉัยภาวะ Anaphylaxis (Checklist)</h2><div class="pad" style="line-height:1.6"><b>สาเหตุของภาวะ anaphylaxis</b><br><b>1. Immunologic mechanisms ชนิด IgE-dependent:</b><br>• อาหาร ได้แก่ อาหารทะเล ปลา นม ไข่ และแป้งสาลี<br>• ยาปฏิชีวนะ ได้แก่ beta-lactams (penicillin, cephalosporin), sulfonamides, quinolones และ macrolides<br>• แมลง ได้แก่ Hymenoptera (ผึ้ง ต่อ แตน และมดกลุ่มมีพิษ)<br>• สารภูมิแพ้ในอากาศ (aeroallergens) ซากพืช ไรฝุ่น ละอองเกสรหญ้า<br>• สารภูมิแพ้จากการประกอบอาชีพ (occupational allergens)<br>• Radiocontrast media<br>• อื่น ๆ ได้แก่ ยางธรรมชาติ น้ำอสุจิ และอาหารจำพวกแป้งที่มีตัวไรฝุ่น (ในผู้ป่วยบางรายที่แพ้ไรฝุ่น)<br><b>2. Immunologic mechanisms ชนิด IgE-independent:</b><br>• ยาแก้ปวดกลุ่ม non-steroidal anti-inflammatory drugs (NSAIDs)<br>• Radiocontrast media<br>• Monoclonal antibodies<br>• อื่น ๆ เช่น protamine, immunoglobulin, albumin และ dextrans<br><b>3. Non-immunologic mechanisms:</b> ได้แก่ ethanol, ยา opioids และปัจจัยทางกายภาพ (การออกกำลังกาย ความร้อน ความเย็น และแสงแดด)<br><b>4. Idiopathic anaphylaxis:</b> ไม่พบสาเหตุ (ร้อยละ 8-60)<hr style="border:0;border-top:1px solid var(--line);margin:12px 0"><b>เกณฑ์การวินิจฉัยภาวะ anaphylaxis โดยใช้อาการและอาการแสดง (เมื่อมีอาการเข้าเกณฑ์ 1 ใน 3 ข้อ)</b><br><b>1. อาการที่เกิดขึ้นเฉียบพลัน (เป็นนาทีหรือชั่วโมง) ของระบบผิวหนังหรือเยื่อบุ</b> เช่น ลมพิษ คัน ตามตัวและปาก ลิ้น และเพดานอ่อนบวม <u>ร่วมกับ</u>อาการในระบบต่าง ๆ อย่างน้อยหนึ่งระบบต่อไปนี้<br>&nbsp;&nbsp;1.1 อาการของระบบทางเดินหายใจ เช่น คัดจมูก น้ำมูกไหล เสียงแหบ หลอดลมตีบ หอบเหนื่อย หรือหายใจลำบาก เสียง peak expiratory flow (PEF) ลดลง หรือระดับออกซิเจนในเลือดลดลง เป็นต้น<br>&nbsp;&nbsp;1.2 ความดันโลหิตลดลงหรือการทำงานของระบบต่าง ๆ ล้มเหลว เช่น กล้ามเนื้ออ่อนแรง เป็นลม อุจจาระหรือปัสสาวะราด เป็นต้น<br><b>2. มีอาการเกิดขึ้นเฉียบพลัน (เป็นนาทีหรือชั่วโมง) ตามระบบ ≥ 2 ข้อ ต่อไปนี้หลังสัมผัสกับ “สารที่น่าจะเป็นสารก่อภูมิแพ้”</b><br>&nbsp;&nbsp;2.1 อาการของระบบผิวหนังหรือเยื่อบุ เช่น ลมพิษทั่วตัว ผื่นแดง คัน อาการบวมของปาก ลิ้น และเพดานอ่อน เป็นต้น<br>&nbsp;&nbsp;2.2 อาการของระบบทางเดินหายใจ เช่น คัดจมูก น้ำมูกไหล เสียงแหบ หลอดลมตีบ wheeze, stridor, PEF ลดลง หรือ ระดับออกซิเจนในเลือดลดลง เป็นต้น<br>&nbsp;&nbsp;2.3 ความดันโลหิตลดลงหรือมีการทำงานของระบบต่าง ๆ ล้มเหลว เช่น กล้ามเนื้ออ่อนแรง เป็นลม อุจจาระหรือปัสสาวะราด เป็นต้น<br>&nbsp;&nbsp;2.4 อาการของระบบทางเดินอาหาร เช่น ปวดท้อง คลื่นไส้ อาเจียน เป็นต้น<br><b>3. ความดันโลหิตลดลงเฉียบพลัน (เป็นนาทีหรือชั่วโมง) หลังสัมผัสกับ “สารที่ผู้ป่วยทราบว่าแพ้มาก่อน”</b><br>&nbsp;&nbsp;3.1 เด็ก: ค่าความดัน systolic ที่ต่ำกว่าความดันปกติตามอายุ หรือลดลงมากกว่าร้อยละ 30 ของความดัน systolic เดิม*<br>&nbsp;&nbsp;3.2 ผู้ใหญ่: ความดัน systolic ที่น้อยกว่า 90 mmHg หรือลดลงมากกว่าร้อยละ 30<br><small style="color:var(--mute)">* ความดัน systolic ที่ต่ำในเด็ก คือ &lt; 70 mmHg ในเด็กอายุ 1 เดือน-1 ปี · &lt; 70 mmHg + (2 × อายุ) ในเด็กอายุ 1-10 ปี · &lt; 90 mmHg ในเด็กอายุ 11-17 ปี</small>
  </div></div>
- </div>`}
- 
+ </div>`}};
+
 const KS=Object.keys(PT);let pk='nsaid';
 function render(){
  $('ppick').innerHTML=KS.map(k=>P(k,PT[k].name,[PT[k].c,PT[k].sub])).join('');
