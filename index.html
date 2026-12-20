@@ -107,7 +107,7 @@ summary{padding:10px 14px;cursor:pointer;font-size:15.5px;color:var(--mute)}
 #tlMsg{font-size:15px;color:var(--mute);margin:0}
 .tl>section:last-child{position:sticky;top:76px}@media(max-width:960px){.tl>section:last-child{position:static}}
 
-/* Horizontal Timeline (เพิ่มใหม่) */
+/* Horizontal Timeline */
 .ht-wrap{max-width:1300px;margin:auto;padding:16px;display:grid;grid-template-columns:360px minmax(0,1fr);gap:16px;align-items:start}
 @media(max-width:980px){.ht-wrap{grid-template-columns:minmax(0,1fr)}}
 .ht-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px}
@@ -233,12 +233,7 @@ summary{padding:10px 14px;cursor:pointer;font-size:15.5px;color:var(--mute)}
 .xt mark{background:#ffd84d;color:#141821;border-radius:3px;padding:0 2px}
 .xfoot{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;font-size:15.5px;color:var(--mute)}
 
-/* ปุ่มสลับมุมมองผังบนมือถือ */
-.vbar{display:flex;gap:6px;align-items:center;justify-content:flex-end;margin:0 0 8px}
-.vbar button{min-height:34px;padding:4px 12px;border-radius:20px;border:1.5px solid var(--line);background:var(--panel);font-size:14.5px;font-weight:600;color:var(--mute)}
-.vbar button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
-
-/* โหมดผังต้นไม้แนวนอน (แบบรูปที่ 2) เลื่อนซ้าย-ขวาในกรอบได้ ตัวหนังสือไม่เล็ก */
+/* โหมดผังต้นไม้แนวนอน เลื่อนซ้าย-ขวาในกรอบได้ */
 .prt.hmode .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:18px 12px 22px}
 .prt.hmode .forest{flex-direction:column;align-items:flex-start;gap:28px}
 .prt.hmode .forest>.tr{margin:0 auto;min-width:max-content}
@@ -271,33 +266,36 @@ summary{padding:10px 14px;cursor:pointer;font-size:15.5px;color:var(--mute)}
  .tw{padding:16px 10px}
 }
 
-/* ปรับให้พอดีจอมือถือ */
+/* ปรับขนาดตัวอักษรในโทรศัพท์ให้เล็กลงและพอดีจอ */
 @media(max-width:700px){
-  body{font-size:15px}
-  .top>div{padding:8px 12px;gap:8px}
-  .top h1{font-size:21px;width:100%}
-  .top h1 small{font-size:13px}
+  body{font-size:13.5px}
+  .top>div{padding:8px 10px;gap:6px}
+  .top h1{font-size:19px;width:100%}
+  .top h1 small{font-size:12px}
   .tabs{width:100%;margin-left:0;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
-  .tabs a{font-size:14px;padding:6px 4px;min-height:36px;justify-content:center;text-align:center;line-height:1.2}
-  .wrap,.tl,.pw,.fz,.prt,.ht-wrap{padding:10px}
-  .card>h2{font-size:17px;padding:8px 10px}
-  .ptitle{font-size:18px;margin:4px 0 10px}
+  .tabs a{font-size:12.5px;padding:5px 3px;min-height:34px;justify-content:center;text-align:center;line-height:1.15}
+  .wrap,.tl,.pw,.fz,.prt,.ht-wrap{padding:8px}
+  .card>h2{font-size:15.5px;padding:7px 10px}
+  .ptitle{font-size:16px;margin:4px 0 8px}
   .prt .pick{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-  .prt .pick button{max-width:none;min-height:60px;padding:8px 6px}
-  .prt .pick button b{font-size:16px}
-  .prt .pick button span{font-size:12.5px}
-  .bx{font-size:15px;padding:8px 10px}
-  .pnote{font-size:14.5px;padding:10px 12px}
-  .xt{font-size:14px;min-width:600px}
+  .prt .pick button{max-width:none;min-height:54px;padding:6px}
+  .prt .pick button b{font-size:14.5px}
+  .prt .pick button span{font-size:11.5px}
+  .pick button b{font-size:17px}
+  .pick button span{font-size:12px}
+  .bx{font-size:13.5px;padding:7px 9px}
+  .pnote{font-size:13px;padding:8px 10px}
+  .xt{font-size:12.5px;min-width:560px}
   .xbar .tx{max-width:100%}
-  .seg label{font-size:14.5px;padding:4px 10px;min-height:32px}
-  .q{padding:8px 10px}
-  .ev{grid-template-columns:104px 82px minmax(0,1fr);padding:8px 10px}
+  .q .t{font-size:14px}
+  .seg label{font-size:13px;padding:3px 9px;min-height:30px}
+  .ck{font-size:14px;padding:6px 10px}
+  .ck small{font-size:12.5px}
+  .q{padding:7px 10px}
+  .ev{grid-template-columns:96px 76px minmax(0,1fr);padding:6px 8px}
+  .tx{font-size:14.5px}
 
-  /* ซ่อนแถบปุ่ม "รูปแบบผัง:" บนมือถือ */
-  .vbar{display:none}
-
-  /* ย่อขนาดผังต้นไม้ให้เล็กลงอีกบนมือถือ */
+  /* ย่อขนาดผังต้นไม้ให้เล็กลงบนมือถือ */
   .prt.hmode .tw{padding:10px 6px 14px}
   .prt.hmode .forest{gap:16px}
   .prt.hmode .tr ul{padding:14px 0 0!important}
@@ -306,17 +304,17 @@ summary{padding:10px 14px;cursor:pointer;font-size:15.5px;color:var(--mute)}
   .prt.hmode .tr li::before,
   .prt.hmode .tr li::after{height:14px}
   .prt.hmode .bx{
-    max-width:155px;
-    min-width:95px;
-    font-size:11.5px;
-    line-height:1.3;
-    padding:5px 7px;
+    max-width:150px;
+    min-width:90px;
+    font-size:11px;
+    line-height:1.25;
+    padding:5px 6px;
     border-width:1.5px;
     border-radius:7px;
   }
-  .prt.hmode .bx p{margin:0 0 4px}
+  .prt.hmode .bx p{margin:0 0 3px}
   .prt.hmode .bx .bh{padding-bottom:3px;margin-bottom:3px}
-  .prt.hmode .pnote{font-size:12px;padding:8px 10px;margin-top:12px}
+  .prt.hmode .pnote{font-size:11.5px;padding:7px 9px;margin-top:10px}
 }
 </style>
 </head>
@@ -326,7 +324,7 @@ summary{padding:10px 14px;cursor:pointer;font-size:15.5px;color:var(--mute)}
 <nav class="tabs">
   <a href="#adr" id="tabA">ประเมิน ADR</a>
   <a href="#timeline" id="tabT">สร้าง Timeline</a>
-  <a href="#htimeline" id="tabH">Timeline แนวนอน</a>
+  <a href="#htimeline" id="tabH">Timeline</a>
   <a href="#fentanyl" id="tabF">คำนวณ Fentanyl</a>
   <a href="#pathway" id="tabP">แบบประเมิน ADR</a>
   <a href="#protocol" id="tabR">แนวทางการออกบัตร</a>
@@ -456,7 +454,7 @@ summary{padding:10px 14px;cursor:pointer;font-size:15.5px;color:var(--mute)}
 </section>
 </main>
 
-<!-- แท็บใหม่: Timeline แนวนอน -->
+<!-- แท็บ Timeline (แนวนอน) -->
 <main id="htimeline" class="ht-wrap" hidden>
   <section>
     <div class="ht-card">
@@ -581,11 +579,6 @@ summary{padding:10px 14px;cursor:pointer;font-size:15.5px;color:var(--mute)}
 
 <main id="protocol" class="prt hmode" hidden>
 <div class="pick" id="ppick"></div>
-<div class="vbar">
-  <span style="font-size:14px;color:var(--mute);margin-right:auto">รูปแบบผัง:</span>
-  <button type="button" id="vmH" aria-pressed="true">แบบผังต้นไม้ (ปัดซ้าย-ขวา)</button>
-  <button type="button" id="vmV" aria-pressed="false">แบบรายการลงล่าง</button>
-</div>
 <div id="pbody"></div>
 </main>
 
@@ -855,7 +848,7 @@ agep:{name:'AGEP',full:'Acute generalized exanthematous pustulosis',k:'#f5a400',
   interp:t=>lvl(t,[[8,'Definite AGEP','red'],[5,'Probable AGEP','amber'],[1,'Possible AGEP','blue'],[-99,'ไม่ใช่ AGEP','gray']])}],
  mon:[['ตุ่มหนอง ผื่น','ทุกวัน','ตุ่มยุบใน 4–10 วัน'],['ไข้','ทุกเวร',''],['CBC (neutrophil)','ทุก 2–3 วัน','ลดลง'],['Cr, AST/ALT, Ca','ทุก 2–3 วัน','ไม่ผิดปกติ']],
  avoid:'หยุดยาที่สงสัย ออกบัตรแพ้ยาระบุ "AGEP"\nเลี่ยงยากลุ่มเดียวกัน'},
-sjs:{name:'SJS/TEN',full:'Stevens-Johnson syndrome / Toxic epidermal necrolysis',k:'#141821',lat:[4,28,'4–28 วัน'],
+sjs:{name:'SJS/TEN',full:'Stevens-Johnson syndrome / Toxic epidermal necrolysis',k:'#475569',lat:[4,28,'4–28 วัน'],
  when:['ผิวเจ็บ แสบ ตุ่มน้ำ ผิวหลุดลอก (Nikolsky +)','แผลเยื่อบุ ≥ 2 ตำแหน่ง: ปาก ตา อวัยวะเพศ','ผื่นเป้าไม่ครบวง / จุดแดงคล้ำ','มีไข้ ปวดเมื่อยนำมาก่อน','เริ่มหลังได้ยา 4–28 วัน'],
  bed:[['ถ่ายรูปและประเมิน %BSA ที่ผิวหลุด',''],['ตรวจเยื่อบุ: ปาก ตา อวัยวะเพศ',''],['ส่งปรึกษาจักษุแพทย์ภายใน 24 ชม.',''],['สัญญาณชีพ HR, ปัสสาวะออก','']],
  labs:[['bsa','% BSA ผิวหลุด','%'],['bun','BUN','mg/dL'],['glu','Glucose','mg/dL'],['hco3','HCO3','mmol/L'],['cbc','CBC',''],['cr','Cr / electrolytes','']],
@@ -1032,7 +1025,6 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 const $=id=>document.getElementById(id);
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 
-// รายการ Lab มาตรฐานพร้อมหน่วยและค่าปกติ (เติมอัตโนมัติเมื่อเลือก)
 const LAB_PRESETS = [
   'AST (U/L) [<40]',
   'ALT (U/L) [<40]',
@@ -1060,7 +1052,6 @@ const LAB_PRESETS = [
 ];
 $('ht_labPresets').innerHTML = LAB_PRESETS.map(v=>`<option value="${esc(v)}">`).join('');
 
-// ค่าเริ่มต้นอย่างละ 1 ช่อง
 let state = {
   drugs: [
     { name:'', color:'#0a5cff', segs:[{ start:'', end:'', reg:'', prior:false, ongoing:false }] }
@@ -1172,14 +1163,14 @@ function draw(){
   if($('ht_docDate').value.trim()) s += `<text x="${W-28}" y="56" text-anchor="end" font-size="14">${esc($('ht_docDate').value)}</text>`;
   if($('ht_author').value.trim()) s += `<text x="28" y="76" font-size="13" fill="#4b5563">จัดทำโดย: ${esc($('ht_author').value)}</text>`;
 
-  s += `<g transform="translate(340,76)" font-size="12" fill="#4b5563">
-    <text x="0" y="0">หมายเหตุสัญลักษณ์:</text>
-    <circle cx="115" cy="-4" r="4.5" fill="#fff" stroke="#0a5cff" stroke-width="2"/><text x="124" y="0">เริ่มยา</text>
-    <polygon points="170,-4 178,-8 178,0" fill="#0a5cff"/><text x="183" y="0">ได้รับมาก่อนหน้า</text>
-    <circle cx="285" cy="-4" r="4.5" fill="#fff" stroke="#0a5cff" stroke-width="2"/><circle cx="285" cy="-4" r="2" fill="#0a5cff"/><text x="294" y="0">หยุดยา</text>
-    <polygon points="348,-4 340,-8 340,0" fill="#0a5cff"/><text x="353" y="0">กำลังใช้อยู่</text>
-    <polygon points="424,1 419,-7 429,-7" fill="#e6261f"/><text x="434" y="0" fill="#e6261f">อาการแพ้</text>
-    <circle cx="495" cy="-4" r="3.5" fill="#7b3fe4"/><text x="503" y="0" fill="#7b3fe4">ผลแล็บ</text>
+  /* หมายเหตุสัญลักษณ์แบบมาตรฐานใหม่: จุดทึบ = เริ่มยา, จุดโปร่ง = หยุดยา, เส้นทึบ = ใช้ยาต่อเนื่อง */
+  s += `<g transform="translate(300,76)" font-size="12" fill="#4b5563">
+    <text x="0" y="0" font-weight="700">หมายเหตุสัญลักษณ์:</text>
+    <circle cx="115" cy="-4" r="4.5" fill="#141821"/><text x="124" y="0">วันเริ่มยา</text>
+    <circle cx="195" cy="-4" r="4.5" fill="#fff" stroke="#141821" stroke-width="2"/><text x="204" y="0">วันหยุดยา</text>
+    <line x1="274" y1="-4" x2="298" y2="-4" stroke="#141821" stroke-width="2.5"/><text x="304" y="0">ช่วงได้รับยาต่อเนื่อง</text>
+    <polygon points="435,1 430,-7 440,-7" fill="#e6261f"/><text x="445" y="0" fill="#e6261f">อาการแพ้</text>
+    <rect x="506" y="-9" width="10" height="10" rx="2" fill="#fee2e2" stroke="#dc261f"/><text x="521" y="0" fill="#dc261f">ผลแล็บ</text>
   </g>`;
 
   s += `<line x1="28" y1="${drugTop-16}" x2="${RIGHT+10}" y2="${drugTop-16}" stroke="#cbd5e1" stroke-width="1"/>`;
@@ -1199,17 +1190,19 @@ function draw(){
       const x1 = xOf(seg.start), x2 = xOf(seg.end);
       const mid = (x1+x2)/2;
       const days = Math.max(1, diffDays(seg.start, seg.end)+1);
+      // เส้นทึบแสดงช่วงเวลาที่ได้รับยาต่อเนื่อง
       s += `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${d.color}" stroke-width="2.5"/>`;
+      // จุดทึบ = วันเริ่มได้รับยา (หรือถ้าได้มาก่อนหน้าใช้ลูกศร)
       if(seg.prior){
         s += `<polygon points="${x1-6},${y} ${x1+3},${y-5} ${x1+3},${y+5}" fill="${d.color}"/>`;
       } else {
-        s += `<circle cx="${x1}" cy="${y}" r="4.5" fill="#fff" stroke="${d.color}" stroke-width="2"/>`;
+        s += `<circle cx="${x1}" cy="${y}" r="4.5" fill="${d.color}"/>`;
       }
+      // จุดโปร่ง = วันหยุดใช้ยา (หรือถ้ากำลังใช้อยู่ใช้ลูกศร)
       if(seg.ongoing){
         s += `<polygon points="${x2+6},${y} ${x2-3},${y-5} ${x2-3},${y+5}" fill="${d.color}"/>`;
       } else {
         s += `<circle cx="${x2}" cy="${y}" r="4.5" fill="#fff" stroke="${d.color}" stroke-width="2"/>`;
-        s += `<circle cx="${x2}" cy="${y}" r="2" fill="${d.color}"/>`;
       }
       if(seg.reg) s += `<text x="${mid}" y="${y-7}" text-anchor="middle" font-size="11.5" fill="${d.color}" font-weight="600">${esc(seg.reg)}</text>`;
       s += `<text x="${mid}" y="${y+14}" text-anchor="middle" font-size="11" fill="#d97706" font-weight="600">${days} วัน</text>`;
@@ -1241,7 +1234,7 @@ function draw(){
       if(!p.date || !p.val) return;
       const x = xOf(p.date);
       s += `<rect x="${x-26}" y="${y+3}" width="64" height="22" rx="4" fill="#fee2e2"/>`;
-      s += `<text x="${x+6}" y="${y+18}" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">${esc(p.val)}</text>`;
+      s += `<text x="${x+6}" y="${y+18}" text-anchor="middle" font-size="12" font-weight="700" fill="#dc261f">${esc(p.val)}</text>`;
     });
   });
 
@@ -1534,11 +1527,6 @@ function render(){
   q.oninput=fil;fil(); }
 }
 $('ppick').onclick=e=>{const b=e.target.closest('button');if(b){pk=b.dataset.p;render()}};
-
-const prtEl=$('protocol'),vmH=$('vmH'),vmV=$('vmV');
-const setMode=h=>{prtEl.classList.toggle('hmode',h);vmH.setAttribute('aria-pressed',h);vmV.setAttribute('aria-pressed',!h)};
-vmH.onclick=()=>setMode(true);
-vmV.onclick=()=>setMode(false);
 
 render();
 })();</script>
