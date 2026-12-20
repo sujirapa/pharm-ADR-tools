@@ -107,6 +107,29 @@ summary{padding:10px 14px;cursor:pointer;font-size:15.5px;color:var(--mute)}
 #tlMsg{font-size:15px;color:var(--mute);margin:0}
 .tl>section:last-child{position:sticky;top:76px}@media(max-width:960px){.tl>section:last-child{position:static}}
 
+/* Horizontal Timeline (เพิ่มใหม่) */
+.ht-wrap{max-width:1300px;margin:auto;padding:16px;display:grid;grid-template-columns:360px minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:980px){.ht-wrap{grid-template-columns:minmax(0,1fr)}}
+.ht-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.ht-card h3{margin:0 0 8px;font-size:16px;border-bottom:1px solid var(--line);padding-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+.ht-wrap label{display:block;font-size:13px;color:var(--mute);margin:6px 0 2px;font-weight:600}
+.ht-wrap input,.ht-wrap select,.ht-wrap textarea{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px;font:inherit;background:var(--panel);color:var(--ink)}
+.ht-row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ht-row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.ht-wrap button{cursor:pointer;font:inherit;font-weight:600;padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.ht-wrap button.sm{padding:3px 8px;font-size:13px}
+.ht-wrap button.danger{color:var(--red);border-color:#f5c2c0}
+.ht-item{border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:8px;background:var(--soft)}
+.ht-item-head{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:4px;gap:6px}
+.ht-chk{display:flex;gap:12px;align-items:center;margin-top:6px;font-size:13px;flex-wrap:wrap}
+.ht-chk label{display:flex;gap:4px;align-items:center;margin:0;cursor:pointer;color:var(--ink);font-weight:400}
+.ht-chk input{width:auto}
+.ht-sheet-wrap{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto}
+#ht_chartSvg{display:block;background:#fff;width:100%;min-width:860px;height:auto;border:1px solid #e5e7eb}
+.ht-actions{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.ht-actions button{background:#141821;color:#fff;border:0}
+.ht-actions button.sec{background:#00897b}
+
 .pw{max-width:1240px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
 @media(max-width:960px){.pw{grid-template-columns:minmax(0,1fr)}}
 .pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-bottom:12px}
@@ -256,7 +279,7 @@ summary{padding:10px 14px;cursor:pointer;font-size:15.5px;color:var(--mute)}
   .top h1 small{font-size:13px}
   .tabs{width:100%;margin-left:0;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
   .tabs a{font-size:14px;padding:6px 4px;min-height:36px;justify-content:center;text-align:center;line-height:1.2}
-  .wrap,.tl,.pw,.fz,.prt{padding:10px}
+  .wrap,.tl,.pw,.fz,.prt,.ht-wrap{padding:10px}
   .card>h2{font-size:17px;padding:8px 10px}
   .ptitle{font-size:18px;margin:4px 0 10px}
   .prt .pick{display:grid;grid-template-columns:1fr 1fr;gap:6px}
@@ -270,6 +293,30 @@ summary{padding:10px 14px;cursor:pointer;font-size:15.5px;color:var(--mute)}
   .seg label{font-size:14.5px;padding:4px 10px;min-height:32px}
   .q{padding:8px 10px}
   .ev{grid-template-columns:104px 82px minmax(0,1fr);padding:8px 10px}
+
+  /* ซ่อนแถบปุ่ม "รูปแบบผัง:" บนมือถือ */
+  .vbar{display:none}
+
+  /* ย่อขนาดผังต้นไม้ให้เล็กลงอีกบนมือถือ */
+  .prt.hmode .tw{padding:10px 6px 14px}
+  .prt.hmode .forest{gap:16px}
+  .prt.hmode .tr ul{padding:14px 0 0!important}
+  .prt.hmode .tr ul::before{height:14px}
+  .prt.hmode .tr li{padding:14px 3px 0!important}
+  .prt.hmode .tr li::before,
+  .prt.hmode .tr li::after{height:14px}
+  .prt.hmode .bx{
+    max-width:155px;
+    min-width:95px;
+    font-size:11.5px;
+    line-height:1.3;
+    padding:5px 7px;
+    border-width:1.5px;
+    border-radius:7px;
+  }
+  .prt.hmode .bx p{margin:0 0 4px}
+  .prt.hmode .bx .bh{padding-bottom:3px;margin-bottom:3px}
+  .prt.hmode .pnote{font-size:12px;padding:8px 10px;margin-top:12px}
 }
 </style>
 </head>
@@ -279,6 +326,7 @@ summary{padding:10px 14px;cursor:pointer;font-size:15.5px;color:var(--mute)}
 <nav class="tabs">
   <a href="#adr" id="tabA">ประเมิน ADR</a>
   <a href="#timeline" id="tabT">สร้าง Timeline</a>
+  <a href="#htimeline" id="tabH">Timeline แนวนอน</a>
   <a href="#fentanyl" id="tabF">คำนวณ Fentanyl</a>
   <a href="#pathway" id="tabP">แบบประเมิน ADR</a>
   <a href="#protocol" id="tabR">แนวทางการออกบัตร</a>
@@ -406,6 +454,50 @@ summary{padding:10px 14px;cursor:pointer;font-size:15.5px;color:var(--mute)}
 <div class="prev" style="margin-top:10px"><img id="tlImg" alt="Timeline"></div>
 </div></div>
 </section>
+</main>
+
+<!-- แท็บใหม่: Timeline แนวนอน -->
+<main id="htimeline" class="ht-wrap" hidden>
+  <section>
+    <div class="ht-card">
+      <h3>ข้อมูลหัวกระดาษ</h3>
+      <label>ชื่อโรงพยาบาล</label><input id="ht_hosp" value="โรงพยาบาลศูนย์แห่งหนึ่งในประเทศไทย">
+      <label>ชื่อผู้ป่วย</label><input id="ht_ptName" value="ผู้ป่วยสมมติ นามสกุลสมมติ">
+      <div class="ht-row2">
+        <div><label>HN</label><input id="ht_ptHN" value="000001"></div>
+        <div><label>AN</label><input id="ht_ptAN" value="000001"></div>
+      </div>
+      <div class="ht-row2">
+        <div><label>จัดทำโดย</label><input id="ht_author" value="ภก. รพีพัฒน์ ภ.xxxxx"></div>
+        <div><label>วันที่จัดทำ</label><input id="ht_docDate" value="วันที่ 3 เดือน พฤศจิกายน ปี 2568"></div>
+      </div>
+      <label>Pharmacist Note / Clinical Comment</label>
+      <textarea id="ht_note" rows="3">ผู้ป่วยมีประวัติ U/D AIH on Azathioprine ได้รับการรักษา Pulmonary TB เริ่มแรกวันที่ 30/9/2568 จากนั้นมาติดตามอาการ 30/10/2568 พบค่า LFT เพิ่มสูง แพทย์พิจารณาให้ Admit หอผู้ป่วยใน</textarea>
+    </div>
+
+    <div class="ht-card">
+      <h3>รายการยา <button type="button" class="sm" id="ht_addDrug">+ เพิ่มยา</button></h3>
+      <div id="ht_drugList"></div>
+    </div>
+
+    <div class="ht-card">
+      <h3>อาการแพ้ / เหตุการณ์ (R1, R2...) <button type="button" class="sm" id="ht_addRx">+ เพิ่มอาการ</button></h3>
+      <div id="ht_rxList"></div>
+    </div>
+
+    <div class="ht-card">
+      <h3>ผลแล็บ (AST, ALT, CK...) <button type="button" class="sm" id="ht_addLab">+ เพิ่มแล็บ</button></h3>
+      <div id="ht_labList"></div>
+    </div>
+  </section>
+
+  <section class="ht-sheet-wrap">
+    <div class="ht-actions">
+      <button type="button" id="ht_dlPng" class="sec">ดาวน์โหลดเป็นรูปภาพ (PNG)</button>
+      <button type="button" id="ht_cpPng">Copy รูปภาพ</button>
+    </div>
+    <svg id="ht_chartSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620"></svg>
+  </section>
 </main>
 
 <main id="pathway" class="pw" hidden>
@@ -897,10 +989,31 @@ for(const id of['fw','fa','fh','fs','fcm','fcv','fob','fpush','frate','ford','fr
 $('fcopy').onclick=()=>copyText(fTxt||'—',$('fcopy'),()=>'Copy ผลคำนวณ');
 
 /* ---------- views + state ---------- */
-function view(){const h=location.hash,t=h==='#timeline',p=h==='#pathway',fz=h==='#fentanyl',pr=h==='#protocol',a=!t&&!p&&!fz&&!pr;$('adr').hidden=!a;$('timeline').hidden=!t;$('pathway').hidden=!p;$('fentanyl').hidden=!fz;$('protocol').hidden=!pr;$('tabA').toggleAttribute('aria-current',a);$('tabT').toggleAttribute('aria-current',t);$('tabP').toggleAttribute('aria-current',p);$('tabF').toggleAttribute('aria-current',fz);$('tabR').toggleAttribute('aria-current',pr);if(t)draw()}
+function view(){
+  const h=location.hash,
+        t=h==='#timeline',
+        ht=h==='#htimeline',
+        p=h==='#pathway',
+        fz=h==='#fentanyl',
+        pr=h==='#protocol',
+        a=!t&&!ht&&!p&&!fz&&!pr;
+  $('adr').hidden=!a;
+  $('timeline').hidden=!t;
+  $('htimeline').hidden=!ht;
+  $('pathway').hidden=!p;
+  $('fentanyl').hidden=!fz;
+  $('protocol').hidden=!pr;
+  $('tabA').toggleAttribute('aria-current',a);
+  $('tabT').toggleAttribute('aria-current',t);
+  $('tabH').toggleAttribute('aria-current',ht);
+  $('tabP').toggleAttribute('aria-current',p);
+  $('tabF').toggleAttribute('aria-current',fz);
+  $('tabR').toggleAttribute('aria-current',pr);
+  if(t)draw();
+}
 addEventListener('hashchange',view);
 let ready=false;
-const snap=()=>{const f={};document.querySelectorAll('input,textarea,select').forEach(e=>{if(e.id&&e.id!=='out'&&e.id!=='pNote'&&!e.dataset.i&&!e.dataset.f&&!e.id.startsWith('ps_'))f[e.id]=/checkbox|radio/.test(e.type)?e.checked:e.value});return{f,ev,ps,cur,fWB,fIND,fCON}};
+const snap=()=>{const f={};document.querySelectorAll('input,textarea,select').forEach(e=>{if(e.id&&e.id!=='out'&&e.id!=='pNote'&&!e.dataset.i&&!e.dataset.f&&!e.id.startsWith('ps_')&&!e.id.startsWith('ht_'))f[e.id]=/checkbox|radio/.test(e.type)?e.checked:e.value});return{f,ev,ps,cur,fWB,fIND,fCON}};
 function save(){if(ready)window.claude?.hot?.snapshot?.(snap)}
 function start(d){d=d||{};if(d.f)for(const[k,v]of Object.entries(d.f)){const e=$(k);if(!e)continue;if(typeof v==='boolean')e.checked=v;else e.value=v}
   ev=Array.isArray(d.ev)?d.ev:[{...blank('sec'),t:'ตัวอย่าง · ลบแล้วใส่ของจริงได้'},{d:'13/12/69',ty:'drug',t:'เริ่ม rifampicin 300 mg hs',s:'rechallenge',hi:false},{d:'16/12/69',ty:'rx',t:'ตุ่มคล้ายหนองที่ลำตัว + ไข้',s:'',hi:true},{d:'16/12/69',ty:'stop',t:'หยุด rifampicin',s:'',hi:false},{d:'19/12/69',ty:'asm',t:'ประเมินผื่นหลังหยุดยา 3 วัน',s:'',hi:false}];
@@ -910,6 +1023,265 @@ function start(d){d=d||{};if(d.f)for(const[k,v]of Object.entries(d.f)){const e=$
 document.fonts&&document.fonts.ready.then(()=>draw());
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
+</script>
+
+<script>
+/* ---------- Horizontal Timeline (แยก scope กันชน) ---------- */
+(()=>{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+
+let state = {
+  drugs: [
+    { name:'Metformin 500 mg', color:'#00897b', segs:[{ start:'2025-09-30', end:'2025-10-31', reg:'1x1 po pc', prior:true, ongoing:false }] },
+    { name:'Isoniazid 100 mg', color:'#0a5cff', segs:[
+      { start:'2025-09-30', end:'2025-10-10', reg:'3x1 po hs', prior:false, ongoing:false },
+      { start:'2025-10-20', end:'2025-10-31', reg:'3x1 po hs', prior:false, ongoing:false }
+    ]},
+    { name:'Rifampicin 450 mg', color:'#0a5cff', segs:[{ start:'2025-10-10', end:'2025-11-03', reg:'2x1 po hs', prior:false, ongoing:true }] },
+    { name:'Azathioprine 50 mg', color:'#0a5cff', segs:[{ start:'2025-10-10', end:'2025-10-31', reg:'1x2 po pc', prior:true, ongoing:false }] },
+    { name:'Amikacin 750 mg', color:'#0a5cff', segs:[{ start:'2025-10-10', end:'2025-10-20', reg:'IV OD', prior:false, ongoing:false }] }
+  ],
+  rx: [
+    { code:'R1', date:'2025-10-31', text:'แรกรับ พบว่า ผู้ป่วยมีค่า LFT ขึ้นสูง ไม่มีอาการคลื่นไส้อาเจียน' },
+    { code:'R2', date:'2025-11-03', text:'แนวโน้ม LFT ยังคงเพิ่มสูงขึ้น' }
+  ],
+  labs: [
+    { name:'AST (U/L) [<50]', color:'#00897b', pts:[{ date:'2025-11-03', val:'816↑↑↑' }] },
+    { name:'ALT (U/L) [<50]', color:'#7b3fe4', pts:[{ date:'2025-11-03', val:'216↑↑↑' }] },
+    { name:'CK (U/L) [<200]', color:'#0a5cff', pts:[{ date:'2025-11-03', val:'8370↑↑↑' }] }
+  ]
+};
+
+function fmtThaiDate(iso){
+  if(!iso) return '';
+  const [y,m,d] = iso.split('-');
+  return `${+d}/${+m}/${(+y+543)%100}`;
+}
+function diffDays(a,b){
+  return Math.round((new Date(b)-new Date(a))/86400000);
+}
+
+function renderForms(){
+  $('ht_drugList').innerHTML = state.drugs.map((d,di)=>`
+    <div class="ht-item">
+      <div class="ht-item-head">
+        <input value="${esc(d.name)}" onchange="htState.drugs[${di}].name=this.value;htDraw()" style="font-weight:700;width:72%">
+        <div style="display:flex;gap:4px">
+          <button type="button" class="sm" onclick="htAddSeg(${di})">+ ช่วง</button>
+          <button type="button" class="sm danger" onclick="htState.drugs.splice(${di},1);htRender();htDraw()">ลบ</button>
+        </div>
+      </div>
+      ${d.segs.map((s,si)=>`
+        <div style="border-top:1px dashed #cbd5e1;padding-top:6px;margin-top:6px">
+          <div class="ht-row2">
+            <div><label>เริ่ม</label><input type="date" value="${s.start}" onchange="htState.drugs[${di}].segs[${si}].start=this.value;htDraw()"></div>
+            <div><label>หยุด/ล่าสุด</label><input type="date" value="${s.end}" onchange="htState.drugs[${di}].segs[${si}].end=this.value;htDraw()"></div>
+          </div>
+          <div class="ht-row2">
+            <div><label>วิธีใช้</label><input value="${esc(s.reg)}" onchange="htState.drugs[${di}].segs[${si}].reg=this.value;htDraw()"></div>
+            <div><label>สีเส้น</label>
+              <select onchange="htState.drugs[${di}].color=this.value;htDraw()">
+                <option value="#0a5cff"${d.color==='#0a5cff'?' selected':''}>น้ำเงิน</option>
+                <option value="#00897b"${d.color==='#00897b'?' selected':''}>เขียว</option>
+                <option value="#7b3fe4"${d.color==='#7b3fe4'?' selected':''}>ม่วง</option>
+                <option value="#d97706"${d.color==='#d97706'?' selected':''}>ส้ม</option>
+              </select>
+            </div>
+          </div>
+          <div class="ht-chk">
+            <label><input type="checkbox" ${s.prior?'checked':''} onchange="htState.drugs[${di}].segs[${si}].prior=this.checked;htDraw()"> ได้มาก่อนหน้า (◄)</label>
+            <label><input type="checkbox" ${s.ongoing?'checked':''} onchange="htState.drugs[${di}].segs[${si}].ongoing=this.checked;htDraw()"> กำลังใช้อยู่ (►)</label>
+            ${d.segs.length>1?`<button type="button" class="sm danger" style="margin-left:auto" onclick="htState.drugs[${di}].segs.splice(${si},1);htRender();htDraw()">ลบช่วง</button>`:''}
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+
+  $('ht_rxList').innerHTML = state.rx.map((r,ri)=>`
+    <div class="ht-item">
+      <div class="ht-row3">
+        <div><label>รหัส</label><input value="${esc(r.code)}" onchange="htState.rx[${ri}].code=this.value;htDraw()"></div>
+        <div style="grid-column:span 2"><label>วันที่</label><input type="date" value="${r.date}" onchange="htState.rx[${ri}].date=this.value;htDraw()"></div>
+      </div>
+      <label>รายละเอียดอาการ</label><input value="${esc(r.text)}" onchange="htState.rx[${ri}].text=this.value;htDraw()">
+      <button type="button" class="sm danger" style="margin-top:6px" onclick="htState.rx.splice(${ri},1);htRender();htDraw()">ลบ</button>
+    </div>
+  `).join('');
+
+  $('ht_labList').innerHTML = state.labs.map((l,li)=>`
+    <div class="ht-item">
+      <div class="ht-item-head">
+        <input value="${esc(l.name)}" onchange="htState.labs[${li}].name=this.value;htDraw()" style="font-weight:700;width:80%">
+        <button type="button" class="sm danger" onclick="htState.labs.splice(${li},1);htRender();htDraw()">ลบ</button>
+      </div>
+      <div class="ht-row2">
+        <div><label>วันที่</label><input type="date" value="${l.pts[0]?.date||''}" onchange="htState.labs[${li}].pts[0].date=this.value;htDraw()"></div>
+        <div><label>ค่าแล็บ</label><input value="${esc(l.pts[0]?.val||'')}" onchange="htState.labs[${li}].pts[0].val=this.value;htDraw()"></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function draw(){
+  const W = 1000, LEFT = 210, RIGHT = 960, CW = RIGHT - LEFT;
+  const dateSet = new Set();
+  state.drugs.forEach(d=>d.segs.forEach(s=>{ if(s.start) dateSet.add(s.start); if(s.end) dateSet.add(s.end); }));
+  state.rx.forEach(r=>{ if(r.date) dateSet.add(r.date); });
+  state.labs.forEach(l=>l.pts.forEach(p=>{ if(p.date) dateSet.add(p.date); }));
+  const dates = [...dateSet].sort();
+  if(!dates.length) dates.push('2025-10-31');
+
+  const xOf = dt => {
+    const i = dates.indexOf(dt);
+    if(dates.length===1) return LEFT + CW/2;
+    return LEFT + (i / (dates.length - 1)) * CW;
+  };
+
+  const drugTop = 140, rowH = 38;
+  const rxY = drugTop + state.drugs.length * rowH + 26;
+  const labTop = rxY + 46 + (state.rx.length * 24);
+  const noteY = labTop + state.labs.length * 36 + 24;
+  const H = noteY + 86;
+
+  let s = `<rect width="${W}" height="${H}" fill="#fff"/>`;
+  s += `<style>text{font-family:"Sarabun",sans-serif;fill:#141821}</style>`;
+
+  s += `<text x="${W/2}" y="30" text-anchor="middle" font-size="20" font-weight="700">${esc($('ht_hosp').value)}</text>`;
+  s += `<text x="28" y="56" font-size="14"><b>ชื่อผู้ป่วย:</b> ${esc($('ht_ptName').value)}</text>`;
+  s += `<text x="360" y="56" font-size="14"><b>HN:</b> ${esc($('ht_ptHN').value)}</text>`;
+  s += `<text x="530" y="56" font-size="14"><b>AN:</b> ${esc($('ht_ptAN').value)}</text>`;
+  s += `<text x="${W-28}" y="56" text-anchor="end" font-size="14">${esc($('ht_docDate').value)}</text>`;
+  s += `<text x="28" y="76" font-size="13" fill="#4b5563">จัดทำโดย: ${esc($('ht_author').value)}</text>`;
+
+  s += `<g transform="translate(340,76)" font-size="12" fill="#4b5563">
+    <text x="0" y="0">หมายเหตุสัญลักษณ์:</text>
+    <circle cx="115" cy="-4" r="4.5" fill="#fff" stroke="#0a5cff" stroke-width="2"/><text x="124" y="0">เริ่มยา</text>
+    <polygon points="170,-4 178,-8 178,0" fill="#0a5cff"/><text x="183" y="0">ได้รับมาก่อนหน้า</text>
+    <circle cx="285" cy="-4" r="4.5" fill="#fff" stroke="#0a5cff" stroke-width="2"/><circle cx="285" cy="-4" r="2" fill="#0a5cff"/><text x="294" y="0">หยุดยา</text>
+    <polygon points="348,-4 340,-8 340,0" fill="#0a5cff"/><text x="353" y="0">กำลังใช้อยู่</text>
+    <polygon points="424,1 419,-7 429,-7" fill="#e6261f"/><text x="434" y="0" fill="#e6261f">อาการแพ้</text>
+    <circle cx="495" cy="-4" r="3.5" fill="#7b3fe4"/><text x="503" y="0" fill="#7b3fe4">ผลแล็บ</text>
+  </g>`;
+
+  s += `<line x1="28" y1="${drugTop-16}" x2="${RIGHT+10}" y2="${drugTop-16}" stroke="#cbd5e1" stroke-width="1"/>`;
+  dates.forEach(dt=>{
+    const x = xOf(dt);
+    s += `<text x="${x}" y="${drugTop-26}" text-anchor="middle" font-size="13" font-weight="600">${fmtThaiDate(dt)}</text>`;
+    s += `<line x1="${x}" y1="${drugTop-16}" x2="${x}" y2="${labTop + state.labs.length*36 - 10}" stroke="#eef2f6" stroke-width="1"/>`;
+  });
+
+  state.drugs.forEach((d,i)=>{
+    const y = drugTop + i*rowH + 18;
+    s += `<line x1="28" y1="${y+18}" x2="${RIGHT+10}" y2="${y+18}" stroke="#f1f5f9" stroke-width="1"/>`;
+    s += `<text x="28" y="${y+5}" font-size="14" font-weight="700">${esc(d.name)}</text>`;
+
+    d.segs.forEach(seg=>{
+      if(!seg.start || !seg.end) return;
+      const x1 = xOf(seg.start), x2 = xOf(seg.end);
+      const mid = (x1+x2)/2;
+      const days = Math.max(1, diffDays(seg.start, seg.end)+1);
+      s += `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${d.color}" stroke-width="2.5"/>`;
+      if(seg.prior){
+        s += `<polygon points="${x1-6},${y} ${x1+3},${y-5} ${x1+3},${y+5}" fill="${d.color}"/>`;
+      } else {
+        s += `<circle cx="${x1}" cy="${y}" r="4.5" fill="#fff" stroke="${d.color}" stroke-width="2"/>`;
+      }
+      if(seg.ongoing){
+        s += `<polygon points="${x2+6},${y} ${x2-3},${y-5} ${x2-3},${y+5}" fill="${d.color}"/>`;
+      } else {
+        s += `<circle cx="${x2}" cy="${y}" r="4.5" fill="#fff" stroke="${d.color}" stroke-width="2"/>`;
+        s += `<circle cx="${x2}" cy="${y}" r="2" fill="${d.color}"/>`;
+      }
+      if(seg.reg) s += `<text x="${mid}" y="${y-7}" text-anchor="middle" font-size="11.5" fill="${d.color}" font-weight="600">${esc(seg.reg)}</text>`;
+      s += `<text x="${mid}" y="${y+14}" text-anchor="middle" font-size="11" fill="#d97706" font-weight="600">${days} วัน</text>`;
+    });
+  });
+
+  state.rx.forEach((r,i)=>{
+    if(!r.date) return;
+    const x = xOf(r.date);
+    const by = rxY + i*26;
+    s += `<line x1="${x}" y1="${drugTop-16}" x2="${x}" y2="${by}" stroke="#e6261f" stroke-width="1.5"/>`;
+    s += `<polygon points="${x},${by+2} ${x-5},${by-6} ${x+5},${by-6}" fill="#e6261f"/>`;
+    const label = `${r.code} · ${fmtThaiDate(r.date)} · ${r.text}`;
+    const bw = Math.min(480, Math.max(160, label.length * 6.8 + 20));
+    const bx = Math.min(W - 20 - bw, Math.max(LEFT, x - bw/2));
+    s += `<rect x="${bx}" y="${by+4}" width="${bw}" height="22" rx="5" fill="#fff" stroke="#e6261f" stroke-width="1.2"/>`;
+    s += `<text x="${bx+bw/2}" y="${by+19}" text-anchor="middle" font-size="12" fill="#b91c1c" font-weight="600">${esc(label)}</text>`;
+  });
+
+  state.labs.forEach((l,i)=>{
+    const y = labTop + i*36;
+    s += `<rect x="28" y="${y}" width="170" height="28" rx="6" fill="${l.color}18" stroke="${l.color}" stroke-width="1.2"/>`;
+    s += `<text x="38" y="${y+19}" font-size="13" font-weight="700" fill="${l.color}">${esc(l.name)}</text>`;
+    s += `<line x1="198" y1="${y+14}" x2="${RIGHT+10}" y2="${y+14}" stroke="#cbd5e1" stroke-dasharray="3,3" stroke-width="1"/>`;
+    l.pts.forEach(p=>{
+      if(!p.date || !p.val) return;
+      const x = xOf(p.date);
+      s += `<rect x="${x-26}" y="${y+3}" width="64" height="22" rx="4" fill="#fee2e2"/>`;
+      s += `<text x="${x+6}" y="${y+18}" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">${esc(p.val)}</text>`;
+    });
+  });
+
+  s += `<text x="28" y="${noteY}" font-size="13.5" font-weight="700">Pharmacist Note / Clinical Comment:</text>`;
+  const lines = ($('ht_note').value||'').split('\n');
+  lines.forEach((ln,i)=>{
+    s += `<text x="42" y="${noteY+20+i*18}" font-size="13" fill="#374151">${esc(ln)}</text>`;
+  });
+
+  const svg = $('ht_chartSvg');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = s;
+}
+
+window.htState = state;
+window.htRender = renderForms;
+window.htDraw = draw;
+window.htAddSeg = di => {
+  state.drugs[di].segs.push({start:'2025-10-20', end:'2025-10-31', reg:'', prior:false, ongoing:false});
+  renderForms(); draw();
+};
+
+$('ht_addDrug').onclick = ()=>{
+  state.drugs.push({name:'ยาใหม่', color:'#0a5cff', segs:[{start:'2025-10-10', end:'2025-10-20', reg:'1x1 po pc', prior:false, ongoing:false}]});
+  renderForms(); draw();
+};
+$('ht_addRx').onclick = ()=>{
+  state.rx.push({code:'R'+(state.rx.length+1), date:'2025-10-31', text:'ระบุอาการ'});
+  renderForms(); draw();
+};
+$('ht_addLab').onclick = ()=>{
+  state.labs.push({name:'Lab ใหม่', color:'#00897b', pts:[{date:'2025-11-03', val:''}]});
+  renderForms(); draw();
+};
+['ht_hosp','ht_ptName','ht_ptHN','ht_ptAN','ht_author','ht_docDate','ht_note'].forEach(id=>$(id).addEventListener('input',draw));
+
+function toBlob(cb){
+  const svg = $('ht_chartSvg');
+  const vb = svg.getAttribute('viewBox').split(' ').map(Number);
+  const xml = new XMLSerializer().serializeToString(svg);
+  const img = new Image();
+  img.onload = ()=>{
+    const c = document.createElement('canvas');
+    c.width = vb[2]*2; c.height = vb[3]*2;
+    const ctx = c.getContext('2d');
+    ctx.scale(2,2);
+    ctx.drawImage(img,0,0);
+    c.toBlob(cb,'image/png');
+  };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
+}
+$('ht_dlPng').onclick = ()=>toBlob(b=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='drug-timeline.png'; a.click(); });
+$('ht_cpPng').onclick = ()=>toBlob(async b=>{
+  try{ await navigator.clipboard.write([new ClipboardItem({'image/png':b})]); $('ht_cpPng').textContent='Copy แล้ว ✓'; setTimeout(()=>$('ht_cpPng').textContent='Copy รูปภาพ',1800); }
+  catch(e){ alert('เบราว์เซอร์ไม่รองรับการ Copy รูปโดยตรง ให้กด "ดาวน์โหลดเป็นรูปภาพ (PNG)" แทนครับ'); }
+});
+
+renderForms();
+draw();
+})();
 </script>
 
 <script>
@@ -1148,4 +1520,6 @@ vmH.onclick=()=>setMode(true);
 vmV.onclick=()=>setMode(false);
 
 render();
-})();</script></body></html>
+})();</script>
+</body>
+</html>
