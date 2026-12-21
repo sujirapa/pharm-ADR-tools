@@ -1307,6 +1307,20 @@ const nd=(cls,body,kids=[],ar=0)=>`<li>${bx(cls,body,ar)}${kids.length?`<ul>${ki
 const tree=root=>`<ul class="tr">${root}</ul>`;
 const P=(k,n,s)=>`<button type="button" data-p="${k}" style="--k:${s[0]}"><b>${n}</b><span>${s[1]}</span></button>`;
 
+const docFrame=(title,url)=>`
+<div class="card" style="margin-top:16px;--c:#475569">
+  <h2 class="f" style="display:flex;justify-content:space-between;align-items:center">
+    <span>${title}</span>
+    <a href="${url}" target="_blank" rel="noopener" class="minibtn" style="text-decoration:none;font-size:14px;padding:3px 10px;background:var(--panel);color:var(--ink)">เปิดดูเต็มจอ ↗</a>
+  </h2>
+  <div style="width:100%;height:650px;background:#fff;border-radius:0 0 12px 12px;overflow:hidden">
+    <iframe src="${url}?embedded=true" style="width:100%;height:100%;border:0" loading="lazy" title="${title}"></iframe>
+  </div>
+</div>`;
+
+const NSAID_DOC = 'https://docs.google.com/document/d/e/2PACX-1vSiF0m6iaS3ipS2Kz_v6YVPI8ueWu5G-jQVftLk64-KXbYcRLQGbtQ1gBNe0orK8uWLssu7QmFukEf2/pub';
+const BL_DOC = 'https://docs.google.com/document/d/e/2PACX-1vSw-ykB2psVs4stOp0xHrM24QV6cDEdxTWPOEqOYwO1wpL2pk3jMH0QZaf5c7aD_l0ku_P7OEfrogLV/pub';
+
 const PT={
 nsaid:{c:'#e6261f',name:'NSAIDs',sub:'แนวทางการออกบัตรแพ้ยาแก้ปวด NSAIDs',
  html:`<h2 class="ptitle">แนวทางการออกบัตรแพ้ยาแก้ปวด NSAIDs</h2>
@@ -1339,7 +1353,8 @@ nsaid:{c:'#e6261f',name:'NSAIDs',sub:'แนวทางการออกบั
       nd('kr','<p>** กรณีแพ้แบบ <u>MP rash, fixed drug :</u><br>เป็น true allergy<br><u>หมายเหตุในบัตรแพ้ยาว่า</u> ควรหลีกเลี่ยงยาที่มีโครงสร้างเหมือนกัน (ระบุ)</p><p>** กรณีแพ้แบบ <u>urticaria, asthma, angioedema, anaphylaxis + มีประวัติ asthma, ภูมิแพ้ :</u> เป็น Pseudoallergy</p><p>** กรณีแพ้แบบ <u>urticaria, asthma, angioedema, anaphylaxis แต่ไม่มีประวัติ asthma, ภูมิแพ้ :</u><br>อาจเป็น true or pseudoallergy<br><u>หมายเหตุในบัตรแพ้ยาว่า</u> ควรหลีกเลี่ยงการใช้ NSAIDs ที่ยับยั้ง COX-I หากมีความจำเป็นต้องใช้ยา ควรหลีกเลี่ยงไปใช้กลุ่มอื่นหรือใช้ยา COX-II แทน</p><p>** กรณีแพ้แบบ <u>SJS, TEN:</u><br>เป็น true allergy<br><u>หมายเหตุในบัตรแพ้ยาว่า</u> ควรหลีกเลี่ยงยากลุ่ม NSAIDs และเลือกใช้ยาแก้ปวดกลุ่มอื่นแทน</p>',[],1)
     ],1)
   ]))}
- </div></div>`},
+ </div></div>
+ ${docFrame('ภาพประกอบ: แนวทางการออกบัตรแพ้ยาแก้ปวด NSAIDs', NSAID_DOC)}`},
 anticonv:{c:'#f5a400',name:'ยากันชัก',sub:'การจัดการผู้ป่วยที่มีประวัติแพ้ยากันชัก',
  html:`<h2 class="ptitle">การจัดการผู้ป่วยที่มีประวัติแพ้ยากันชัก</h2>
  <div class="tw"><div class="forest">
@@ -1409,7 +1424,8 @@ bl_no:{c:'#0a5cff',name:'Beta-lactam · ไม่เคยแพ้',sub:'กร
   ]))}
  </div>
  <div class="pnote"><b>หมายเหตุ :</b> ประวัติการใช้ยากลุ่ม Beta-lactam ควรพิจารณาระยะเวลาการใช้ยาร่วมด้วย เนื่องจากการได้รับยาในระยะเวลาสั้นๆ อาจยังไม่สามารถกระตุ้นระบบภูมิคุ้มกันของร่างกายให้ทำงานอย่างเต็มที่ ทำให้ผู้ป่วยยังไม่แสดงอาการแพ้ยาชนิดนั้น จึงอาจนำไปสู่การประเมินที่ผิดพลาดได้</div>
- </div>`},
+ </div>
+ ${docFrame('ภาพประกอบ: แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam', BL_DOC)}`},
 
 bl_yes:{c:'#d90429',name:'Beta-lactam · เคยแพ้',sub:'กรณีเคยแพ้ยากลุ่ม Beta-lactam มาก่อน',
  html:`<h2 class="ptitle"><span class="pbadge" style="background:#d90429">เคยแพ้มาก่อน</span> แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam - [กรณี<u>เคยแพ้</u>ยากลุ่ม Beta-lactam มาก่อน]</h2>
@@ -1442,7 +1458,8 @@ bl_yes:{c:'#d90429',name:'Beta-lactam · เคยแพ้',sub:'กรณี�
   ]))}
  </div>
  <div class="pnote"><b>หมายเหตุ :</b> ประวัติการใช้ยากลุ่ม Beta-lactam ควรพิจารณาระยะเวลาการใช้ยาร่วมด้วย เนื่องจากการได้รับยาในระยะเวลาสั้นๆ อาจยังไม่สามารถกระตุ้นระบบภูมิคุ้มกันของร่างกายให้ทำงานอย่างเต็มที่ ทำให้ผู้ป่วยยังไม่แสดงอาการแพ้ยาชนิดนั้น จึงอาจนำไปสู่การประเมินที่ผิดพลาดได้</div>
- </div>`},
+ </div>
+ ${docFrame('ภาพประกอบ: แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam', BL_DOC)}`},
 
 cross_full:{c:'#00a05a',name:'ตารางยาแพ้ข้ามกลุ่ม',sub:'ยาในกลุ่มต่างๆที่มีโอกาสแพ้ข้าม',
  html:`<h2 class="ptitle">ยาในกลุ่มต่าง ๆ ต่อไปนี้มีโอกาสแพ้ข้ามกันได้ ควรหลีกเลี่ยงการใช้ยาที่มีสูตรโครงสร้างในกลุ่มเดียวกันหรือใกล้เคียงกัน</h2>
