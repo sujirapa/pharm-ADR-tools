@@ -643,7 +643,7 @@ function build(){
   let tot=0,done=0;
   L.push('',"แบบประเมินอาการไม่พึงประสงค์จากการใช้ยา (Naranjo's Algorithm)");
   N.forEach(([q,s],i)=>{const j=idx('n'+i);const v=j<0?null:s[j];if(j>=0){tot+=v;done++}$('p'+i).textContent=j<0?'':sg(v);
-    L.push(`${i+1}.${q} (ใช่: ${sg(s[0])} | ไม่ใช่: ${sg(s[1])} | ไม่ทราบ: ${sg(s[2])}) = ${j<0?'__':sg(v)}`)});
+    L.push(`${i+1}. ${q} = ${j<0?'__':sg(v)}`)});
   const c=tot>=9?0:tot>=5?1:tot>=1?2:3,cn=['Definite','Probable','Possible','Unlikely'][c],rg=['≥ 9','5–8','1–4','≤ 0'][c];
   L.push(`รวม = ${done<10?'__ (ตอบ '+done+'/10)':tot+' = '+cn}`);
   $('nTot').textContent=sg(tot);$('bTot').textContent=sg(tot);$('bProg').textContent=`ตอบแล้ว ${done}/10`;
@@ -1308,12 +1308,12 @@ const tree=root=>`<ul class="tr">${root}</ul>`;
 const P=(k,n,s)=>`<button type="button" data-p="${k}" style="--k:${s[0]}"><b>${n}</b><span>${s[1]}</span></button>`;
 
 const docFrame=(title,url)=>`
-<div class="card" style="margin-top:16px;--c:#475569">
-  <h2 class="f" style="display:flex;justify-content:space-between;align-items:center">
+<div class="card" style="margin-top:14px;--c:#475569;max-width:100%;overflow:hidden">
+  <h2 class="f" style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;font-size:17px">
     <span>${title}</span>
-    <a href="${url}" target="_blank" rel="noopener" class="minibtn" style="text-decoration:none;font-size:14px;padding:3px 10px;background:var(--panel);color:var(--ink)">เปิดดูเต็มจอ ↗</a>
+    <a href="${url}" target="_blank" rel="noopener" class="minibtn" style="text-decoration:none;font-size:13.5px;padding:2px 10px;background:var(--panel);color:var(--ink)">เปิดดูเต็มจอ ↗</a>
   </h2>
-  <div style="width:100%;height:650px;background:#fff;border-radius:0 0 12px 12px;overflow:hidden">
+  <div style="width:100%;height:420px;background:#fff;border-radius:0 0 12px 12px;overflow:hidden">
     <iframe src="${url}?embedded=true" style="width:100%;height:100%;border:0" loading="lazy" title="${title}"></iframe>
   </div>
 </div>`;
