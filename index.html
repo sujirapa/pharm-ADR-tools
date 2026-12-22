@@ -17,15 +17,72 @@ button{cursor:pointer}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* Minimal Header & Tabs */
-.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(10px);color:var(--ink);border-bottom:1px solid var(--line)}
+/* Minimal Cute Pastel Header & Tabs */
+.top{
+  position:sticky;top:0;z-index:10;
+  background:linear-gradient(120deg,
+    light-dark(#eef5ff,#162033) 0%,
+    light-dark(#f5f0ff,#1f1a33) 50%,
+    light-dark(#fff0f6,#2b1926) 100%);
+  backdrop-filter:blur(12px);
+  color:var(--ink);
+  border-bottom:1.5px solid light-dark(#e2e8f6,#2b3345);
+  box-shadow:0 4px 16px -6px light-dark(rgba(79,70,229,.12),rgba(0,0,0,.4));
+}
+.top::after{
+  content:"";display:block;height:3px;
+  background:linear-gradient(90deg,#60a5fa,#a78bfa,#f472b6,#fbbf24,#34d399);
+  opacity:.85;
+}
 .top>div{max-width:1320px;margin:auto;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.top h1{margin:0;font-size:24px;line-height:1.1;letter-spacing:-0.01em;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.top h1 small{display:block;font:400 13.5px "TH SarabunPSK","Sarabun",sans-serif;color:var(--mute)}
-.tabs{display:flex;gap:4px;background:var(--soft);border:1px solid var(--line);padding:3px;border-radius:10px;margin-left:auto;flex-wrap:wrap}
-.tabs a{color:var(--mute);text-decoration:none;padding:5px 12px;border-radius:7px;font-weight:600;font-size:15px;min-height:34px;display:flex;align-items:center;transition:all .15s ease;white-space:nowrap}
-.tabs a:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,transparent)}
-.tabs a[aria-current]{background:var(--panel);color:var(--blue);box-shadow:0 1px 3px rgba(0,0,0,.08);font-weight:700}
+.top h1{
+  margin:0;font-size:25px;line-height:1.1;letter-spacing:-0.01em;
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  color:light-dark(#1e293b,#f1f5f9);
+}
+.top h1::before{
+  content:"";width:24px;height:12px;border-radius:99px;flex:none;
+  background:linear-gradient(90deg,#3b82f6 50%,#f472b6 50%);
+  transform:rotate(-35deg);
+  box-shadow:0 2px 6px rgba(59,130,246,.28);
+}
+.top h1 small{
+  display:block;font:500 13.5px "TH SarabunPSK","Sarabun",sans-serif;
+  color:light-dark(#64748b,#a5b4fc);
+  background:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.06));
+  border:1px solid light-dark(rgba(148,163,184,.25),rgba(255,255,255,.1));
+  padding:1px 10px;border-radius:99px;
+}
+.tabs{
+  display:flex;gap:5px;
+  background:light-dark(rgba(255,255,255,.7),rgba(15,23,42,.55));
+  border:1px solid light-dark(rgba(148,163,184,.28),rgba(255,255,255,.1));
+  padding:4px;border-radius:14px;margin-left:auto;flex-wrap:wrap;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.03);
+}
+.tabs a{
+  color:light-dark(#475569,#cbd5e1);
+  text-decoration:none;padding:5px 12px;border-radius:10px;
+  font-weight:600;font-size:15px;min-height:34px;
+  display:flex;align-items:center;transition:all .18s ease;white-space:nowrap;
+}
+.tabs a:hover{
+  color:var(--ink);
+  background:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.08));
+  transform:translateY(-1px);
+}
+.tabs a[aria-current]{
+  color:#fff;font-weight:700;
+  box-shadow:0 3px 10px -2px var(--tc-sh,rgba(59,130,246,.45));
+  background:var(--tc,#3b82f6);
+}
+#tabA{--tc:linear-gradient(135deg,#3b82f6,#60a5fa);--tc-sh:rgba(59,130,246,.45)}
+#tabHP{--tc:linear-gradient(135deg,#8b5cf6,#a78bfa);--tc-sh:rgba(139,92,246,.45)}
+#tabT{--tc:linear-gradient(135deg,#ec4899,#f472b6);--tc-sh:rgba(236,72,153,.45)}
+#tabH{--tc:linear-gradient(135deg,#f59e0b,#fbbf24);--tc-sh:rgba(245,158,11,.45)}
+#tabF{--tc:linear-gradient(135deg,#06b6d4,#22d3ee);--tc-sh:rgba(6,182,212,.45)}
+#tabP{--tc:linear-gradient(135deg,#10b981,#34d399);--tc-sh:rgba(16,185,129,.45)}
+#tabR{--tc:linear-gradient(135deg,#f43f5e,#fb7185);--tc-sh:rgba(244,63,94,.45)}
 
 .wrap{max-width:1240px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
 .single-wrap{max-width:960px;margin:auto;padding:16px}
@@ -845,7 +902,6 @@ function build(){
   const timeline=val('timeline');
   const pNote=val('pNote');
 
-  L.push('===== แบบบันทึกกิจกรรมการติดตามอาการไม่พึงประสงค์จากการใช้ยา (รพ.มหาสารคาม) =====');
   if(adrClass) L.push('ประเภทการประเมิน: '+adrClass);
   if(drug) L.push('ยาที่ได้รับ/อาการที่เกิด: '+drug);
   if(timeline) L.push('ลำดับเหตุการณ์: '+timeline);
@@ -855,31 +911,33 @@ function build(){
   const typ=ta.every(x=>x>=0)?(ta.includes(0)?'A':'B'):null;
   const tDone=ta.filter(x=>x>=0).length;
   const tYes=ta.map((x,i)=>x===0?i+1:0).filter(Boolean);
-  if(tDone>0){
-    L.push('','ประเมิน Type ADR');
-    T.forEach((q,i)=>{ if(ta[i]>=0) L.push(`${i+1}. ${q} = ${yn(ta[i],'ใช่','ไม่ใช่')}`); });
-    if(typ) L.push('สรุป Adverse drug reaction นี้ เป็น ADR type = Type '+typ);
+  if(typ){
+    L.push(`Type ADR-Type ${typ}`);
+    set('typ','Type '+typ,typ==='A'?'amber':'blue',typ==='A'?'ตอบ "ใช่" ข้อ '+tYes.join(', ')+' (ยังประเมินหัวข้ออื่นต่อได้)':'ไม่มีข้อใดตอบ "ใช่" · ประเมิน Naranjo ต่อ');
+  } else {
+    set('typ','รอตอบ','',`ตอบแล้ว ${tDone}/3`);
+    miss.push('Type ADR');
   }
-  if(typ) set('typ','Type '+typ,typ==='A'?'amber':'blue',typ==='A'?'ตอบ "ใช่" ข้อ '+tYes.join(', ')+' (ยังประเมินหัวข้ออื่นต่อได้)':'ไม่มีข้อใดตอบ "ใช่" · ประเมิน Naranjo ต่อ');
-  else { set('typ','รอตอบ','',`ตอบแล้ว ${tDone}/3`); miss.push('Type ADR'); }
   ov.push(['Type ADR',$('typSum')]);
 
   let tot=0,done=0;
-  const nLines=[];
   N.forEach(([q,s],i)=>{
     const j=idx('n'+i);
     const v=j<0?null:s[j];
-    if(j>=0){ tot+=v; done++; nLines.push(`${i+1}. ${q} = ${sg(v)}`); }
+    if(j>=0){ tot+=v; done++; }
     $('p'+i).textContent=j<0?'':sg(v);
   });
   const c=tot>=9?0:tot>=5?1:tot>=1?2:3, cn=['Definite','Probable','Possible','Unlikely'][c], rg=['≥ 9','5–8','1–4','≤ 0'][c];
-  if(done>0){
-    L.push('',"Naranjo's ADR probability scale (ประเมินเฉพาะ Type B ADR)**",...nLines);
-    L.push(done===10?`รวมคะแนนและผล = ${tot} (${cn})`:`รวม (ตอบ ${done}/10) = ${tot}`);
-  }
   $('nTot').textContent=sg(tot);$('bTot').textContent=sg(tot);$('bProg').textContent=`ตอบแล้ว ${done}/10`;
-  if(done<10){ set('n','รอตอบ','',`ตอบแล้ว ${done}/10 ข้อ`); $('bLvl').textContent='Naranjo'; miss.push(`Naranjo อีก ${10-done} ข้อ`); }
-  else { set('n',cn,LV[cn],`ช่วงคะแนน ${rg}`); $('bLvl').textContent=cn; }
+  if(done<10){
+    set('n','รอตอบ','',`ตอบแล้ว ${done}/10 ข้อ`);
+    $('bLvl').textContent='Naranjo';
+    miss.push(`Naranjo อีก ${10-done} ข้อ`);
+  } else {
+    L.push(`Naranjo score ${sg(tot)} (${cn})`);
+    set('n',cn,LV[cn],`ช่วงคะแนน ${rg}`);
+    $('bLvl').textContent=cn;
+  }
   ov.push(['Naranjo',$('nSum')]);
 
   const wa=WQ.map((x,i)=>idx('wu'+i));
@@ -895,13 +953,13 @@ function build(){
     else if(t4===0&&t5===0){wl='Certain';wy='ตัดสาเหตุอื่นได้ + dechallenge + rechallenge positive + อาการจำเพาะ'}
     else{wl='Probable';wy='ตัดสาเหตุอื่นได้ + dechallenge positive'+(t4===1?' (rechallenge negative)':t5===1?' (อาการไม่จำเพาะ)':' (ไม่ได้ rechallenge)')}
   }
-  if(wDone>0){
-    L.push('','WHO-UMC causality');
-    WQ.forEach(([q,o],i)=>{ if(wa[i]>=0) L.push(`${i+1}. ${q} = ${o[wa[i]]}`); });
-    if(wl) L.push('สรุป WHO-UMC = '+wl+' ('+wy+')');
+  if(wl){
+    L.push(`WHO-UMC: ${wl}`);
+    set('who',wl,LV[wl],wy);
+  } else {
+    set('who','รอตอบ','',`ตอบแล้ว ${wDone}/6`);
+    miss.push('WHO-UMC');
   }
-  if(wl) set('who',wl,LV[wl],wy);
-  else { set('who','รอตอบ','',`ตอบแล้ว ${wDone}/6`); miss.push('WHO-UMC'); }
   ov.push(['WHO-UMC',$('whoSum')]);
 
   const pa=P.map((q,i)=>idx('pv'+i)), me=idx('me'), mt=pick('met'), nc=pick('nc');
@@ -909,38 +967,36 @@ function build(){
   const pv=pa.includes(0)||me===1?'Preventable':pa.every(x=>x>=0)&&me>=0?'Non-Preventable':null;
   const pYes=pa.map((x,i)=>x===0?R[i]:0).filter(Boolean);
   $('mebox').hidden=me!==1;
-  if(pDone>0 || me>=0 || nc){
-    L.push('','ประเมิน Preventable ADE (Schumock & Thornton)');
-    P.forEach((q,i)=>{ if(pa[i]>=0) L.push(`${R[i]}. ${q} = ${yn(pa[i],'YES','NO')}`); });
-    if(me>=0){
-      L.push('เป็นเหตุการณ์ไม่พึงประสงค์ที่เกิดจากความคลาดเคลื่อนทางยา (ME) = '+(me?'YES':'NO'));
-      if(me===1){
-        if(val('medet')) L.push('  ระบุรายละเอียด: '+val('medet'));
-        if(mt) L.push('  เป็น ME ชนิด = '+mt);
-      }
-    }
-    if(pv) L.push('สรุปผลการประเมิน = '+pv+(pv==='Preventable'&&pYes.length?' (YES ข้อ '+pYes.join(', ')+')':''));
-    if(nc) L.push('ระดับความรุนแรง (NCCMERP Severity Category) = '+nc);
+  if(pv){
+    L.push(`Preventable ADE: ${pv}`+(pv==='Preventable'&&pYes.length?` (YES ข้อ ${pYes.join(', ')})`:''));
+    set('pre',pv,pv[0]==='P'?'red':'green',pv[0]==='P'?[pYes.length?'YES ข้อ '+pYes.join(', '):'',me===1?'เป็น ME':''].filter(Boolean).join(' · '):'NO ทุกข้อ และไม่ใช่ ME');
+  } else {
+    set('pre','รอตอบ','',`ตอบแล้ว ${pDone}/7`+(me<0?' · ยังไม่ตอบ ME':''));
   }
-  if(me===1 && (!mt||!nc)) miss.push('ชนิด ME / NCC MERP');
-  if(pv) set('pre',pv,pv[0]==='P'?'red':'green',pv[0]==='P'?[pYes.length?'YES ข้อ '+pYes.join(', '):'',me===1?'เป็น ME':''].filter(Boolean).join(' · '):'NO ทุกข้อ และไม่ใช่ ME');
-  else set('pre','รอตอบ','',`ตอบแล้ว ${pDone}/7`+(me<0?' · ยังไม่ตอบ ME':''));
   if(pa.some(x=>x<0)) miss.push('Preventability');
-  if(me<0){ set('me','รอตอบ','',''); miss.push('ME หรือไม่'); }
-  else if(me===0) set('me','ไม่ใช่ ME','green','');
-  else set('me','เป็น ME'+(mt?' · '+mt:''),'red',nc?'NCCMERP '+nc:'ยังไม่เลือก NCCMERP');
+  if(me<0){
+    set('me','รอตอบ','','');
+    miss.push('ME หรือไม่');
+  } else if(me===0){
+    L.push('Medication error: ไม่ใช่ ME');
+    set('me','ไม่ใช่ ME','green','');
+  } else {
+    L.push(`Medication error: เป็น ME${mt?' ('+mt+')':''}${nc?' · NCCMERP '+nc:''}${val('medet')?' — '+val('medet'):''}`);
+    set('me','เป็น ME'+(mt?' · '+mt:''),'red',nc?'NCCMERP '+nc:'ยังไม่เลือก NCCMERP');
+    if(!mt||!nc) miss.push('ชนิด ME / NCC MERP');
+  }
   ov.push(['Preventable',$('preSum')],['Medication error',$('meSum')]);
 
   const rSub=pick('r_sub'), gSub=pick('g_sub'), sSub=pick('s_sub');
-  if(rSub || gSub || sSub){
-    L.push('','สรุปลักษณะการแพ้');
-    if(rSub) L.push(`การแพ้ยาซ้ำ (${val('r_drug')||'ไม่ระบุยา'}) = ${rSub}`);
-    if(gSub) L.push(`การแพ้ยาในกลุ่มเดียวกัน (ยาเดิม: ${val('g_old')||'-'} / ยาที่แพ้ครั้งนี้: ${val('g_new')||'-'}) = ${gSub}`);
-    if(sSub) L.push(`การแพ้ยาในกลุ่มที่เฝ้าระวังการเกิด SJS/TEN (${val('s_drug')||'ไม่ระบุยา'}) = ${sSub}${val('s_from')?' (ADR จาก รพ. '+val('s_from')+')':''}`);
-  }
   const ag=[[rSub,'แพ้ยาซ้ำ'],[gSub,'แพ้ยาในกลุ่มเดียวกัน'],[sSub,'กลุ่มเฝ้าระวัง SJS/TEN']];
-  if(ag.some(([x])=>!x)){set('alg','รอตอบ','',`ตอบแล้ว ${ag.filter(([x])=>!!x).length}/3`);miss.push('ลักษณะการแพ้')}
-  else{const y=ag.filter(([x])=>x==='ใช่').map(([,t])=>t);set('alg',y.length?'พบ '+y.length+' ข้อ':'ไม่พบ',y.length?'red':'green',y.length?y.join(' · '):'ไม่ใช่แพ้ซ้ำ / กลุ่มเดียวกัน / กลุ่ม SJS/TEN')}
+  if(ag.some(([x])=>!x)){
+    set('alg','รอตอบ','',`ตอบแล้ว ${ag.filter(([x])=>!!x).length}/3`);
+    miss.push('ลักษณะการแพ้');
+  } else {
+    const y=ag.filter(([x])=>x==='ใช่').map(([,t])=>t);
+    L.push(`ลักษณะการแพ้: ${y.length?y.join(', '):'ไม่พบ'}`);
+    set('alg',y.length?'พบ '+y.length+' ข้อ':'ไม่พบ',y.length?'red':'green',y.length?y.join(' · '):'ไม่ใช่แพ้ซ้ำ / กลุ่มเดียวกัน / กลุ่ม SJS/TEN');
+  }
   ov.push(['ลักษณะการแพ้',$('algSum')]);
 
   $('ov').innerHTML=ov.map(([t,b])=>`<span>${t}</span><span class="${b.className}">${esc(b.textContent)}</span>`).join('');
@@ -1206,7 +1262,6 @@ para:{name:'Paracetamol OD',full:'Paracetamol เกินขนาด + nomogra
 const PK=Object.keys(PW);let cur='mala';const ps={};
 const g=k=>(ps[cur]||(ps[cur]={}))[k];
 function pRender(){
- // เก็บ mala-card กลับเข้า storage ก่อนล้าง innerHTML เพื่อไม่ให้ข้อมูลที่พิมพ์หาย
  const mc=$('mala-card'), ms=$('mala-storage');
  if(mc && ms && mc.parentElement !== ms) ms.appendChild(mc);
 
@@ -1225,7 +1280,6 @@ function pRender(){
  h+=`<div class="card" style="--c:${p.k}"><h2 class="f">7 · คำแนะนำ / ยาที่ต้องเลี่ยง</h2><div style="padding:10px 14px"><textarea class="tx" data-f="adv" rows="5" style="width:100%;font-size:16px">${esc(g('adv')??p.avoid)}</textarea></div></div>`;
  $('pBody').innerHTML=h;
 
- // ถ้ายู่หน้า MALA ให้นำ mala-card มาต่อท้ายใน pBody
  if(cur==='mala' && mc) $('pBody').appendChild(mc);
 
  pBuild()}
@@ -1617,7 +1671,6 @@ const nd=(cls,body,kids=[],ar=0)=>`<li>${bx(cls,body,ar)}${kids.length?`<ul>${ki
 const tree=root=>`<ul class="tr">${root}</ul>`;
 const P=(k,n,s)=>`<button type="button" data-p="${k}" style="--k:${s[0]}"><b>${n}</b><span>${s[1]}</span></button>`;
 
-/* ปรับขนาดภาพประกอบให้กว้างเต็มเท่ากับ flow */
 const docFrame=(title,url)=>`
 <div class="card" style="margin:12px 0 0;--c:#475569;width:100%;overflow:hidden">
   <h2 class="f" style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;font-size:18px">
