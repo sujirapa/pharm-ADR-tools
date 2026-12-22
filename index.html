@@ -70,6 +70,22 @@ button{cursor:pointer}
 .minibtn{min-height:36px;padding:4px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:15.5px;font-weight:600}
 .tools{display:flex;gap:8px;flex-wrap:wrap;padding:8px 14px;border-top:1px solid var(--line)}
 
+/* Styling for HPVC & MALA cards */
+#hpvc-card, #mala-card { padding-bottom: 14px; }
+#hpvc-card h3, #mala-card h3 { margin: 14px 14px 6px; font-size: 17px; color: var(--blue); }
+#hpvc-card .grid2, #mala-card .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; padding: 6px 14px; }
+@media(max-width:700px){ #hpvc-card .grid2, #mala-card .grid2 { grid-template-columns: minmax(0, 1fr); } }
+#hpvc-card label, #mala-card label { display: flex; flex-direction: column; gap: 3px; font-size: 15px; font-weight: 600; color: var(--ink); }
+#hpvc-card input, #hpvc-card select, #hpvc-card textarea,
+#mala-card input:not([type=checkbox]), #mala-card select { width: 100%; padding: 5px 9px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel); font-size: 15.5px; font-weight: 400; }
+#mala-card label:has(input[type=checkbox]) { flex-direction: row; align-items: center; gap: 6px; padding: 4px 14px; font-weight: 600; flex-wrap: wrap; }
+#mala-card input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--blue); }
+#hpvc-card hr { border: 0; border-top: 1px solid var(--line); margin: 12px 14px; }
+#hpvc-card button[onclick], #mala-card button[onclick] { margin: 12px 14px 0; padding: 8px 18px; border: 0; border-radius: 8px; background: var(--blue); color: #fff; font-weight: 700; font-size: 16.5px; }
+#mala-card table { margin: 6px 14px; width: calc(100% - 28px); border-color: var(--line); }
+#mala-card th { background: var(--soft); }
+#mala-card p { margin: 6px 14px; }
+
 aside{position:sticky;top:76px}
 @media(max-width:960px){aside{position:static}}
 .panel{background:var(--panel);border-radius:12px;border:1px solid var(--line);overflow:hidden}
@@ -333,9 +349,18 @@ summary{padding:10px 14px;cursor:pointer;font-size:15.5px;color:var(--mute)}
 
 <main id="adr" class="wrap">
 <section id="form">
-<div class="card solid" style="--c:var(--blue)"><h2 class="f">ยาที่ประเมิน</h2>
-<div style="padding:10px 14px">
+<div class="card solid" style="--c:var(--blue)"><h2 class="f">ข้อมูลเบื้องต้น / ยาที่ประเมิน</h2>
+<div style="padding:10px 14px;display:grid;gap:8px">
+  <div>
+    <label style="font-size:15px;font-weight:600;color:var(--mute);display:block;margin-bottom:4px">ประเภทการประเมิน</label>
+    <div class="seg free" id="adrClassSeg">
+      <input type="radio" name="adrClass" id="adrClass_ADR" value="ADR"><label for="adrClass_ADR">ADR</label>
+      <input type="radio" name="adrClass" id="adrClass_non" value="non-ADR"><label for="adrClass_non">non-ADR</label>
+      <input type="radio" name="adrClass" id="adrClass_ins" value="ข้อมูลไม่เพียงพอต่อการประเมิน"><label for="adrClass_ins">ข้อมูลไม่เพียงพอต่อการประเมิน</label>
+    </div>
+  </div>
   <input class="tx" id="drug" list="drugList" placeholder="พิมพ์หรือเลือกชื่อยา เช่น Rifampicin 300 mg">
+  <input class="tx" id="timeline" placeholder="ลำดับเหตุการณ์ (Timeline ย่อ)">
   <datalist id="drugList">
     <option value="Rifampicin 300 mg">
     <option value="Rifampicin 450 mg">
@@ -403,13 +428,185 @@ summary{padding:10px 14px;cursor:pointer;font-size:15.5px;color:var(--mute)}
 <div class="sum"><b>สรุป</b><span class="why" id="meWhy"></span><span class="badge" id="meSum">รอตอบ</span></div></div>
 
 <div class="card" style="--c:var(--green)"><h2 class="f">6 · ลักษณะการแพ้ <span class="req">ต้องตอบ</span></h2>
-<div class="q"><span class="n">1</span><span class="t">การแพ้ยาซ้ำ</span><span class="seg" id="rq"></span><span></span></div>
+<div class="q"><span class="n">1</span><span class="t">การแพ้ยาซ้ำ</span><span class="seg" id="rsubq"></span><span></span></div>
 <div style="padding:0 14px 8px 48px"><input class="tx" id="r_drug" placeholder="ยาที่แพ้ซ้ำ"></div>
-<div class="q"><span class="n">2</span><span class="t">การแพ้ยาในกลุ่มเดียวกัน</span><span class="seg" id="gq"></span><span></span></div>
+<div class="q"><span class="n">2</span><span class="t">การแพ้ยาในกลุ่มเดียวกัน</span><span class="seg" id="gsubq"></span><span></span></div>
 <div class="row2" style="padding:0 14px 8px 48px"><input class="tx" id="g_old" placeholder="ยาเดิมที่แพ้"><input class="tx" id="g_new" placeholder="ยาที่แพ้ครั้งนี้"></div>
-<div class="q"><span class="n">3</span><span class="t">การแพ้ยาในกลุ่มที่เฝ้าระวัง SJS/TEN</span><span class="seg" id="sq"></span><span></span></div>
-<div style="padding:0 14px 8px 48px"><input class="tx" id="s_drug" placeholder="ยา"></div>
+<div class="q"><span class="n">3</span><span class="t">การแพ้ยาในกลุ่มที่เฝ้าระวัง SJS/TEN</span><span class="seg" id="ssubq"></span><span></span></div>
+<div class="row2" style="padding:0 14px 8px 48px"><input class="tx" id="s_drug" placeholder="ยา"><input class="tx" id="s_from" placeholder="ADR จาก รพ. (ถ้ามี)"></div>
 <div class="sum"><b>สรุป</b><span class="why" id="algWhy"></span><span class="badge" id="algSum">รอตอบ</span></div></div>
+
+<!-- HPVC Card -->
+<div class="card" id="hpvc-card">
+  <h2>แบบรายงานเหตุการณ์ไม่พึงประสงค์จากการใช้ผลิตภัณฑ์สุขภาพ (HPVC / รพ.มหาสารคาม)</h2>
+  <div class="grid2">
+    <label>HPVC No. <input id="hpvc_no" placeholder="ระบุ"></label>
+    <label>ผู้กรอกข้อมูล <input id="hpvc_filler"></label>
+    <label>วันที่กรอกข้อมูล AE-online <input type="date" id="hpvc_date"></label>
+    <label>ระดับความสมบูรณ์
+      <select id="hpvc_comp"><option value="">-</option><option>0</option><option>1</option><option>2</option><option>3</option></select>
+    </label>
+    <label>ชนิดรายงาน
+      <select id="hpvc_type">
+        <option value="">-</option>
+        <option>Initial</option><option>Follow up</option>
+      </select>
+    </label>
+    <label>ประเภทการรายงาน
+      <select id="hpvc_cat">
+        <option value="">-</option>
+        <option>Spontaneous Reporting</option><option>Intensive Monitoring</option><option>Clinical Trial</option>
+      </select>
+    </label>
+  </div>
+  <hr>
+  <h3>ข้อมูลผู้ป่วย</h3>
+  <div class="grid2">
+    <label>HN / AN <input id="hpvc_hn"></label>
+    <label>แผนก/หอผู้ป่วย / เตียง <input id="hpvc_ward"></label>
+    <label>ประเภท <select id="hpvc_pttype"><option value="">-</option><option>ผู้ป่วยใน</option><option>ผู้ป่วยนอก</option></select></label>
+    <label>เชื้อชาติ <select id="hpvc_race"><option value="">-</option><option>ไทย</option><option>อื่นๆ</option></select></label>
+    <label>ชื่อ-นามสกุล <input id="hpvc_name"></label>
+    <label>เพศ <select id="hpvc_sex"><option value="">-</option><option>ชาย</option><option>หญิง</option></select></label>
+    <label>อายุ / น้ำหนัก <input id="hpvc_agew" placeholder="เช่น 55 ปี / 60 kg"></label>
+    <label>ประวัติการแพ้ผลิตภัณฑ์ <input id="hpvc_alg" placeholder="ไม่มี / มี (ระบุ)"></label>
+    <label>โรคประจำตัว/ภาวะอื่นๆ (ICD code) <input id="hpvc_dx"></label>
+  </div>
+  <hr>
+  <h3>ข้อมูลผลิตภัณฑ์และเหตุการณ์ไม่พึงประสงค์</h3>
+  <div class="grid2">
+    <label>ประเภทผลิตภัณฑ์
+      <select id="hpvc_prodtype">
+        <option value="">-</option>
+        <option>ยา / วัตถุเสพติด</option><option>ยาใหม่ (SMP)</option><option>อาหาร</option>
+        <option>เครื่องสำอาง</option><option>เครื่องมือแพทย์</option><option>วัตถุอันตรายด้านสาธารณสุข</option><option>วัคซีน</option>
+      </select>
+    </label>
+    <label>ชื่อผลิตภัณฑ์/ความแรง/ขนาด/Lot <input id="hpvc_prod"></label>
+    <label>บทบาท (S/O/I) <select id="hpvc_role"><option value="">-</option><option>S = Suspected product</option><option>O = Other product</option><option>I = Product interaction</option></select></label>
+    <label>ว/ด/ป เริ่มใช้ - เกิดอาการ - หยุดใช้ <input id="hpvc_dates"></label>
+    <label>อาการไม่พึงประสงค์ที่พบ <textarea id="hpvc_ae" rows="2"></textarea></label>
+    <label>การรักษาอาการไม่พึงประสงค์ <textarea id="hpvc_tx" rows="2"></textarea></label>
+    <label>ความร้ายแรง
+      <select id="hpvc_ser">
+        <option value="">-</option>
+        <option>ไม่ร้ายแรง</option>
+        <option>ร้ายแรง - เสียชีวิต</option>
+        <option>ร้ายแรง - อันตรายถึงชีวิต</option>
+        <option>ร้ายแรง - ต้องเข้ารับการรักษา/ยืดระยะเวลาใน รพ.</option>
+        <option>ร้ายแรง - ความพิการถาวร/ไร้ความสามารถ</option>
+        <option>ร้ายแรง - ความผิดปกติแต่กำเนิด/ทารกวิรูป</option>
+        <option>ร้ายแรง - Medication significant</option>
+      </select>
+    </label>
+    <label>ผลลัพธ์
+      <select id="hpvc_out">
+        <option value="">-</option>
+        <option>หายเป็นปกติโดยไม่มีร่องรอยเดิม</option><option>หายโดยมีร่องรอยเดิม</option>
+        <option>อาการดีขึ้นแต่ยังไม่หาย</option><option>ยังมีอาการอยู่</option>
+        <option>เสียชีวิต</option><option>ไม่สามารถติดตามผลได้</option>
+      </select>
+    </label>
+    <label>สาเหตุการเกิด
+      <select id="hpvc_cause">
+        <option value="">-</option>
+        <option>Product reaction (ADR/vaccine reaction)</option><option>ความคลาดเคลื่อนทางยา</option>
+        <option>ความคลาดเคลื่อนด้านบริหารจัดการ</option><option>เหตุการณ์อื่นที่เกิดร่วมกัน (coincident)</option>
+        <option>ความบกพร่องของผลิตภัณฑ์สุขภาพ</option><option>อุบัติเหตุ</option><option>ฆ่าตัวตาย</option><option>ใช้ในทางที่ผิด</option>
+      </select>
+    </label>
+  </div>
+  <button type="button" onclick="copyHPVC()">Copy แบบรายงาน HPVC</button>
+</div>
+
+<!-- MALA Card -->
+<div class="card" id="mala-card">
+  <h2>แนวทางประเมิน Metformin Associated Lactic Acidosis (MALA)</h2>
+  <div class="grid2">
+    <label>ชื่อ <input id="m_name"></label>
+    <label>HN / AN <input id="m_hn"></label>
+    <label>อายุ / น้ำหนัก / ส่วนสูง / ตึก <input id="m_info"></label>
+    <label>โรคประจำตัว / ยาเดิม / วันที่ admit <input id="m_hx"></label>
+  </div>
+
+  <h3>ประเมินผู้ป่วยสงสัย MALA (ถ้ามีครบทั้ง 4 ข้อ = Activate MALA Fast track)</h3>
+  <label><input type="checkbox" id="m_c1"> 1. มีประวัติกินยา Metformin</label>
+  <div class="grid2" style="margin-left:20px">
+    <label>รับยาจาก รพ./รพ.สต. <input id="m_from"></label>
+    <label>ขนาดยาล่าสุดที่ได้รับ <input id="m_dose"></label>
+    <label>Scr ล่าสุดก่อนเกิด MALA <input id="m_scr_old"></label>
+    <label>CrCl ล่าสุดก่อนเกิด MALA <input id="m_crcl_old"></label>
+  </div>
+
+  <label><input type="checkbox" id="m_c2"> 2. หอบเหนื่อย หรือท้องเสีย หรืออาเจียน หรือซึม</label>
+  <div style="margin-left:20px;padding-right:14px"><label>อาการที่มา รพ. (CC) <input id="m_cc"></label></div>
+
+  <label><input type="checkbox" id="m_c3"> 3. ไม่มีลักษณะของการติดเชื้อที่ชัดเจน</label>
+  <div class="grid2" style="margin-left:20px">
+    <label>CBC (WBC / N / L / Eos) <input id="m_cbc"></label>
+    <label>Antibiotic ที่ได้รับใน รพ. <input id="m_atb"></label>
+  </div>
+
+  <label><input type="checkbox" id="m_c4"> 4. มีค่า HCO3 &lt; 15 mmol/L หรือ pH &lt; 7.2</label>
+  <div class="grid2" style="margin-left:20px">
+    <label>HCO3 (mmol/L) <input id="m_hco3"></label>
+    <label>pH <input id="m_ph"></label>
+    <label>BUN / Scr <input id="m_bunscr"></label>
+    <label>Lactate / Ketone <input id="m_lac"></label>
+    <label>LFT (AST/ALT) <input id="m_lft"></label>
+    <label>Ca / Mg / PO4 / Na <input id="m_el"></label>
+  </div>
+
+  <p><b>สรุป:</b> <span id="m_res" class="badge">รอติ๊กครบ</span></p>
+  <div class="grid2">
+    <label>5. ผู้ป่วยได้ทำ Hemodialysis หรือไม่:
+      <select id="m_hd"><option value="">-</option><option>มี</option><option>ไม่มี</option></select>
+    </label>
+  </div>
+
+  <h3>แนวทางการจัดการหลังเกิด MALA</h3>
+  <div class="grid2">
+    <label>การ off Metformin:
+      <select id="m_off">
+        <option value="">-</option>
+        <option>off</option>
+        <option>ไม่ off (ให้ยาต่อ / ลด dose / ให้ในขนาดเดิม)</option>
+      </select>
+    </label>
+    <label>ยา HM <input id="m_hm"></label>
+  </div>
+
+  <h3>ประเมินสาเหตุการเกิด MALA</h3>
+  <label><input type="checkbox" id="m_cause1"> ผู้ป่วยรับประทานยาไม่ถูกต้องตามแพทย์สั่ง (ขนาดที่ผู้ป่วยรับประทาน: <input id="m_cause1_txt" style="width:160px">)</label>
+  <label><input type="checkbox" id="m_cause2"> มีปัจจัยส่งเสริม Metabolic acidosis อื่นๆ:
+    <input type="checkbox" id="m_dka"> DKA
+    <input type="checkbox" id="m_shock"> ช็อก/ชัก (Lactate สูง)
+    <input type="checkbox" id="m_starv"> อดอาหาร/ติดเชื้อ/มีไข้สูง/ไทรอยด์เป็นพิษ
+    <input type="checkbox" id="m_acid"> ได้รับกรด (กรดบอริก/alcohol/salicylate)
+  </label>
+  <label><input type="checkbox" id="m_cause3"> Medication error (รายละเอียด: <input id="m_cause3_txt" style="width:180px">)</label>
+  <label><input type="checkbox" id="m_cause4"> หาสาเหตุไม่ได้</label>
+
+  <h3>แนวทางการปรับยาตามไต (eGFR)</h3>
+  <table border="1" cellpadding="6" style="border-collapse:collapse;font-size:14px">
+    <thead><tr><th>eGFR (mL/min/1.73m²)</th><th>ขนาด Metformin</th><th>การติดตามการทำงานของไต</th></tr></thead>
+    <tbody>
+      <tr><td>≥ 60</td><td>ไม่มีข้อห้ามใช้</td><td>ทุกปี</td></tr>
+      <tr><td>45–60</td><td>ใช้ยาต่อในขนาดเท่าเดิม</td><td>ทุก 3–6 เดือน</td></tr>
+      <tr><td>30–44</td><td>ลดขนาดยาครึ่งหนึ่ง ไม่เริ่มยาในผู้ป่วยรายใหม่</td><td>ทุก 3 เดือน</td></tr>
+      <tr><td>&lt; 30</td><td>หยุดการใช้ยา</td><td>-</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:13px;color:var(--mute)">Maximum dose: รูปแบบเม็ด 500 mg = 2,500 mg/day | รูปแบบเม็ด 850 mg = 2,550 mg/day</p>
+
+  <h3>แนวทางการจัดการของเภสัชกรหลังการประเมิน (ปฏิบัติทุกข้อ)</h3>
+  <label><input type="checkbox" id="m_act1"> 1. ลง pharmacist Note</label>
+  <label><input type="checkbox" id="m_act2"> 2. Advice ผู้ป่วย ออกบัตรเตือนเรื่องยา</label>
+  <label><input type="checkbox" id="m_act3"> 3. ลงประวัติในคอมพิวเตอร์</label>
+  <div class="grid2"><label>เภสัชกร: <input id="m_pharm" style="width:160px"></label></div>
+  <button type="button" onclick="copyMALA()">Copy สรุปการประเมิน MALA</button>
+</div>
+
 <button type="button" class="minibtn" id="resetAll">เริ่มเคสใหม่ (ล้างทั้งหมด)</button>
 </section>
 
@@ -587,10 +784,10 @@ summary{padding:10px 14px;cursor:pointer;font-size:15.5px;color:var(--mute)}
 const $=i=>document.getElementById(i);
 const sg=v=>v>0?'+'+v:''+v;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const radio=(name,id,label,sub)=>`<input type="radio" name="${name}" id="${id}"><label for="${id}">${label}${sub!==undefined?` <small>${sub}</small>`:''}</label>`;
-const pick=n=>{const e=document.querySelector(`input[name="${n}"]:checked`);return e?e.id:null};
-const idx=n=>{const p=pick(n);return p?+p.split('_')[1]:-1};
-const val=i=>$(i).value.trim();
+const radio=(name,id,label,sub)=>`<input type="radio" name="${name}" id="${id}" value="${esc(label)}"><label for="${id}">${label}${sub!==undefined?` <small>${sub}</small>`:''}</label>`;
+const pick=n=>{const e=document.querySelector(`input[name="${n}"]:checked`);return e?(e.value||e.id):null};
+const idx=n=>{const e=document.querySelector(`input[name="${n}"]:checked`);return e?+e.id.split('_')[1]:-1};
+const val=i=>{const el=$(i);return el?el.value.trim():''};
 const YN=['ใช่','ไม่ใช่'];
 
 /* ---------- ADR form ---------- */
@@ -624,82 +821,182 @@ $('pq').innerHTML=P.map((q,i)=>qrow(R[i],q,radio('pv'+i,`pv${i}_0`,'YES')+radio(
 $('meq').innerHTML=radio('me','me_0','NO')+radio('me','me_1','YES');
 $('mtq').innerHTML=['PE','DE','AE'].map(x=>radio('met','met_'+x,x)).join('');
 $('ncq').innerHTML=NC.map(x=>radio('nc','nc_'+x,x)).join('');
-for(const n of['r','g','s'])$(n+'q').innerHTML=radio(n,n+'_0','ใช่')+radio(n,n+'_1','ไม่ใช่');
+$('rsubq').innerHTML=radio('r_sub','rsub_0','ใช่')+radio('r_sub','rsub_1','ไม่ใช่');
+$('gsubq').innerHTML=radio('g_sub','gsub_0','ใช่')+radio('g_sub','gsub_1','ไม่ใช่');
+$('ssubq').innerHTML=radio('s_sub','ssub_0','ใช่')+radio('s_sub','ssub_1','ไม่ใช่');
+
 const yn=(j,y,n)=>j<0?'__':j?n:y;
 const LV={Definite:'red',Probable:'amber',Possible:'blue',Unlikely:'gray',Certain:'red',Unclassified:'gray'};
 const set=(k,txt,cls,why)=>{$(k+'Sum').textContent=txt;$(k+'Sum').className='badge'+(cls?' '+cls:'');$(k+'Why').textContent=why||''};
 
 function build(){
   const L=[],miss=[],ov=[];
+  const adrClass=pick('adrClass'); // 'ADR' | 'non-ADR' | 'ข้อมูลไม่เพียงพอต่อการประเมิน'
   const drug=val('drug');
-  L.push('===== ประเมิน ADR =====');if(drug)L.push('ยาที่ประเมิน: '+drug);
-  const ta=T.map((q,i)=>idx('t'+i));const typ=ta.every(x=>x>=0)?(ta.includes(0)?'A':'B'):null;
-  L.push('','ประเมิน Type ADR');T.forEach((q,i)=>L.push(`${i+1}. ${q} = ${yn(ta[i],'ใช่','ไม่ใช่')}`));
-  L.push('สรุป ADR type = '+(typ?'Type '+typ:'__'));
+  const timeline=val('timeline');
+  const pNote=val('pNote');
+
+  L.push('===== แบบบันทึกกิจกรรมการติดตามอาการไม่พึงประสงค์จากการใช้ยา (รพ.มหาสารคาม) =====');
+  if(adrClass) L.push('ประเภทการประเมิน: '+adrClass);
+  if(drug) L.push('ยาที่ได้รับ/อาการที่เกิด: '+drug);
+  if(timeline) L.push('ลำดับเหตุการณ์: '+timeline);
+  if(pNote) L.push('Pharmacist Note: '+pNote);
+
+  // 1. Type ADR (ไม่บล็อกการประเมินต่อแม้ได้ Type A)
+  const ta=T.map((q,i)=>idx('t'+i));
+  const typ=ta.every(x=>x>=0)?(ta.includes(0)?'A':'B'):null;
+  const tDone=ta.filter(x=>x>=0).length;
   const tYes=ta.map((x,i)=>x===0?i+1:0).filter(Boolean);
-  if(typ)set('typ','Type '+typ,typ==='A'?'amber':'blue',typ==='A'?'ตอบ "ใช่" ข้อ '+tYes.join(', '):'ไม่มีข้อใดตอบ "ใช่" · ประเมิน Naranjo ต่อ');
-  else{set('typ','รอตอบ','',`ตอบแล้ว ${ta.filter(x=>x>=0).length}/3`);miss.push('Type ADR')}
+  if(tDone>0){
+    L.push('','ประเมิน Type ADR');
+    T.forEach((q,i)=>{ if(ta[i]>=0) L.push(`${i+1}. ${q} = ${yn(ta[i],'ใช่','ไม่ใช่')}`); });
+    if(typ) L.push('สรุป Adverse drug reaction นี้ เป็น ADR type = Type '+typ);
+  }
+  if(typ) set('typ','Type '+typ,typ==='A'?'amber':'blue',typ==='A'?'ตอบ "ใช่" ข้อ '+tYes.join(', ')+' (ยังประเมินหัวข้ออื่นต่อได้)':'ไม่มีข้อใดตอบ "ใช่" · ประเมิน Naranjo ต่อ');
+  else { set('typ','รอตอบ','',`ตอบแล้ว ${tDone}/3`); miss.push('Type ADR'); }
   ov.push(['Type ADR',$('typSum')]);
+
+  // 2. Naranjo's ADR probability scale
   let tot=0,done=0;
-  L.push('',"แบบประเมินอาการไม่พึงประสงค์จากการใช้ยา (Naranjo's Algorithm)");
-  N.forEach(([q,s],i)=>{const j=idx('n'+i);const v=j<0?null:s[j];if(j>=0){tot+=v;done++}$('p'+i).textContent=j<0?'':sg(v);
-    L.push(`${i+1}. ${q} = ${j<0?'__':sg(v)}`)});
-  const c=tot>=9?0:tot>=5?1:tot>=1?2:3,cn=['Definite','Probable','Possible','Unlikely'][c],rg=['≥ 9','5–8','1–4','≤ 0'][c];
-  L.push(`รวม = ${done<10?'__ (ตอบ '+done+'/10)':tot+' = '+cn}`);
+  const nLines=[];
+  N.forEach(([q,s],i)=>{
+    const j=idx('n'+i);
+    const v=j<0?null:s[j];
+    if(j>=0){ tot+=v; done++; nLines.push(`${i+1}. ${q} = ${sg(v)}`); }
+    $('p'+i).textContent=j<0?'':sg(v);
+  });
+  const c=tot>=9?0:tot>=5?1:tot>=1?2:3, cn=['Definite','Probable','Possible','Unlikely'][c], rg=['≥ 9','5–8','1–4','≤ 0'][c];
+  if(done>0){
+    L.push('',"Naranjo's ADR probability scale (ประเมินเฉพาะ Type B ADR)**",...nLines);
+    L.push(done===10?`รวมคะแนนและผล = ${tot} (${cn})`:`รวม (ตอบ ${done}/10) = ${tot}`);
+  }
   $('nTot').textContent=sg(tot);$('bTot').textContent=sg(tot);$('bProg').textContent=`ตอบแล้ว ${done}/10`;
-  if(done<10){set('n','รอตอบ','',`ตอบแล้ว ${done}/10 ข้อ`);$('bLvl').textContent='Naranjo';if(typ!=='A')miss.push(`Naranjo อีก ${10-done} ข้อ`)}
-  else{set('n',cn,LV[cn],`ช่วงคะแนน ${rg}`);$('bLvl').textContent=cn}
+  if(done<10){ set('n','รอตอบ','',`ตอบแล้ว ${done}/10 ข้อ`); $('bLvl').textContent='Naranjo'; miss.push(`Naranjo อีก ${10-done} ข้อ`); }
+  else { set('n',cn,LV[cn],`ช่วงคะแนน ${rg}`); $('bLvl').textContent=cn; }
   ov.push(['Naranjo',$('nSum')]);
-  const wa=WQ.map((x,i)=>idx('wu'+i));let wl=null,wy='';
-  if(wa.every(x=>x>=0)){const[t1,t2,t3,t4,t5,t6]=wa;
+
+  // 3. WHO-UMC
+  const wa=WQ.map((x,i)=>idx('wu'+i));
+  const wDone=wa.filter(x=>x>=0).length;
+  let wl=null,wy='';
+  if(wa.every(x=>x>=0)){
+    const[t1,t2,t3,t4,t5,t6]=wa;
     if(t6===1){wl='Unclassified';wy='ข้อมูลไม่พอหรือขัดแย้ง'}
     else if(t1===1){wl='Unlikely';wy='ช่วงเวลาไม่สัมพันธ์กับยา'}
     else if(t1===2){wl='Unclassified';wy='ไม่ทราบช่วงเวลาที่สัมพันธ์กับยา'}
     else if(t2!==1){wl='Possible';wy=t2===0?'อธิบายด้วยโรคหรือยาอื่นได้ด้วย':'ยังตัดสาเหตุอื่นไม่ได้'}
     else if(t3!==0){wl='Possible';wy=t3===1?'หยุดยาแล้วอาการไม่ดีขึ้น':'ยังไม่มีข้อมูลหลังหยุดยา'}
     else if(t4===0&&t5===0){wl='Certain';wy='ตัดสาเหตุอื่นได้ + dechallenge + rechallenge positive + อาการจำเพาะ'}
-    else{wl='Probable';wy='ตัดสาเหตุอื่นได้ + dechallenge positive'+(t4===1?' (rechallenge negative)':t5===1?' (อาการไม่จำเพาะ)':' (ไม่ได้ rechallenge)')}}
-  L.push('','WHO-UMC causality');WQ.forEach(([q,o],i)=>L.push(`${i+1}. ${q} = ${wa[i]<0?'__':o[wa[i]]}`));
-  L.push('สรุป WHO-UMC = '+(wl?wl+' ('+wy+')':'__'));
-  if(wl)set('who',wl,LV[wl],wy);else{set('who','รอตอบ','',`ตอบแล้ว ${wa.filter(x=>x>=0).length}/6`);miss.push('WHO-UMC')}
+    else{wl='Probable';wy='ตัดสาเหตุอื่นได้ + dechallenge positive'+(t4===1?' (rechallenge negative)':t5===1?' (อาการไม่จำเพาะ)':' (ไม่ได้ rechallenge)')}
+  }
+  if(wDone>0){
+    L.push('','WHO-UMC causality');
+    WQ.forEach(([q,o],i)=>{ if(wa[i]>=0) L.push(`${i+1}. ${q} = ${o[wa[i]]}`); });
+    if(wl) L.push('สรุป WHO-UMC = '+wl+' ('+wy+')');
+  }
+  if(wl) set('who',wl,LV[wl],wy);
+  else { set('who','รอตอบ','',`ตอบแล้ว ${wDone}/6`); miss.push('WHO-UMC'); }
   ov.push(['WHO-UMC',$('whoSum')]);
-  const pa=P.map((q,i)=>idx('pv'+i)),me=idx('me'),mt=pick('met'),nc=pick('nc');
-  const pv=pa.includes(0)||me===1?'Preventable':pa.every(x=>x>=0)&&me>=0?'Non-preventable':null;
+
+  // 4. Preventable ADE (Schumock & Thornton) + ME + NCCMERP
+  const pa=P.map((q,i)=>idx('pv'+i)), me=idx('me'), mt=pick('met'), nc=pick('nc');
+  const pDone=pa.filter(x=>x>=0).length;
+  const pv=pa.includes(0)||me===1?'Preventable':pa.every(x=>x>=0)&&me>=0?'Non-Preventable':null;
   const pYes=pa.map((x,i)=>x===0?R[i]:0).filter(Boolean);
-  L.push('','ประเมิน Preventable ADE (Schumock & Thornton)');P.forEach((q,i)=>L.push(`${R[i]}. ${q} = ${yn(pa[i],'YES','NO')}`));
-  L.push('เป็น Medication Error = '+(me<0?'__':me?'YES':'NO'));
   $('mebox').hidden=me!==1;
-  if(me===1){L.push('  ชนิด ME = '+(mt?mt.split('_')[1]:'__'));if(val('medet'))L.push('  ระบุ: '+val('medet'));L.push('  NCC MERP = '+(nc?nc.split('_')[1]:'__'));if(!mt||!nc)miss.push('ชนิด ME / NCC MERP')}
-  L.push('สรุปผลการประเมิน = '+(pv||'__')+(pv==='Preventable'&&pYes.length?' (YES ข้อ '+pYes.join(', ')+')':''));
-  if(pv)set('pre',pv,pv[0]==='P'?'red':'green',pv[0]==='P'?[pYes.length?'YES ข้อ '+pYes.join(', '):'',me===1?'เป็น ME':''].filter(Boolean).join(' · '):'NO ทุกข้อ และไม่ใช่ ME');
-  else set('pre','รอตอบ','',`ตอบแล้ว ${pa.filter(x=>x>=0).length}/7`+(me<0?' · ยังไม่ตอบ ME':''));
-  if(pa.some(x=>x<0))miss.push('Preventability');
-  if(me<0){set('me','รอตอบ','','');miss.push('ME หรือไม่')}else if(me===0)set('me','ไม่ใช่ ME','green','');else set('me','เป็น ME'+(mt?' · '+mt.split('_')[1]:''),'red',nc?'NCC MERP '+nc.split('_')[1]:'ยังไม่เลือก NCC MERP');
+  if(pDone>0 || me>=0 || nc){
+    L.push('','ประเมิน Preventable ADE (Schumock & Thornton)');
+    P.forEach((q,i)=>{ if(pa[i]>=0) L.push(`${R[i]}. ${q} = ${yn(pa[i],'YES','NO')}`); });
+    if(me>=0){
+      L.push('เป็นเหตุการณ์ไม่พึงประสงค์ที่เกิดจากความคลาดเคลื่อนทางยา (ME) = '+(me?'YES':'NO'));
+      if(me===1){
+        if(val('medet')) L.push('  ระบุรายละเอียด: '+val('medet'));
+        if(mt) L.push('  เป็น ME ชนิด = '+mt);
+      }
+    }
+    if(pv) L.push('สรุปผลการประเมิน = '+pv+(pv==='Preventable'&&pYes.length?' (YES ข้อ '+pYes.join(', ')+')':''));
+    if(nc) L.push('ระดับความรุนแรง (NCCMERP Severity Category) = '+nc);
+  }
+  if(me===1 && (!mt||!nc)) miss.push('ชนิด ME / NCC MERP');
+  if(pv) set('pre',pv,pv[0]==='P'?'red':'green',pv[0]==='P'?[pYes.length?'YES ข้อ '+pYes.join(', '):'',me===1?'เป็น ME':''].filter(Boolean).join(' · '):'NO ทุกข้อ และไม่ใช่ ME');
+  else set('pre','รอตอบ','',`ตอบแล้ว ${pDone}/7`+(me<0?' · ยังไม่ตอบ ME':''));
+  if(pa.some(x=>x<0)) miss.push('Preventability');
+  if(me<0){ set('me','รอตอบ','',''); miss.push('ME หรือไม่'); }
+  else if(me===0) set('me','ไม่ใช่ ME','green','');
+  else set('me','เป็น ME'+(mt?' · '+mt:''),'red',nc?'NCCMERP '+nc:'ยังไม่เลือก NCCMERP');
   ov.push(['Preventable',$('preSum')],['Medication error',$('meSum')]);
-  const r=idx('r'),g=idx('g'),sj=idx('s');
-  L.push('','ลักษณะการแพ้');
-  L.push('การแพ้ยาซ้ำ = '+yn(r,'ใช่','ไม่ใช่')+(r===0&&val('r_drug')?' : '+val('r_drug'):''));
-  L.push('การแพ้ยาในกลุ่มเดียวกัน = '+yn(g,'ใช่','ไม่ใช่')+(g===0?` : ยาเดิมที่แพ้ ${val('g_old')||'__'} / ยาที่แพ้ครั้งนี้ ${val('g_new')||'__'}`:''));
-  L.push('การแพ้ยาในกลุ่มที่เฝ้าระวัง SJS/TEN = '+yn(sj,'ใช่','ไม่ใช่')+(sj===0&&val('s_drug')?' : '+val('s_drug'):''));
-  const ag=[[r,'แพ้ยาซ้ำ'],[g,'แพ้ยาในกลุ่มเดียวกัน'],[sj,'กลุ่มเฝ้าระวัง SJS/TEN']];
-  if(ag.some(([x])=>x<0)){set('alg','รอตอบ','',`ตอบแล้ว ${ag.filter(([x])=>x>=0).length}/3`);miss.push('ลักษณะการแพ้')}
-  else{const y=ag.filter(([x])=>x===0).map(([,t])=>t);set('alg',y.length?'พบ '+y.length+' ข้อ':'ไม่พบ',y.length?'red':'green',y.length?y.join(' · '):'ไม่ใช่แพ้ซ้ำ / กลุ่มเดียวกัน / กลุ่ม SJS/TEN')}
+
+  // 5. ลักษณะการแพ้
+  const rSub=pick('r_sub'), gSub=pick('g_sub'), sSub=pick('s_sub');
+  if(rSub || gSub || sSub){
+    L.push('','สรุปลักษณะการแพ้');
+    if(rSub) L.push(`การแพ้ยาซ้ำ (${val('r_drug')||'ไม่ระบุยา'}) = ${rSub}`);
+    if(gSub) L.push(`การแพ้ยาในกลุ่มเดียวกัน (ยาเดิม: ${val('g_old')||'-'} / ยาที่แพ้ครั้งนี้: ${val('g_new')||'-'}) = ${gSub}`);
+    if(sSub) L.push(`การแพ้ยาในกลุ่มที่เฝ้าระวังการเกิด SJS/TEN (${val('s_drug')||'ไม่ระบุยา'}) = ${sSub}${val('s_from')?' (ADR จาก รพ. '+val('s_from')+')':''}`);
+  }
+  const ag=[[rSub,'แพ้ยาซ้ำ'],[gSub,'แพ้ยาในกลุ่มเดียวกัน'],[sSub,'กลุ่มเฝ้าระวัง SJS/TEN']];
+  if(ag.some(([x])=>!x)){set('alg','รอตอบ','',`ตอบแล้ว ${ag.filter(([x])=>!!x).length}/3`);miss.push('ลักษณะการแพ้')}
+  else{const y=ag.filter(([x])=>x==='ใช่').map(([,t])=>t);set('alg',y.length?'พบ '+y.length+' ข้อ':'ไม่พบ',y.length?'red':'green',y.length?y.join(' · '):'ไม่ใช่แพ้ซ้ำ / กลุ่มเดียวกัน / กลุ่ม SJS/TEN')}
   ov.push(['ลักษณะการแพ้',$('algSum')]);
+
   $('ov').innerHTML=ov.map(([t,b])=>`<span>${t}</span><span class="${b.className}">${esc(b.textContent)}</span>`).join('');
   $('out').value=L.join('\n');
   $('warn').innerHTML=miss.map(m=>'<li>ยังไม่ได้ตอบ: '+esc(m)+'</li>').join('');
-  $('copy').textContent=miss.length?`Copy note (ยังขาด ${miss.length} ส่วน)`:'Copy note';
+  $('copy').textContent=miss.length?`Copy note (เลือกแล้วบางส่วน)`:'Copy note';
   save();
 }
 
 async function copyText(txt,btn,label){let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
   if(!ok){const t=document.createElement('textarea');t.value=txt;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch(e){}t.remove()}
-  btn.textContent=ok?'Copy แล้ว ✓':'copy ไม่ได้ – เปิด "ดูข้อความ" แล้ว Ctrl+C';btn.classList.toggle('ok',ok);setTimeout(()=>{btn.classList.remove('ok');btn.textContent=label()},1800)}
+  if(btn){btn.textContent=ok?'Copy แล้ว ✓':'copy ไม่ได้ – เปิด "ดูข้อความ" แล้ว Ctrl+C';btn.classList.toggle('ok',ok);setTimeout(()=>{btn.classList.remove('ok');btn.textContent=label()},1800)}}
 $('copy').onclick=()=>copyText($('out').value,$('copy'),()=>$('copy').textContent.startsWith('Copy แล้ว')?'Copy note':$('copy').textContent);
 $('adr').addEventListener('change',build);$('adr').addEventListener('input',build);
 $('restU').onclick=()=>{N.forEach((x,i)=>{if(idx('n'+i)<0)$(`n${i}_2`).checked=true});build()};
 $('clearN').onclick=()=>{N.forEach((x,i)=>document.querySelectorAll(`input[name="n${i}"]`).forEach(e=>e.checked=false));build()};
-$('resetAll').onclick=()=>{document.querySelectorAll('#adr input[type=radio]').forEach(e=>e.checked=false);document.querySelectorAll('#adr .tx').forEach(e=>e.value='');build()};
+$('resetAll').onclick=()=>{document.querySelectorAll('#adr input[type=radio], #adr input[type=checkbox]').forEach(e=>e.checked=false);document.querySelectorAll('#adr .tx, #hpvc-card input, #hpvc-card textarea, #mala-card input:not([type=checkbox])').forEach(e=>e.value='');document.querySelectorAll('#hpvc-card select, #mala-card select').forEach(e=>e.value='');updateMalaRes();build()};
+
+/* ---------- MALA & HPVC helpers ---------- */
+function updateMalaRes(){
+  const c=[1,2,3,4].map(i=>$('m_c'+i).checked);
+  const el=$('m_res');
+  if(c.every(Boolean)){ el.textContent='ครบทั้ง 4 ข้อ → Activate MALA Fast track'; el.className='badge red'; }
+  else { el.textContent=`ติ๊กแล้ว ${c.filter(Boolean).length}/4 ข้อ`; el.className='badge'; }
+}
+[1,2,3,4].forEach(i=>$('m_c'+i).addEventListener('change',updateMalaRes));
+window.copyHPVC=()=>{
+  const g=id=>$(id).value.trim();
+  const L=['===== แบบรายงาน HPVC (รพ.มหาสารคาม) ====='];
+  [['HPVC No.','hpvc_no'],['ผู้กรอกข้อมูล','hpvc_filler'],['วันที่กรอก AE-online','hpvc_date'],['ระดับความสมบูรณ์','hpvc_comp'],['ชนิดรายงาน','hpvc_type'],['ประเภทการรายงาน','hpvc_cat'],
+   ['HN/AN','hpvc_hn'],['แผนก/หอผู้ป่วย/เตียง','hpvc_ward'],['ประเภทผู้ป่วย','hpvc_pttype'],['เชื้อชาติ','hpvc_race'],['ชื่อ-นามสกุล','hpvc_name'],['เพศ','hpvc_sex'],['อายุ/น้ำหนัก','hpvc_agew'],['ประวัติแพ้','hpvc_alg'],['โรคประจำตัว (ICD)','hpvc_dx'],
+   ['ประเภทผลิตภัณฑ์','hpvc_prodtype'],['ชื่อผลิตภัณฑ์/ความแรง/Lot','hpvc_prod'],['บทบาท (S/O/I)','hpvc_role'],['ว/ด/ป เริ่ม-เกิด-หยุด','hpvc_dates'],['อาการไม่พึงประสงค์','hpvc_ae'],['การรักษา','hpvc_tx'],['ความร้ายแรง','hpvc_ser'],['ผลลัพธ์','hpvc_out'],['สาเหตุการเกิด','hpvc_cause']
+  ].forEach(([k,id])=>{ if(g(id)) L.push(`${k}: ${g(id)}`); });
+  copyText(L.join('\n'),document.querySelector('#hpvc-card button'),()=>'Copy แบบรายงาน HPVC');
+};
+window.copyMALA=()=>{
+  const g=id=>$(id).value.trim();
+  const ck=id=>$(id).checked;
+  const L=['===== แบบประเมิน MALA (Metformin Associated Lactic Acidosis) ====='];
+  if(g('m_name')||g('m_hn')) L.push(`ผู้ป่วย: ${g('m_name')||'-'} | HN/AN: ${g('m_hn')||'-'}`);
+  if(g('m_info')) L.push(`ข้อมูลทั่วไป: ${g('m_info')}`);
+  if(g('m_hx')) L.push(`โรคประจำตัว/ยาเดิม/admit: ${g('m_hx')}`);
+  L.push(`1. ประวัติกิน Metformin: ${ck('m_c1')?'ใช่':'ไม่ใช่'}`+(g('m_from')||g('m_dose')?` (รพ.: ${g('m_from')||'-'}, ขนาด: ${g('m_dose')||'-'})`:''));
+  if(g('m_scr_old')||g('m_crcl_old')) L.push(`   Scr เดิม: ${g('m_scr_old')||'-'} | CrCl เดิม: ${g('m_crcl_old')||'-'}`);
+  L.push(`2. อาการสงสัย: ${ck('m_c2')?'ใช่':'ไม่ใช่'}`+(g('m_cc')?` (CC: ${g('m_cc')})`:''));
+  L.push(`3. ไม่มีการติดเชื้อชัดเจน: ${ck('m_c3')?'ใช่':'ไม่ใช่'}`+(g('m_cbc')||g('m_atb')?` (CBC: ${g('m_cbc')||'-'}, ATB: ${g('m_atb')||'-'})`:''));
+  L.push(`4. HCO3 < 15 หรือ pH < 7.2: ${ck('m_c4')?'ใช่':'ไม่ใช่'}`+(g('m_hco3')||g('m_ph')?` (HCO3: ${g('m_hco3')||'-'}, pH: ${g('m_ph')||'-'})`:''));
+  L.push(`สรุป: ${$('m_res').textContent}`);
+  if(g('m_hd')) L.push(`5. Hemodialysis: ${g('m_hd')}`);
+  if(g('m_off')) L.push(`การ off Metformin: ${g('m_off')}`);
+  if(g('m_hm')) L.push(`ยา HM: ${g('m_hm')}`);
+  const causes=[];
+  if(ck('m_cause1')) causes.push(`รับประทานยาไม่ถูกต้อง${g('m_cause1_txt')?' ('+g('m_cause1_txt')+')':''}`);
+  if(ck('m_cause2')) causes.push('มีปัจจัยส่งเสริม Metabolic acidosis อื่นๆ');
+  if(ck('m_cause3')) causes.push(`Medication error${g('m_cause3_txt')?' ('+g('m_cause3_txt')+')':''}`);
+  if(ck('m_cause4')) causes.push('หาสาเหตุไม่ได้');
+  if(causes.length) L.push('สาเหตุ: '+causes.join(', '));
+  if(g('m_pharm')) L.push(`เภสัชกร: ${g('m_pharm')}`);
+  copyText(L.join('\n'),document.querySelector('#mala-card button'),()=>'Copy สรุปการประเมิน MALA');
+};
 
 /* ---------- Timeline ---------- */
 const TY={drug:['ยา','#0a5cff',1],stop:['หยุดยา','#141821',0],rx:['อาการ','#e6261f',1],asm:['ประเมิน','#f5a400',0],oth:['อื่น','#7a8594',0],sec:['หัวข้อช่วง','',0]};
@@ -1013,7 +1310,7 @@ function start(d){d=d||{};if(d.f)for(const[k,v]of Object.entries(d.f)){const e=$
   ev=Array.isArray(d.ev)?d.ev:[{...blank('sec'),t:'ตัวอย่าง · ลบแล้วใส่ของจริงได้'},{d:'13/12/69',ty:'drug',t:'เริ่ม rifampicin 300 mg hs',s:'rechallenge',hi:false},{d:'16/12/69',ty:'rx',t:'ตุ่มคล้ายหนองที่ลำตัว + ไข้',s:'',hi:true},{d:'16/12/69',ty:'stop',t:'หยุด rifampicin',s:'',hi:false},{d:'19/12/69',ty:'asm',t:'ประเมินผื่นหลังหยุดยา 3 วัน',s:'',hi:false}];
   if(d.ps)Object.assign(ps,d.ps);if(d.cur&&PW[d.cur])cur=d.cur;
   if(d.fWB)fWB=d.fWB;if(d.fIND)fIND=d.fIND;if(d.fCON!==undefined)fCON=d.fCON;
-  ready=true;renderEv();build();pRender();fCalc();view()}
+  ready=true;renderEv();updateMalaRes();build();pRender();fCalc();view()}
 document.fonts&&document.fonts.ready.then(()=>draw());
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
@@ -1163,7 +1460,6 @@ function draw(){
   if($('ht_docDate').value.trim()) s += `<text x="${W-28}" y="56" text-anchor="end" font-size="14">${esc($('ht_docDate').value)}</text>`;
   if($('ht_author').value.trim()) s += `<text x="28" y="76" font-size="13" fill="#4b5563">จัดทำโดย: ${esc($('ht_author').value)}</text>`;
 
-  /* หมายเหตุสัญลักษณ์แบบมาตรฐานใหม่: จุดทึบ = เริ่มยา, จุดโปร่ง = หยุดยา, เส้นทึบ = ใช้ยาต่อเนื่อง */
   s += `<g transform="translate(300,76)" font-size="12" fill="#4b5563">
     <text x="0" y="0" font-weight="700">หมายเหตุสัญลักษณ์:</text>
     <circle cx="115" cy="-4" r="4.5" fill="#141821"/><text x="124" y="0">วันเริ่มยา</text>
@@ -1190,15 +1486,12 @@ function draw(){
       const x1 = xOf(seg.start), x2 = xOf(seg.end);
       const mid = (x1+x2)/2;
       const days = Math.max(1, diffDays(seg.start, seg.end)+1);
-      // เส้นทึบแสดงช่วงเวลาที่ได้รับยาต่อเนื่อง
       s += `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${d.color}" stroke-width="2.5"/>`;
-      // จุดทึบ = วันเริ่มได้รับยา (หรือถ้าได้มาก่อนหน้าใช้ลูกศร)
       if(seg.prior){
         s += `<polygon points="${x1-6},${y} ${x1+3},${y-5} ${x1+3},${y+5}" fill="${d.color}"/>`;
       } else {
         s += `<circle cx="${x1}" cy="${y}" r="4.5" fill="${d.color}"/>`;
       }
-      // จุดโปร่ง = วันหยุดใช้ยา (หรือถ้ากำลังใช้อยู่ใช้ลูกศร)
       if(seg.ongoing){
         s += `<polygon points="${x2+6},${y} ${x2-3},${y-5} ${x2-3},${y+5}" fill="${d.color}"/>`;
       } else {
@@ -1308,12 +1601,12 @@ const tree=root=>`<ul class="tr">${root}</ul>`;
 const P=(k,n,s)=>`<button type="button" data-p="${k}" style="--k:${s[0]}"><b>${n}</b><span>${s[1]}</span></button>`;
 
 const docFrame=(title,url)=>`
-<div class="card" style="margin-top:14px;--c:#475569;max-width:100%;overflow:hidden">
-  <h2 class="f" style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;font-size:17px">
+<div class="card" style="margin:12px auto 0;--c:#475569;max-width:760px;width:100%;overflow:hidden">
+  <h2 class="f" style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;font-size:16px">
     <span>${title}</span>
-    <a href="${url}" target="_blank" rel="noopener" class="minibtn" style="text-decoration:none;font-size:13.5px;padding:2px 10px;background:var(--panel);color:var(--ink)">เปิดดูเต็มจอ ↗</a>
+    <a href="${url}" target="_blank" rel="noopener" class="minibtn" style="text-decoration:none;font-size:13px;padding:2px 10px;background:var(--panel);color:var(--ink)">เปิดดูเต็มจอ ↗</a>
   </h2>
-  <div style="width:100%;height:420px;background:#fff;border-radius:0 0 12px 12px;overflow:hidden">
+  <div style="width:100%;height:300px;background:#fff;border-radius:0 0 12px 12px;overflow:hidden">
     <iframe src="${url}?embedded=true" style="width:100%;height:100%;border:0" loading="lazy" title="${title}"></iframe>
   </div>
 </div>`;
