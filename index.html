@@ -3,41 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ADR Workbench · ประเมิน ADR + Timeline</title>
+<title>ADR tool · ประเมิน ADR + Timeline</title>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#eef1f5,#0b0e13);--panel:light-dark(#fff,#151a21);--ink:light-dark(#141821,#eef1f5);--mute:light-dark(#5d6673,#98a2ae);--line:light-dark(#e2e6eb,#262d37);--soft:light-dark(#f4f6f9,#1c222b);--red:#e6261f;--blue:#0a5cff;--amber:#f5a400;--green:#00a05a;--gray:#7a8594}
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f9,#0b0e13);--panel:light-dark(#fff,#151a21);--ink:light-dark(#141821,#eef1f5);--mute:light-dark(#64748b,#98a2ae);--line:light-dark(#e5e7eb,#262d37);--soft:light-dark(#f8fafc,#1c222b);--red:#e6261f;--blue:#0a5cff;--amber:#f5a400;--green:#00a05a;--gray:#7a8594}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "TH SarabunPSK","Sarabun",system-ui,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .f{font-family:"TH SarabunPSK","Sarabun",sans-serif;font-weight:700}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-.top{position:sticky;top:0;z-index:5;background:#141821;color:#fff;border-bottom:4px solid var(--blue)}
-.top>div{max-width:1240px;margin:auto;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.top h1{margin:0;font-size:26px;line-height:1.1}
-.top h1 small{display:block;font:400 15px "TH SarabunPSK","Sarabun",sans-serif;color:#aab4c0}
-.tabs{display:flex;gap:4px;background:#262c37;padding:4px;border-radius:10px;margin-left:auto;flex-wrap:wrap}
-.tabs a{color:#cfd6df;text-decoration:none;padding:8px 16px;border-radius:7px;font-weight:700;font-size:19.5px;min-height:42px;display:flex;align-items:center}
-.tabs a[aria-current]{background:#fff;color:#141821}
+/* Minimal Header & Tabs */
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(10px);color:var(--ink);border-bottom:1px solid var(--line)}
+.top>div{max-width:1320px;margin:auto;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.top h1{margin:0;font-size:24px;line-height:1.1;letter-spacing:-0.01em;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.top h1 small{display:block;font:400 13.5px "TH SarabunPSK","Sarabun",sans-serif;color:var(--mute)}
+.tabs{display:flex;gap:4px;background:var(--soft);border:1px solid var(--line);padding:3px;border-radius:10px;margin-left:auto;flex-wrap:wrap}
+.tabs a{color:var(--mute);text-decoration:none;padding:5px 12px;border-radius:7px;font-weight:600;font-size:15px;min-height:34px;display:flex;align-items:center;transition:all .15s ease;white-space:nowrap}
+.tabs a:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.tabs a[aria-current]{background:var(--panel);color:var(--blue);box-shadow:0 1px 3px rgba(0,0,0,.08);font-weight:700}
 
 .wrap{max-width:1240px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.single-wrap{max-width:960px;margin:auto;padding:16px}
 @media(max-width:960px){.wrap{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--panel);border-radius:12px;margin-bottom:12px;overflow:hidden;border:1px solid var(--line)}
-.card>h2{margin:0;padding:10px 14px;font-size:20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:color-mix(in srgb,var(--c,var(--blue)) 13%,var(--panel));border-bottom:2px solid color-mix(in srgb,var(--c,var(--blue)) 45%,transparent);color:var(--ink)}
-.card>h2::before{content:"";width:24px;height:11px;border-radius:6px;background:linear-gradient(90deg,var(--c,var(--blue)) 50%,#fff 50%);border:2px solid var(--c,var(--blue));transform:rotate(-35deg);margin-right:2px;flex:none}
+.card>h2{margin:0;padding:10px 14px;font-size:20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:color-mix(in srgb,var(--c,var(--blue)) 11%,var(--panel));border-bottom:1px solid color-mix(in srgb,var(--c,var(--blue)) 30%,transparent);color:var(--ink)}
+.card>h2::before{content:"";width:22px;height:10px;border-radius:6px;background:linear-gradient(90deg,var(--c,var(--blue)) 50%,#fff 50%);border:2px solid var(--c,var(--blue));transform:rotate(-35deg);margin-right:2px;flex:none}
 .card>h2 .req{font:600 13px "TH SarabunPSK","Sarabun",sans-serif;background:var(--red);color:#fff;border-radius:20px;padding:1px 8px}
-.card>h2 .hint{font:500 14px "TH SarabunPSK","Sarabun",sans-serif;color:var(--ink);opacity:.75;margin-left:auto;background:var(--panel);border-radius:20px;padding:1px 10px}
+.card>h2 .hint{font:500 14px "TH SarabunPSK","Sarabun",sans-serif;color:var(--ink);opacity:.85;margin-left:auto;background:var(--panel);border-radius:20px;padding:1px 10px;border:1px solid var(--line)}
+/* Highlight Type B badge */
+.card>h2 .hint.typeb-hi{background:#e6261f;color:#fff;border-color:#e6261f;font-weight:700;font-size:15px;opacity:1;padding:2px 12px;box-shadow:0 2px 6px rgba(230,38,31,.28)}
 .card.solid>h2{background:var(--blue);color:#fff;border-bottom:0;font-size:21px;padding:11px 14px}
 .card.solid>h2::before{background:linear-gradient(90deg,#fff 50%,#8fb4ff 50%);border-color:#fff}
 .card.solid{border-color:var(--blue)}
 .q{display:grid;grid-template-columns:26px minmax(0,1fr) auto 34px;gap:8px;align-items:center;padding:8px 14px;border-top:1px solid var(--line)}
 .q:first-of-type{border-top:0}
-.q:hover{background:color-mix(in srgb,var(--c,var(--blue)) 5%,var(--panel))}
+.q:hover{background:color-mix(in srgb,var(--c,var(--blue)) 4%,var(--panel))}
 .q .n{font:700 15px "TH SarabunPSK","Sarabun",sans-serif;color:#fff;background:var(--c,var(--blue));border-radius:50%;width:24px;height:24px;display:grid;place-items:center}
 .q .n:empty{background:none}
 .q .t{font-size:16.5px}
@@ -60,7 +65,7 @@ button{cursor:pointer}
 .seg input:checked+label::before{content:"✓";font-weight:700}
 .seg input:checked+label small{opacity:.9}
 .seg input:focus-visible+label{outline:3px solid var(--amber);outline-offset:2px}
-.sum{display:flex;align-items:center;gap:10px;padding:9px 14px;background:var(--soft);border-top:2px solid var(--line);flex-wrap:wrap}
+.sum{display:flex;align-items:center;gap:10px;padding:9px 14px;background:var(--soft);border-top:1px solid var(--line);flex-wrap:wrap}
 .sum b{font-size:16px}
 .sum .why{font-size:15px;color:var(--mute);flex:1 1 180px}
 .badge{font:700 16px "TH SarabunPSK","Sarabun",sans-serif;padding:4px 12px;border-radius:7px;background:transparent;border:1.5px dashed var(--line);color:var(--mute);white-space:nowrap}
@@ -81,7 +86,7 @@ button{cursor:pointer}
 #mala-card label:has(input[type=checkbox]) { flex-direction: row; align-items: center; gap: 6px; padding: 4px 14px; font-weight: 600; flex-wrap: wrap; }
 #mala-card input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--blue); }
 #hpvc-card hr { border: 0; border-top: 1px solid var(--line); margin: 12px 14px; }
-#hpvc-card button[onclick], #mala-card button[onclick] { margin: 12px 14px 0; padding: 8px 18px; border: 0; border-radius: 8px; background: var(--blue); color: #fff; font-weight: 700; font-size: 16.5px; }
+#hpvc-card button[onclick], #mala-card button[onclick] { margin: 12px 14px 0; padding: 8px 18px; border: 0; border-radius: 8px; background: var(--blue); color:#fff; font-weight: 700; font-size: 16.5px; }
 #mala-card table { margin: 6px 14px; width: calc(100% - 28px); border-color: var(--line); }
 #mala-card th { background: var(--soft); }
 #mala-card p { margin: 6px 14px; }
@@ -289,8 +294,8 @@ summary{padding:10px 14px;cursor:pointer;font-size:15.5px;color:var(--mute)}
   .top h1{font-size:19px;width:100%}
   .top h1 small{font-size:12px}
   .tabs{width:100%;margin-left:0;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
-  .tabs a{font-size:12.5px;padding:5px 3px;min-height:34px;justify-content:center;text-align:center;line-height:1.15}
-  .wrap,.tl,.pw,.fz,.prt,.ht-wrap{padding:8px}
+  .tabs a{font-size:12px;padding:5px 3px;min-height:34px;justify-content:center;text-align:center;line-height:1.15;white-space:normal}
+  .wrap,.tl,.pw,.fz,.prt,.ht-wrap,.single-wrap{padding:8px}
   .card>h2{font-size:15.5px;padding:7px 10px}
   .ptitle{font-size:16px;margin:4px 0 8px}
   .prt .pick{display:grid;grid-template-columns:1fr 1fr;gap:6px}
@@ -311,7 +316,6 @@ summary{padding:10px 14px;cursor:pointer;font-size:15.5px;color:var(--mute)}
   .ev{grid-template-columns:96px 76px minmax(0,1fr);padding:6px 8px}
   .tx{font-size:14.5px}
 
-  /* ย่อขนาดผังต้นไม้ให้เล็กลงบนมือถือ */
   .prt.hmode .tw{padding:10px 6px 14px}
   .prt.hmode .forest{gap:16px}
   .prt.hmode .tr ul{padding:14px 0 0!important}
@@ -336,9 +340,10 @@ summary{padding:10px 14px;cursor:pointer;font-size:15.5px;color:var(--mute)}
 </head>
 <body>
 <header class="top"><div>
-<h1 class="f">ADR Workbench<small>ห้องยาผู้ป่วยใน · รพ.มหาสารคาม · MKH-FR-PHA-048</small></h1>
+<h1 class="f">ADR tool<small>ห้องยาผู้ป่วยใน · รพ.มหาสารคาม · MKH-FR-PHA-048</small></h1>
 <nav class="tabs">
-  <a href="#adr" id="tabA">ประเมิน ADR</a>
+  <a href="#adr" id="tabA">แบบบันทึก ADR</a>
+  <a href="#hpvc" id="tabHP">แบบรายงาน HPVC</a>
   <a href="#timeline" id="tabT">สร้าง Timeline</a>
   <a href="#htimeline" id="tabH">Timeline</a>
   <a href="#fentanyl" id="tabF">คำนวณ Fentanyl</a>
@@ -349,7 +354,7 @@ summary{padding:10px 14px;cursor:pointer;font-size:15.5px;color:var(--mute)}
 
 <main id="adr" class="wrap">
 <section id="form">
-<div class="card solid" style="--c:var(--blue)"><h2 class="f">ข้อมูลเบื้องต้น / ยาที่ประเมิน</h2>
+<div class="card solid" style="--c:var(--blue)"><h2 class="f">แบบบันทึกกิจกรรมการติดตามอาการไม่พึงประสงค์จากการใช้ยา</h2>
 <div style="padding:10px 14px;display:grid;gap:8px">
   <div>
     <label style="font-size:15px;font-weight:600;color:var(--mute);display:block;margin-bottom:4px">ประเภทการประเมิน</label>
@@ -408,7 +413,7 @@ summary{padding:10px 14px;cursor:pointer;font-size:15.5px;color:var(--mute)}
 <div class="card" style="--c:var(--amber)"><h2 class="f">1 · ประเมิน Type ADR <span class="req">ต้องตอบ</span><span class="hint">ใช่ ≥ 1 ข้อ = Type A</span></h2><div id="tq"></div>
 <div class="sum"><b>สรุป</b><span class="why" id="typWhy"></span><span class="badge" id="typSum">รอตอบ</span></div></div>
 
-<div class="card" style="--c:var(--red)"><h2 class="f">2 · Naranjo's Algorithm <span class="req">ครบ 10 ข้อ</span><span class="hint">ประเมินเฉพาะ Type B</span></h2><div id="nq"></div>
+<div class="card" style="--c:var(--red)"><h2 class="f">2 · Naranjo's Algorithm <span class="req">ครบ 10 ข้อ</span><span class="hint typeb-hi">★ ประเมินเฉพาะ Type B</span></h2><div id="nq"></div>
 <div class="tools"><button type="button" class="minibtn" id="restU">ข้อที่ยังว่าง = ไม่ทราบ</button><button type="button" class="minibtn" id="clearN">ล้าง Naranjo</button></div>
 <div class="sum"><b>รวม <span class="f" id="nTot" style="font-size:22px">0</span></b><span class="why" id="nWhy"></span><span class="badge" id="nSum">รอตอบ</span></div></div>
 
@@ -436,9 +441,24 @@ summary{padding:10px 14px;cursor:pointer;font-size:15.5px;color:var(--mute)}
 <div class="row2" style="padding:0 14px 8px 48px"><input class="tx" id="s_drug" placeholder="ยา"><input class="tx" id="s_from" placeholder="ADR จาก รพ. (ถ้ามี)"></div>
 <div class="sum"><b>สรุป</b><span class="why" id="algWhy"></span><span class="badge" id="algSum">รอตอบ</span></div></div>
 
-<!-- HPVC Card -->
-<div class="card" id="hpvc-card">
-  <h2>แบบรายงานเหตุการณ์ไม่พึงประสงค์จากการใช้ผลิตภัณฑ์สุขภาพ (HPVC / รพ.มหาสารคาม)</h2>
+<button type="button" class="minibtn" id="resetAll">เริ่มเคสใหม่ (ล้างทั้งหมด)</button>
+</section>
+
+<aside><div class="panel">
+<h3 class="f">ผลประเมิน</h3>
+<div class="big"><span id="bTot">0</span><span><b id="bLvl">Naranjo</b><br><small id="bProg" style="color:var(--mute)">ตอบแล้ว 0/10</small></span></div>
+<div class="ov" id="ov"></div>
+<ol class="steps"><li>ติ๊กให้ครบทุกหัวข้อ</li><li>กด Copy</li><li>ไปที่ "เขียน Note" แล้วกด Ctrl+V</li></ol>
+<button type="button" class="copy" id="copy">Copy note</button>
+<ul id="warn"></ul>
+<details><summary>ดูข้อความที่จะวาง</summary><textarea id="out" readonly aria-label="ข้อความที่จะ copy"></textarea></details>
+</div></aside>
+</main>
+
+<!-- แท็บแยก: แบบรายงาน HPVC -->
+<main id="hpvc" class="single-wrap" hidden>
+<div class="card" id="hpvc-card" style="--c:var(--blue)">
+  <h2 class="f">แบบรายงานเหตุการณ์ไม่พึงประสงค์จากการใช้ผลิตภัณฑ์สุขภาพ (HPVC / รพ.มหาสารคาม)</h2>
   <div class="grid2">
     <label>HPVC No. <input id="hpvc_no" placeholder="ระบุ"></label>
     <label>ผู้กรอกข้อมูล <input id="hpvc_filler"></label>
@@ -518,107 +538,6 @@ summary{padding:10px 14px;cursor:pointer;font-size:15.5px;color:var(--mute)}
   </div>
   <button type="button" onclick="copyHPVC()">Copy แบบรายงาน HPVC</button>
 </div>
-
-<!-- MALA Card -->
-<div class="card" id="mala-card">
-  <h2>แนวทางประเมิน Metformin Associated Lactic Acidosis (MALA)</h2>
-  <div class="grid2">
-    <label>ชื่อ <input id="m_name"></label>
-    <label>HN / AN <input id="m_hn"></label>
-    <label>อายุ / น้ำหนัก / ส่วนสูง / ตึก <input id="m_info"></label>
-    <label>โรคประจำตัว / ยาเดิม / วันที่ admit <input id="m_hx"></label>
-  </div>
-
-  <h3>ประเมินผู้ป่วยสงสัย MALA (ถ้ามีครบทั้ง 4 ข้อ = Activate MALA Fast track)</h3>
-  <label><input type="checkbox" id="m_c1"> 1. มีประวัติกินยา Metformin</label>
-  <div class="grid2" style="margin-left:20px">
-    <label>รับยาจาก รพ./รพ.สต. <input id="m_from"></label>
-    <label>ขนาดยาล่าสุดที่ได้รับ <input id="m_dose"></label>
-    <label>Scr ล่าสุดก่อนเกิด MALA <input id="m_scr_old"></label>
-    <label>CrCl ล่าสุดก่อนเกิด MALA <input id="m_crcl_old"></label>
-  </div>
-
-  <label><input type="checkbox" id="m_c2"> 2. หอบเหนื่อย หรือท้องเสีย หรืออาเจียน หรือซึม</label>
-  <div style="margin-left:20px;padding-right:14px"><label>อาการที่มา รพ. (CC) <input id="m_cc"></label></div>
-
-  <label><input type="checkbox" id="m_c3"> 3. ไม่มีลักษณะของการติดเชื้อที่ชัดเจน</label>
-  <div class="grid2" style="margin-left:20px">
-    <label>CBC (WBC / N / L / Eos) <input id="m_cbc"></label>
-    <label>Antibiotic ที่ได้รับใน รพ. <input id="m_atb"></label>
-  </div>
-
-  <label><input type="checkbox" id="m_c4"> 4. มีค่า HCO3 &lt; 15 mmol/L หรือ pH &lt; 7.2</label>
-  <div class="grid2" style="margin-left:20px">
-    <label>HCO3 (mmol/L) <input id="m_hco3"></label>
-    <label>pH <input id="m_ph"></label>
-    <label>BUN / Scr <input id="m_bunscr"></label>
-    <label>Lactate / Ketone <input id="m_lac"></label>
-    <label>LFT (AST/ALT) <input id="m_lft"></label>
-    <label>Ca / Mg / PO4 / Na <input id="m_el"></label>
-  </div>
-
-  <p><b>สรุป:</b> <span id="m_res" class="badge">รอติ๊กครบ</span></p>
-  <div class="grid2">
-    <label>5. ผู้ป่วยได้ทำ Hemodialysis หรือไม่:
-      <select id="m_hd"><option value="">-</option><option>มี</option><option>ไม่มี</option></select>
-    </label>
-  </div>
-
-  <h3>แนวทางการจัดการหลังเกิด MALA</h3>
-  <div class="grid2">
-    <label>การ off Metformin:
-      <select id="m_off">
-        <option value="">-</option>
-        <option>off</option>
-        <option>ไม่ off (ให้ยาต่อ / ลด dose / ให้ในขนาดเดิม)</option>
-      </select>
-    </label>
-    <label>ยา HM <input id="m_hm"></label>
-  </div>
-
-  <h3>ประเมินสาเหตุการเกิด MALA</h3>
-  <label><input type="checkbox" id="m_cause1"> ผู้ป่วยรับประทานยาไม่ถูกต้องตามแพทย์สั่ง (ขนาดที่ผู้ป่วยรับประทาน: <input id="m_cause1_txt" style="width:160px">)</label>
-  <label><input type="checkbox" id="m_cause2"> มีปัจจัยส่งเสริม Metabolic acidosis อื่นๆ:
-    <input type="checkbox" id="m_dka"> DKA
-    <input type="checkbox" id="m_shock"> ช็อก/ชัก (Lactate สูง)
-    <input type="checkbox" id="m_starv"> อดอาหาร/ติดเชื้อ/มีไข้สูง/ไทรอยด์เป็นพิษ
-    <input type="checkbox" id="m_acid"> ได้รับกรด (กรดบอริก/alcohol/salicylate)
-  </label>
-  <label><input type="checkbox" id="m_cause3"> Medication error (รายละเอียด: <input id="m_cause3_txt" style="width:180px">)</label>
-  <label><input type="checkbox" id="m_cause4"> หาสาเหตุไม่ได้</label>
-
-  <h3>แนวทางการปรับยาตามไต (eGFR)</h3>
-  <table border="1" cellpadding="6" style="border-collapse:collapse;font-size:14px">
-    <thead><tr><th>eGFR (mL/min/1.73m²)</th><th>ขนาด Metformin</th><th>การติดตามการทำงานของไต</th></tr></thead>
-    <tbody>
-      <tr><td>≥ 60</td><td>ไม่มีข้อห้ามใช้</td><td>ทุกปี</td></tr>
-      <tr><td>45–60</td><td>ใช้ยาต่อในขนาดเท่าเดิม</td><td>ทุก 3–6 เดือน</td></tr>
-      <tr><td>30–44</td><td>ลดขนาดยาครึ่งหนึ่ง ไม่เริ่มยาในผู้ป่วยรายใหม่</td><td>ทุก 3 เดือน</td></tr>
-      <tr><td>&lt; 30</td><td>หยุดการใช้ยา</td><td>-</td></tr>
-    </tbody>
-  </table>
-  <p style="font-size:13px;color:var(--mute)">Maximum dose: รูปแบบเม็ด 500 mg = 2,500 mg/day | รูปแบบเม็ด 850 mg = 2,550 mg/day</p>
-
-  <h3>แนวทางการจัดการของเภสัชกรหลังการประเมิน (ปฏิบัติทุกข้อ)</h3>
-  <label><input type="checkbox" id="m_act1"> 1. ลง pharmacist Note</label>
-  <label><input type="checkbox" id="m_act2"> 2. Advice ผู้ป่วย ออกบัตรเตือนเรื่องยา</label>
-  <label><input type="checkbox" id="m_act3"> 3. ลงประวัติในคอมพิวเตอร์</label>
-  <div class="grid2"><label>เภสัชกร: <input id="m_pharm" style="width:160px"></label></div>
-  <button type="button" onclick="copyMALA()">Copy สรุปการประเมิน MALA</button>
-</div>
-
-<button type="button" class="minibtn" id="resetAll">เริ่มเคสใหม่ (ล้างทั้งหมด)</button>
-</section>
-
-<aside><div class="panel">
-<h3 class="f">ผลประเมิน</h3>
-<div class="big"><span id="bTot">0</span><span><b id="bLvl">Naranjo</b><br><small id="bProg" style="color:var(--mute)">ตอบแล้ว 0/10</small></span></div>
-<div class="ov" id="ov"></div>
-<ol class="steps"><li>ติ๊กให้ครบทุกหัวข้อ</li><li>กด Copy</li><li>ไปที่ "เขียน Note" แล้วกด Ctrl+V</li></ol>
-<button type="button" class="copy" id="copy">Copy note</button>
-<ul id="warn"></ul>
-<details><summary>ดูข้อความที่จะวาง</summary><textarea id="out" readonly aria-label="ข้อความที่จะ copy"></textarea></details>
-</div></aside>
 </main>
 
 <main id="timeline" class="tl" hidden>
@@ -713,6 +632,96 @@ summary{padding:10px 14px;cursor:pointer;font-size:15.5px;color:var(--mute)}
 </table>
 <p style="margin:0;padding:8px 14px 12px;font-size:15px;color:var(--red)">สัญญาณอันตราย (red flag) ที่ต้องแจ้งแพทย์ทันที: ผิวเจ็บ ตุ่มน้ำ ผิวหลุด แผลเยื่อบุ ไข้สูง หน้าบวม ต่อมน้ำเหลืองโต Eo สูง ตับ/ไตผิดปกติ</p></details>
 <div id="pBody"></div>
+
+<!-- ที่เก็บการ์ด MALA (จะย้ายเข้าไปแสดงใน pBody อัตโนมัติเมื่อเลือกหัวข้อ MALA) -->
+<div id="mala-storage" hidden>
+<div class="card" id="mala-card" style="--c:#7b3fe4">
+  <h2 class="f">แนวทางประเมิน Metformin Associated Lactic Acidosis (MALA)</h2>
+  <div class="grid2">
+    <label>ชื่อ <input id="m_name"></label>
+    <label>HN / AN <input id="m_hn"></label>
+    <label>อายุ / น้ำหนัก / ส่วนสูง / ตึก <input id="m_info"></label>
+    <label>โรคประจำตัว / ยาเดิม / วันที่ admit <input id="m_hx"></label>
+  </div>
+
+  <h3>ประเมินผู้ป่วยสงสัย MALA (ถ้ามีครบทั้ง 4 ข้อ = Activate MALA Fast track)</h3>
+  <label><input type="checkbox" id="m_c1"> 1. มีประวัติกินยา Metformin</label>
+  <div class="grid2" style="margin-left:20px">
+    <label>รับยาจาก รพ./รพ.สต. <input id="m_from"></label>
+    <label>ขนาดยาล่าสุดที่ได้รับ <input id="m_dose"></label>
+    <label>Scr ล่าสุดก่อนเกิด MALA <input id="m_scr_old"></label>
+    <label>CrCl ล่าสุดก่อนเกิด MALA <input id="m_crcl_old"></label>
+  </div>
+
+  <label><input type="checkbox" id="m_c2"> 2. หอบเหนื่อย หรือท้องเสีย หรืออาเจียน หรือซึม</label>
+  <div style="margin-left:20px;padding-right:14px"><label>อาการที่มา รพ. (CC) <input id="m_cc"></label></div>
+
+  <label><input type="checkbox" id="m_c3"> 3. ไม่มีลักษณะของการติดเชื้อที่ชัดเจน</label>
+  <div class="grid2" style="margin-left:20px">
+    <label>CBC (WBC / N / L / Eos) <input id="m_cbc"></label>
+    <label>Antibiotic ที่ได้รับใน รพ. <input id="m_atb"></label>
+  </div>
+
+  <label><input type="checkbox" id="m_c4"> 4. มีค่า HCO3 &lt; 15 mmol/L หรือ pH &lt; 7.2</label>
+  <div class="grid2" style="margin-left:20px">
+    <label>HCO3 (mmol/L) <input id="m_hco3"></label>
+    <label>pH <input id="m_ph"></label>
+    <label>BUN / Scr <input id="m_bunscr"></label>
+    <label>Lactate / Ketone <input id="m_lac"></label>
+    <label>LFT (AST/ALT) <input id="m_lft"></label>
+    <label>Ca / Mg / PO4 / Na <input id="m_el"></label>
+  </div>
+
+  <p><b>สรุป:</b> <span id="m_res" class="badge">รอติ๊กครบ</span></p>
+  <div class="grid2">
+    <label>5. ผู้ป่วยได้ทำ Hemodialysis หรือไม่:
+      <select id="m_hd"><option value="">-</option><option>มี</option><option>ไม่มี</option></select>
+    </label>
+  </div>
+
+  <h3>แนวทางการจัดการหลังเกิด MALA</h3>
+  <div class="grid2">
+    <label>การ off Metformin:
+      <select id="m_off">
+        <option value="">-</option>
+        <option>off</option>
+        <option>ไม่ off (ให้ยาต่อ / ลด dose / ให้ในขนาดเดิม)</option>
+      </select>
+    </label>
+    <label>ยา HM <input id="m_hm"></label>
+  </div>
+
+  <h3>ประเมินสาเหตุการเกิด MALA</h3>
+  <label><input type="checkbox" id="m_cause1"> ผู้ป่วยรับประทานยาไม่ถูกต้องตามแพทย์สั่ง (ขนาดที่ผู้ป่วยรับประทาน: <input id="m_cause1_txt" style="width:160px">)</label>
+  <label><input type="checkbox" id="m_cause2"> มีปัจจัยส่งเสริม Metabolic acidosis อื่นๆ:
+    <input type="checkbox" id="m_dka"> DKA
+    <input type="checkbox" id="m_shock"> ช็อก/ชัก (Lactate สูง)
+    <input type="checkbox" id="m_starv"> อดอาหาร/ติดเชื้อ/มีไข้สูง/ไทรอยด์เป็นพิษ
+    <input type="checkbox" id="m_acid"> ได้รับกรด (กรดบอริก/alcohol/salicylate)
+  </label>
+  <label><input type="checkbox" id="m_cause3"> Medication error (รายละเอียด: <input id="m_cause3_txt" style="width:180px">)</label>
+  <label><input type="checkbox" id="m_cause4"> หาสาเหตุไม่ได้</label>
+
+  <h3>แนวทางการปรับยาตามไต (eGFR)</h3>
+  <table border="1" cellpadding="6" style="border-collapse:collapse;font-size:14px">
+    <thead><tr><th>eGFR (mL/min/1.73m²)</th><th>ขนาด Metformin</th><th>การติดตามการทำงานของไต</th></tr></thead>
+    <tbody>
+      <tr><td>≥ 60</td><td>ไม่มีข้อห้ามใช้</td><td>ทุกปี</td></tr>
+      <tr><td>45–60</td><td>ใช้ยาต่อในขนาดเท่าเดิม</td><td>ทุก 3–6 เดือน</td></tr>
+      <tr><td>30–44</td><td>ลดขนาดยาครึ่งหนึ่ง ไม่เริ่มยาในผู้ป่วยรายใหม่</td><td>ทุก 3 เดือน</td></tr>
+      <tr><td>&lt; 30</td><td>หยุดการใช้ยา</td><td>-</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:13px;color:var(--mute)">Maximum dose: รูปแบบเม็ด 500 mg = 2,500 mg/day | รูปแบบเม็ด 850 mg = 2,550 mg/day</p>
+
+  <h3>แนวทางการจัดการของเภสัชกรหลังการประเมิน (ปฏิบัติทุกข้อ)</h3>
+  <label><input type="checkbox" id="m_act1"> 1. ลง pharmacist Note</label>
+  <label><input type="checkbox" id="m_act2"> 2. Advice ผู้ป่วย ออกบัตรเตือนเรื่องยา</label>
+  <label><input type="checkbox" id="m_act3"> 3. ลงประวัติในคอมพิวเตอร์</label>
+  <div class="grid2"><label>เภสัชกร: <input id="m_pharm" style="width:160px"></label></div>
+  <button type="button" onclick="copyMALA()">Copy สรุปการประเมิน MALA</button>
+</div>
+</div>
 </section>
 <aside><div class="panel">
 <h3 class="f" id="pHead">Note แบบประเมิน ADR</h3>
@@ -831,7 +840,7 @@ const set=(k,txt,cls,why)=>{$(k+'Sum').textContent=txt;$(k+'Sum').className='bad
 
 function build(){
   const L=[],miss=[],ov=[];
-  const adrClass=pick('adrClass'); // 'ADR' | 'non-ADR' | 'ข้อมูลไม่เพียงพอต่อการประเมิน'
+  const adrClass=pick('adrClass');
   const drug=val('drug');
   const timeline=val('timeline');
   const pNote=val('pNote');
@@ -842,7 +851,6 @@ function build(){
   if(timeline) L.push('ลำดับเหตุการณ์: '+timeline);
   if(pNote) L.push('Pharmacist Note: '+pNote);
 
-  // 1. Type ADR (ไม่บล็อกการประเมินต่อแม้ได้ Type A)
   const ta=T.map((q,i)=>idx('t'+i));
   const typ=ta.every(x=>x>=0)?(ta.includes(0)?'A':'B'):null;
   const tDone=ta.filter(x=>x>=0).length;
@@ -856,7 +864,6 @@ function build(){
   else { set('typ','รอตอบ','',`ตอบแล้ว ${tDone}/3`); miss.push('Type ADR'); }
   ov.push(['Type ADR',$('typSum')]);
 
-  // 2. Naranjo's ADR probability scale
   let tot=0,done=0;
   const nLines=[];
   N.forEach(([q,s],i)=>{
@@ -875,7 +882,6 @@ function build(){
   else { set('n',cn,LV[cn],`ช่วงคะแนน ${rg}`); $('bLvl').textContent=cn; }
   ov.push(['Naranjo',$('nSum')]);
 
-  // 3. WHO-UMC
   const wa=WQ.map((x,i)=>idx('wu'+i));
   const wDone=wa.filter(x=>x>=0).length;
   let wl=null,wy='';
@@ -898,7 +904,6 @@ function build(){
   else { set('who','รอตอบ','',`ตอบแล้ว ${wDone}/6`); miss.push('WHO-UMC'); }
   ov.push(['WHO-UMC',$('whoSum')]);
 
-  // 4. Preventable ADE (Schumock & Thornton) + ME + NCCMERP
   const pa=P.map((q,i)=>idx('pv'+i)), me=idx('me'), mt=pick('met'), nc=pick('nc');
   const pDone=pa.filter(x=>x>=0).length;
   const pv=pa.includes(0)||me===1?'Preventable':pa.every(x=>x>=0)&&me>=0?'Non-Preventable':null;
@@ -926,7 +931,6 @@ function build(){
   else set('me','เป็น ME'+(mt?' · '+mt:''),'red',nc?'NCCMERP '+nc:'ยังไม่เลือก NCCMERP');
   ov.push(['Preventable',$('preSum')],['Medication error',$('meSum')]);
 
-  // 5. ลักษณะการแพ้
   const rSub=pick('r_sub'), gSub=pick('g_sub'), sSub=pick('s_sub');
   if(rSub || gSub || sSub){
     L.push('','สรุปลักษณะการแพ้');
@@ -953,7 +957,7 @@ $('copy').onclick=()=>copyText($('out').value,$('copy'),()=>$('copy').textConten
 $('adr').addEventListener('change',build);$('adr').addEventListener('input',build);
 $('restU').onclick=()=>{N.forEach((x,i)=>{if(idx('n'+i)<0)$(`n${i}_2`).checked=true});build()};
 $('clearN').onclick=()=>{N.forEach((x,i)=>document.querySelectorAll(`input[name="n${i}"]`).forEach(e=>e.checked=false));build()};
-$('resetAll').onclick=()=>{document.querySelectorAll('#adr input[type=radio], #adr input[type=checkbox]').forEach(e=>e.checked=false);document.querySelectorAll('#adr .tx, #hpvc-card input, #hpvc-card textarea, #mala-card input:not([type=checkbox])').forEach(e=>e.value='');document.querySelectorAll('#hpvc-card select, #mala-card select').forEach(e=>e.value='');updateMalaRes();build()};
+$('resetAll').onclick=()=>{document.querySelectorAll('#adr input[type=radio], #adr input[type=checkbox]').forEach(e=>e.checked=false);document.querySelectorAll('#adr .tx').forEach(e=>e.value='');build()};
 
 /* ---------- MALA & HPVC helpers ---------- */
 function updateMalaRes(){
@@ -1201,7 +1205,12 @@ para:{name:'Paracetamol OD',full:'Paracetamol เกินขนาด + nomogra
 };
 const PK=Object.keys(PW);let cur='mala';const ps={};
 const g=k=>(ps[cur]||(ps[cur]={}))[k];
-function pRender(){const p=PW[cur];
+function pRender(){
+ // เก็บ mala-card กลับเข้า storage ก่อนล้าง innerHTML เพื่อไม่ให้ข้อมูลที่พิมพ์หาย
+ const mc=$('mala-card'), ms=$('mala-storage');
+ if(mc && ms && mc.parentElement !== ms) ms.appendChild(mc);
+
+ const p=PW[cur];
  $('pick').innerHTML=PK.map(k=>`<button type="button" data-p="${k}" style="--k:${PW[k].k}" aria-pressed="${k===cur}"><b>${PW[k].name}</b><span>${PW[k].full}</span></button>`).join('');
  const ck=(sec,arr)=>arr.map((x,i)=>{const[t,s]=Array.isArray(x)?x:[x,''];return`<label class="ck"><input type="checkbox" data-f="${sec}${i}"${g(sec+i)?' checked':''}><span>${t}${s?`<small>${s}</small>`:''}</span></label>`}).join('');
  let h=`<div class="card" style="--c:${p.k}"><h2 class="f">1 · นึกถึง ${p.name} เมื่อ <span class="hint">ติ๊กข้อที่พบ</span></h2>${ck('w',p.when)}</div>`;
@@ -1214,7 +1223,12 @@ function pRender(){const p=PW[cur];
  h+=`</div>`;
  h+=`<div class="card" style="--c:${p.k}"><h2 class="f">6 · แผนติดตาม (monitor) <span class="hint">ติ๊กข้อที่ใส่ในแผน</span></h2><table class="mon"><tr><th></th><th>ติดตาม</th><th>ความถี่</th><th>เป้าหมาย</th></tr>${p.mon.map(([a,b,c],i)=>`<tr><td><input type="checkbox" data-f="m${i}"${g('m'+i)!==false?' checked':''} style="width:20px;height:20px;accent-color:${p.k}"></td><td>${a}</td><td>${b}</td><td>${c}</td></tr>`).join('')}</table></div>`;
  h+=`<div class="card" style="--c:${p.k}"><h2 class="f">7 · คำแนะนำ / ยาที่ต้องเลี่ยง</h2><div style="padding:10px 14px"><textarea class="tx" data-f="adv" rows="5" style="width:100%;font-size:16px">${esc(g('adv')??p.avoid)}</textarea></div></div>`;
- $('pBody').innerHTML=h;pBuild()}
+ $('pBody').innerHTML=h;
+
+ // ถ้ายู่หน้า MALA ให้นำ mala-card มาต่อท้ายใน pBody
+ if(cur==='mala' && mc) $('pBody').appendChild(mc);
+
+ pBuild()}
 function pBuild(){const p=PW[cur],s=ps[cur]||(ps[cur]={});const L=[],ov=[],miss=[];
  L.push(`===== แบบประเมิน ADR: ${p.name} (${p.full}) =====`);
  const W=p.when.filter((x,i)=>s['w'+i]);L.push('นึกถึงเพราะ: '+(W.length?'':'__'));W.forEach(x=>L.push('- '+x));if(!W.length)miss.push('ข้อที่พบ (ข้อ 1)');
@@ -1282,19 +1296,22 @@ $('fcopy').onclick=()=>copyText(fTxt||'—',$('fcopy'),()=>'Copy ผลคำน
 /* ---------- views + state ---------- */
 function view(){
   const h=location.hash,
+        hp=h==='#hpvc',
         t=h==='#timeline',
         ht=h==='#htimeline',
         p=h==='#pathway',
         fz=h==='#fentanyl',
         pr=h==='#protocol',
-        a=!t&&!ht&&!p&&!fz&&!pr;
+        a=!hp&&!t&&!ht&&!p&&!fz&&!pr;
   $('adr').hidden=!a;
+  $('hpvc').hidden=!hp;
   $('timeline').hidden=!t;
   $('htimeline').hidden=!ht;
   $('pathway').hidden=!p;
   $('fentanyl').hidden=!fz;
   $('protocol').hidden=!pr;
   $('tabA').toggleAttribute('aria-current',a);
+  $('tabHP').toggleAttribute('aria-current',hp);
   $('tabT').toggleAttribute('aria-current',t);
   $('tabH').toggleAttribute('aria-current',ht);
   $('tabP').toggleAttribute('aria-current',p);
@@ -1600,13 +1617,14 @@ const nd=(cls,body,kids=[],ar=0)=>`<li>${bx(cls,body,ar)}${kids.length?`<ul>${ki
 const tree=root=>`<ul class="tr">${root}</ul>`;
 const P=(k,n,s)=>`<button type="button" data-p="${k}" style="--k:${s[0]}"><b>${n}</b><span>${s[1]}</span></button>`;
 
+/* ปรับขนาดภาพประกอบให้กว้างเต็มเท่ากับ flow */
 const docFrame=(title,url)=>`
-<div class="card" style="margin:12px auto 0;--c:#475569;max-width:760px;width:100%;overflow:hidden">
-  <h2 class="f" style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;font-size:16px">
+<div class="card" style="margin:12px 0 0;--c:#475569;width:100%;overflow:hidden">
+  <h2 class="f" style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;font-size:18px">
     <span>${title}</span>
-    <a href="${url}" target="_blank" rel="noopener" class="minibtn" style="text-decoration:none;font-size:13px;padding:2px 10px;background:var(--panel);color:var(--ink)">เปิดดูเต็มจอ ↗</a>
+    <a href="${url}" target="_blank" rel="noopener" class="minibtn" style="text-decoration:none;font-size:14px;padding:3px 12px;background:var(--panel);color:var(--ink)">เปิดดูเต็มจอ ↗</a>
   </h2>
-  <div style="width:100%;height:300px;background:#fff;border-radius:0 0 12px 12px;overflow:hidden">
+  <div style="width:100%;height:680px;background:#fff;border-radius:0 0 12px 12px;overflow:hidden">
     <iframe src="${url}?embedded=true" style="width:100%;height:100%;border:0" loading="lazy" title="${title}"></iframe>
   </div>
 </div>`;
