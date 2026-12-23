@@ -92,7 +92,6 @@ button{cursor:pointer}
 .card>h2::before{content:"";width:22px;height:10px;border-radius:6px;background:linear-gradient(90deg,var(--c,var(--blue)) 50%,#fff 50%);border:2px solid var(--c,var(--blue));transform:rotate(-35deg);margin-right:2px;flex:none}
 .card>h2 .req{font:600 13px "TH SarabunPSK","Sarabun",sans-serif;background:var(--red);color:#fff;border-radius:20px;padding:1px 8px}
 .card>h2 .hint{font:500 14px "TH SarabunPSK","Sarabun",sans-serif;color:var(--ink);opacity:.85;margin-left:auto;background:var(--panel);border-radius:20px;padding:1px 10px;border:1px solid var(--line)}
-/* Highlight Type B badge */
 .card>h2 .hint.typeb-hi{background:#e6261f;color:#fff;border-color:#e6261f;font-weight:700;font-size:15px;opacity:1;padding:2px 12px;box-shadow:0 2px 6px rgba(230,38,31,.28)}
 .card.solid>h2{background:var(--blue);color:#fff;border-bottom:0;font-size:21px;padding:11px 14px}
 .card.solid>h2::before{background:linear-gradient(90deg,#fff 50%,#8fb4ff 50%);border-color:#fff}
@@ -642,24 +641,29 @@ summary{padding:10px 14px;cursor:pointer;font-size:15.5px;color:var(--mute)}
         <div><label>จัดทำโดย</label><input id="ht_author" placeholder="ระบุชื่อผู้จัดทำ (ถ้ามี)"></div>
         <div><label>วันที่จัดทำ</label><input id="ht_docDate" placeholder="เช่น 20 ธ.ค. 2569"></div>
       </div>
-      <label>Pharmacist Note / Clinical Comment</label>
-      <textarea id="ht_note" rows="3" placeholder="บันทึกข้อสังเกตหรือการประเมินเพิ่มเติม..."></textarea>
     </div>
 
     <div class="ht-card">
-      <h3>รายการยา <button type="button" class="sm" id="ht_addDrug">+ เพิ่มยา</button></h3>
+      <h3>บันทึกรายการยา <button type="button" class="sm" id="ht_addDrug">+ เพิ่มยา</button></h3>
       <div id="ht_drugList"></div>
     </div>
 
     <div class="ht-card">
-      <h3>อาการแพ้ / เหตุการณ์ <button type="button" class="sm" id="ht_addRx">+ เพิ่มอาการ</button></h3>
+      <h3>บันทึกอาการไม่พึงประสงค์จากยา (ADR) <button type="button" class="sm" id="ht_addRx">+ เพิ่มอาการ</button></h3>
       <div id="ht_rxList"></div>
     </div>
 
     <div class="ht-card">
-      <h3>ผลแล็บ <button type="button" class="sm" id="ht_addLab">+ เพิ่มแล็บ</button></h3>
+      <h3>บันทึกผลตรวจทางห้องปฏิบัติการ <button type="button" class="sm" id="ht_addLab">+ เพิ่มแล็บ</button></h3>
       <div id="ht_labList"></div>
       <datalist id="ht_labPresets"></datalist>
+    </div>
+
+    <div class="ht-card">
+      <h3>ความเห็นเภสัชกร (Pharmacist Note)</h3>
+      <p style="margin:0 0 6px;font-size:12.5px;color:var(--mute)">ข้อความในส่วนนี้จะแสดงบริเวณด้านล่างของเอกสารขนาด A4</p>
+      <textarea id="ht_note" rows="4" placeholder="ระบุข้อเสนอแนะ ผลตรวจที่เกี่ยวข้อง หรือแผนการดูแลผู้ป่วย"></textarea>
+      <button type="button" id="ht_saveNote" style="width:100%;margin-top:8px;background:#0f766e;color:#fff;border:0;padding:8px">บันทึกและอัปเดตลงกราฟ</button>
     </div>
   </section>
 
@@ -1393,42 +1397,42 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 const $=id=>document.getElementById(id);
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 
-const LAB_PRESETS = [
-  'AST (U/L) [<40]',
-  'ALT (U/L) [<40]',
-  'ALP (U/L) [40–130]',
-  'TB (mg/dL) [0.2–1.2]',
-  'DB (mg/dL) [0–0.3]',
-  'CK (U/L) [<200]',
-  'Cr (mg/dL) [0.6–1.2]',
-  'eGFR (mL/min/1.73m²) [≥90]',
-  'BUN (mg/dL) [7–20]',
-  'WBC (/µL) [4,000–10,000]',
-  'Neutrophil (%) [40–70]',
-  'Eosinophil (%) [1–4]',
-  'Platelet (/µL) [150,000–450,000]',
-  'Hb (g/dL) [12–16]',
-  'Lactate (mmol/L) [0.5–2.2]',
-  'pH [7.35–7.45]',
-  'HCO3 (mmol/L) [22–26]',
-  'aPTT (sec) [25–35]',
-  'INR [0.8–1.2]',
-  'K (mmol/L) [3.5–5.1]',
-  'Na (mmol/L) [136–145]',
-  'Glucose (mg/dL) [70–100]',
-  'Ca (mg/dL) [8.5–10.5]'
-];
-$('ht_labPresets').innerHTML = LAB_PRESETS.map(v=>`<option value="${esc(v)}">`).join('');
+const LAB_MAP = {
+  'AST': { unit:'U/L', ref:'<40' },
+  'ALT': { unit:'U/L', ref:'<40' },
+  'ALP': { unit:'U/L', ref:'40-130' },
+  'TB': { unit:'mg/dL', ref:'0.2-1.2' },
+  'DB': { unit:'mg/dL', ref:'0-0.3' },
+  'CK': { unit:'U/L', ref:'<200' },
+  'Cr': { unit:'mg/dL', ref:'0.6-1.2' },
+  'eGFR': { unit:'mL/min/1.73m²', ref:'≥90' },
+  'BUN': { unit:'mg/dL', ref:'7-20' },
+  'WBC': { unit:'/µL', ref:'4,000-10,000' },
+  'Neutrophil': { unit:'%', ref:'40-70' },
+  'Eosinophil': { unit:'%', ref:'1-4' },
+  'Platelet': { unit:'/µL', ref:'150,000-450,000' },
+  'Hb': { unit:'g/dL', ref:'12-16' },
+  'Lactate': { unit:'mmol/L', ref:'0.5-2.2' },
+  'pH': { unit:'', ref:'7.35-7.45' },
+  'HCO3': { unit:'mmol/L', ref:'22-26' },
+  'aPTT': { unit:'sec', ref:'25-35' },
+  'INR': { unit:'', ref:'0.8-1.2' },
+  'K': { unit:'mmol/L', ref:'3.5-5.1' },
+  'Na': { unit:'mmol/L', ref:'136-145' },
+  'Glucose': { unit:'mg/dL', ref:'70-100' },
+  'Ca': { unit:'mg/dL', ref:'8.5-10.5' }
+};
+$('ht_labPresets').innerHTML = Object.keys(LAB_MAP).map(v=>`<option value="${esc(v)}">`).join('');
 
 let state = {
   drugs: [
-    { name:'', color:'#0a5cff', segs:[{ start:'', end:'', reg:'', prior:false, ongoing:false }] }
+    { name:'', color:'#0a5cff', segs:[{ start:'', end:'', reg:'', tStart:'', tEnd:'', prior:false, ongoing:false }] }
   ],
   rx: [
     { date:'', text:'' }
   ],
   labs: [
-    { name:'AST (U/L) [<40]', color:'#00897b', pts:[{ date:'', val:'' }] }
+    { name:'AST', unit:'U/L', ref:'<40', color:'#00897b', pts:[{ date:'', val:'' }] }
   ]
 };
 
@@ -1444,35 +1448,35 @@ function diffDays(a,b){
 function renderForms(){
   $('ht_drugList').innerHTML = state.drugs.map((d,di)=>`
     <div class="ht-item">
-      <div class="ht-item-head">
-        <input list="drugList" value="${esc(d.name)}" placeholder="พิมพ์หรือเลือกชื่อยา" onchange="htState.drugs[${di}].name=this.value;htDraw()" style="font-weight:700;width:72%">
-        <div style="display:flex;gap:4px">
-          <button type="button" class="sm" onclick="htAddSeg(${di})">+ ช่วง</button>
-          <button type="button" class="sm danger" onclick="htState.drugs.splice(${di},1);htRender();htDraw()">ลบ</button>
-        </div>
+      <div class="ht-item-head" style="flex-wrap:wrap">
+        <div style="flex:1 1 100%;font-size:12.5px;color:var(--mute)">ชื่อยาและขนาดยา *</div>
+        <input list="drugList" value="${esc(d.name)}" placeholder="ชื่อยา เช่น Amoxicillin" onchange="htState.drugs[${di}].name=this.value;htDraw()" style="font-weight:700;flex:1 1 55%">
+        <select onchange="htState.drugs[${di}].color=this.value;htDraw()" style="width:auto">
+          <option value="#0a5cff"${d.color==='#0a5cff'?' selected':''}>น้ำเงิน</option>
+          <option value="#00897b"${d.color==='#00897b'?' selected':''}>เขียว</option>
+          <option value="#7b3fe4"${d.color==='#7b3fe4'?' selected':''}>ม่วง</option>
+          <option value="#d97706"${d.color==='#d97706'?' selected':''}>ส้ม</option>
+        </select>
+        <button type="button" class="sm" onclick="htAddSeg(${di})">+ ช่วง</button>
+        <button type="button" class="sm danger" onclick="htState.drugs.splice(${di},1);htRender();htDraw()">ลบ</button>
       </div>
       ${d.segs.map((s,si)=>`
         <div style="border-top:1px dashed #cbd5e1;padding-top:6px;margin-top:6px">
+          <label>ขนาดยา / วิธีใช้ (ถ้ามี)</label>
+          <input value="${esc(s.reg)}" placeholder="เช่น 1 g IV ทุก 24 ชั่วโมง" onchange="htState.drugs[${di}].segs[${si}].reg=this.value;htDraw()">
           <div class="ht-row2">
-            <div><label>เริ่ม</label><input type="date" value="${s.start}" onchange="htState.drugs[${di}].segs[${si}].start=this.value;htDraw()"></div>
-            <div><label>หยุด/ล่าสุด</label><input type="date" value="${s.end}" onchange="htState.drugs[${di}].segs[${si}].end=this.value;htDraw()"></div>
+            <div><label>วันที่เริ่มใช้ยา *</label><input type="date" value="${s.start}" onchange="htState.drugs[${di}].segs[${si}].start=this.value;htDraw()"></div>
+            <div><label>วันที่หยุดยา *</label><input type="date" value="${s.end}" onchange="htState.drugs[${di}].segs[${si}].end=this.value;htDraw()"></div>
           </div>
           <div class="ht-row2">
-            <div><label>วิธีใช้</label><input value="${esc(s.reg)}" placeholder="เช่น 1x1 po pc" onchange="htState.drugs[${di}].segs[${si}].reg=this.value;htDraw()"></div>
-            <div><label>สีเส้น</label>
-              <select onchange="htState.drugs[${di}].color=this.value;htDraw()">
-                <option value="#0a5cff"${d.color==='#0a5cff'?' selected':''}>น้ำเงิน</option>
-                <option value="#00897b"${d.color==='#00897b'?' selected':''}>เขียว</option>
-                <option value="#7b3fe4"${d.color==='#7b3fe4'?' selected':''}>ม่วง</option>
-                <option value="#d97706"${d.color==='#d97706'?' selected':''}>ส้ม</option>
-              </select>
-            </div>
+            <div><label>เวลาที่ได้รับยาครั้งแรก (ถ้ามี)</label><input value="${esc(s.tStart||'')}" placeholder="เช่น 08:00 น." onchange="htState.drugs[${di}].segs[${si}].tStart=this.value;htDraw()"></div>
+            <div><label>เวลาที่ได้รับยาครั้งสุดท้าย (ถ้ามี)</label><input value="${esc(s.tEnd||'')}" placeholder="เช่น 18:00 น." onchange="htState.drugs[${di}].segs[${si}].tEnd=this.value;htDraw()"></div>
           </div>
-          <div class="ht-chk">
-            <label><input type="checkbox" ${s.prior?'checked':''} onchange="htState.drugs[${di}].segs[${si}].prior=this.checked;htDraw()"> ได้มาก่อนหน้า (◄)</label>
-            <label><input type="checkbox" ${s.ongoing?'checked':''} onchange="htState.drugs[${di}].segs[${si}].ongoing=this.checked;htDraw()"> กำลังใช้อยู่ (►)</label>
-            ${d.segs.length>1?`<button type="button" class="sm danger" style="margin-left:auto" onclick="htState.drugs[${di}].segs.splice(${si},1);htRender();htDraw()">ลบช่วง</button>`:''}
+          <div class="ht-chk" style="flex-direction:column;align-items:flex-start;gap:4px;background:var(--panel);padding:6px 8px;border:1px dashed var(--line);border-radius:6px">
+            <label><input type="checkbox" ${s.prior?'checked':''} onchange="htState.drugs[${di}].segs[${si}].prior=this.checked;htDraw()"> ไม่ทราบวันที่เริ่มใช้ยา สำหรับยาเดิมที่ผู้ป่วยใช้มาก่อนหน้า (◄)</label>
+            <label><input type="checkbox" ${s.ongoing?'checked':''} onchange="htState.drugs[${di}].segs[${si}].ongoing=this.checked;htDraw()"> ยังใช้ยาอยู่ในปัจจุบัน (►)</label>
           </div>
+          ${d.segs.length>1?`<button type="button" class="sm danger" style="margin-top:6px" onclick="htState.drugs[${di}].segs.splice(${si},1);htRender();htDraw()">ลบช่วงนี้</button>`:''}
         </div>
       `).join('')}
     </div>
@@ -1480,8 +1484,10 @@ function renderForms(){
 
   $('ht_rxList').innerHTML = state.rx.map((r,ri)=>`
     <div class="ht-item">
-      <label>วันที่เกิดอาการ</label><input type="date" value="${r.date}" onchange="htState.rx[${ri}].date=this.value;htDraw()">
-      <label>รายละเอียดอาการ</label><input value="${esc(r.text)}" placeholder="เช่น ผื่นแดงคันที่ลำตัว / LFT สูงขึ้น" onchange="htState.rx[${ri}].text=this.value;htDraw()">
+      <label>ลักษณะอาการไม่พึงประสงค์ที่ตรวจพบ *</label>
+      <input value="${esc(r.text)}" placeholder="ระบุอาการที่ตรวจพบ เช่น Maculopapular rash" onchange="htState.rx[${ri}].text=this.value;htDraw()">
+      <label>วันที่เริ่มปรากฏอาการ *</label>
+      <input type="date" value="${r.date}" onchange="htState.rx[${ri}].date=this.value;htDraw()">
       <button type="button" class="sm danger" style="margin-top:6px" onclick="htState.rx.splice(${ri},1);htRender();htDraw()">ลบ</button>
     </div>
   `).join('');
@@ -1489,16 +1495,40 @@ function renderForms(){
   $('ht_labList').innerHTML = state.labs.map((l,li)=>`
     <div class="ht-item">
       <div class="ht-item-head">
-        <input list="ht_labPresets" value="${esc(l.name)}" placeholder="เลือกหรือพิมพ์ชื่อ Lab (ค่าปกติเติมอัตโนมัติ)" onchange="htState.labs[${li}].name=this.value;htDraw()" style="font-weight:700;width:80%">
-        <button type="button" class="sm danger" onclick="htState.labs.splice(${li},1);htRender();htDraw()">ลบ</button>
+        <label style="margin:0;flex:1">ชื่อรายการตรวจ *
+          <input list="ht_labPresets" value="${esc(l.name)}" placeholder="พิมพ์หรือเลือก เช่น Cr, ALT, eGFR" onchange="htPickLab(${li}, this.value)" style="font-weight:700;margin-top:2px">
+        </label>
+        <button type="button" class="sm danger" style="margin-top:16px" onclick="htState.labs.splice(${li},1);htRender();htDraw()">ลบ</button>
       </div>
+      <div style="font-size:11.5px;color:var(--mute);margin:2px 0 4px">เมื่อเลือกจากรายการที่ระบบแนะนำ ระบบจะเติมหน่วยและค่าอ้างอิงให้อัตโนมัติ</div>
       <div class="ht-row2">
-        <div><label>วันที่</label><input type="date" value="${l.pts[0]?.date||''}" onchange="htState.labs[${li}].pts[0].date=this.value;htDraw()"></div>
-        <div><label>ค่าแล็บ</label><input value="${esc(l.pts[0]?.val||'')}" placeholder="เช่น 216↑" onchange="htState.labs[${li}].pts[0].val=this.value;htDraw()"></div>
+        <div><label>หน่วยวัด</label><input value="${esc(l.unit||'')}" placeholder="mg/dL, U/L, ..." onchange="htState.labs[${li}].unit=this.value;htDraw()"></div>
+        <div><label>ค่าอ้างอิงปกติ</label><input value="${esc(l.ref||'')}" placeholder="เช่น 0.6-1.2 หรือ <40" onchange="htState.labs[${li}].ref=this.value;htDraw()"></div>
+      </div>
+      <div style="border-top:1px dashed #cbd5e1;margin-top:8px;padding-top:6px">
+        <div style="font-size:12.5px;font-weight:700;margin-bottom:4px">ผลตรวจรายวัน * <span style="font-weight:400;color:var(--mute)">(บันทึกได้หลายวัน)</span></div>
+        ${l.pts.map((p,pi)=>`
+          <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin-bottom:4px;align-items:center">
+            <input type="date" value="${p.date||''}" onchange="htState.labs[${li}].pts[${pi}].date=this.value;htDraw()">
+            <input value="${esc(p.val||'')}" placeholder="เช่น 1.5" onchange="htState.labs[${li}].pts[${pi}].val=this.value;htDraw()">
+            <button type="button" class="sm danger" onclick="htState.labs[${li}].pts.splice(${pi},1);if(!htState.labs[${li}].pts.length)htState.labs[${li}].pts.push({date:'',val:''});htRender();htDraw()">✕</button>
+          </div>
+        `).join('')}
+        <button type="button" class="sm" style="width:100%;margin-top:4px;border:1px dashed #7b3fe4;color:#7b3fe4" onclick="htState.labs[${li}].pts.push({date:'',val:''});htRender()">+ เพิ่มแถว</button>
       </div>
     </div>
   `).join('');
 }
+
+window.htPickLab = (li, val) => {
+  state.labs[li].name = val;
+  if(LAB_MAP[val]){
+    state.labs[li].unit = LAB_MAP[val].unit;
+    state.labs[li].ref = LAB_MAP[val].ref;
+    renderForms();
+  }
+  draw();
+};
 
 function draw(){
   const W = 1000, LEFT = 210, RIGHT = 960, CW = RIGHT - LEFT;
@@ -1515,11 +1545,12 @@ function draw(){
     return LEFT + (i / (dates.length - 1)) * CW;
   };
 
-  const drugTop = 140, rowH = 38;
+  const drugTop = 140, rowH = 42;
   const rxY = drugTop + Math.max(1, state.drugs.length) * rowH + 26;
   const labTop = rxY + 46 + (state.rx.length * 26);
-  const noteY = labTop + Math.max(1, state.labs.length) * 36 + 24;
-  const H = noteY + 86;
+  const noteY = labTop + Math.max(1, state.labs.length) * 38 + 24;
+  const lines = ($('ht_note').value||'').split('\n');
+  const H = noteY + 56 + lines.length * 18;
 
   let s = `<rect width="${W}" height="${H}" fill="#fff"/>`;
   s += `<style>text{font-family:"Sarabun",sans-serif;fill:#141821}</style>`;
@@ -1531,25 +1562,25 @@ function draw(){
   if($('ht_docDate').value.trim()) s += `<text x="${W-28}" y="56" text-anchor="end" font-size="14">${esc($('ht_docDate').value)}</text>`;
   if($('ht_author').value.trim()) s += `<text x="28" y="76" font-size="13" fill="#4b5563">จัดทำโดย: ${esc($('ht_author').value)}</text>`;
 
-  s += `<g transform="translate(300,76)" font-size="12" fill="#4b5563">
+  s += `<g transform="translate(230,76)" font-size="11.5" fill="#4b5563">
     <text x="0" y="0" font-weight="700">หมายเหตุสัญลักษณ์:</text>
-    <circle cx="115" cy="-4" r="4.5" fill="#141821"/><text x="124" y="0">วันเริ่มยา</text>
-    <circle cx="195" cy="-4" r="4.5" fill="#fff" stroke="#141821" stroke-width="2"/><text x="204" y="0">วันหยุดยา</text>
-    <line x1="274" y1="-4" x2="298" y2="-4" stroke="#141821" stroke-width="2.5"/><text x="304" y="0">ช่วงได้รับยาต่อเนื่อง</text>
-    <polygon points="435,1 430,-7 440,-7" fill="#e6261f"/><text x="445" y="0" fill="#e6261f">อาการแพ้</text>
-    <rect x="506" y="-9" width="10" height="10" rx="2" fill="#fee2e2" stroke="#dc261f"/><text x="521" y="0" fill="#dc261f">ผลแล็บ</text>
+    <circle cx="110" cy="-4" r="4.5" fill="#141821"/><text x="119" y="0">วันเริ่มยา</text>
+    <circle cx="182" cy="-4" r="4.5" fill="#fff" stroke="#141821" stroke-width="2"/><text x="191" y="0">วันหยุดยา</text>
+    <line x1="258" y1="-4" x2="280" y2="-4" stroke="#141821" stroke-width="2.5"/><text x="286" y="0">ได้รับยาต่อเนื่อง</text>
+    <polygon points="385,1 380,-7 390,-7" fill="#e6261f"/><text x="395" y="0" fill="#e6261f">อาการไม่พึงประสงค์จากยา</text>
+    <rect x="538" y="-9" width="10" height="10" rx="2" fill="#fee2e2" stroke="#dc261f"/><text x="553" y="0" fill="#dc261f">ผลแล็บ</text>
   </g>`;
 
   s += `<line x1="28" y1="${drugTop-16}" x2="${RIGHT+10}" y2="${drugTop-16}" stroke="#cbd5e1" stroke-width="1"/>`;
   dates.forEach(dt=>{
     const x = xOf(dt);
     s += `<text x="${x}" y="${drugTop-26}" text-anchor="middle" font-size="13" font-weight="600">${fmtThaiDate(dt)}</text>`;
-    s += `<line x1="${x}" y1="${drugTop-16}" x2="${x}" y2="${labTop + Math.max(1,state.labs.length)*36 - 10}" stroke="#eef2f6" stroke-width="1"/>`;
+    s += `<line x1="${x}" y1="${drugTop-16}" x2="${x}" y2="${labTop + Math.max(1,state.labs.length)*38 - 10}" stroke="#eef2f6" stroke-width="1"/>`;
   });
 
   state.drugs.forEach((d,i)=>{
     const y = drugTop + i*rowH + 18;
-    s += `<line x1="28" y1="${y+18}" x2="${RIGHT+10}" y2="${y+18}" stroke="#f1f5f9" stroke-width="1"/>`;
+    s += `<line x1="28" y1="${y+20}" x2="${RIGHT+10}" y2="${y+20}" stroke="#f1f5f9" stroke-width="1"/>`;
     if(d.name) s += `<text x="28" y="${y+5}" font-size="14" font-weight="700">${esc(d.name)}</text>`;
 
     d.segs.forEach(seg=>{
@@ -1568,13 +1599,13 @@ function draw(){
       } else {
         s += `<circle cx="${x2}" cy="${y}" r="4.5" fill="#fff" stroke="${d.color}" stroke-width="2"/>`;
       }
-      if(seg.reg) s += `<text x="${mid}" y="${y-7}" text-anchor="middle" font-size="11.5" fill="${d.color}" font-weight="600">${esc(seg.reg)}</text>`;
+      const topLbl = [seg.reg, (seg.tStart||seg.tEnd)?`(${[seg.tStart,seg.tEnd].filter(Boolean).join('-')})`:''].filter(Boolean).join(' ');
+      if(topLbl) s += `<text x="${mid}" y="${y-7}" text-anchor="middle" font-size="11" fill="${d.color}" font-weight="600">${esc(topLbl)}</text>`;
       s += `<text x="${mid}" y="${y+14}" text-anchor="middle" font-size="11" fill="#d97706" font-weight="600">${days} วัน</text>`;
     });
   });
 
   state.rx.forEach((r,i)=>{
-    if(!r.date && !r.text) return;
     if(!r.date) return;
     const x = xOf(r.date);
     const by = rxY + i*26;
@@ -1588,12 +1619,13 @@ function draw(){
   });
 
   state.labs.forEach((l,i)=>{
-    const y = labTop + i*36;
-    if(l.name){
-      s += `<rect x="28" y="${y}" width="170" height="28" rx="6" fill="${l.color}18" stroke="${l.color}" stroke-width="1.2"/>`;
-      s += `<text x="38" y="${y+19}" font-size="12.5" font-weight="700" fill="${l.color}">${esc(l.name)}</text>`;
+    const y = labTop + i*38;
+    const labLabel = [l.name, l.unit?`(${l.unit})`:'', l.ref?`[${l.ref}]`:''].filter(Boolean).join(' ');
+    if(labLabel){
+      s += `<rect x="28" y="${y}" width="174" height="28" rx="6" fill="${l.color}18" stroke="${l.color}" stroke-width="1.2"/>`;
+      s += `<text x="36" y="${y+18}" font-size="11.5" font-weight="700" fill="${l.color}">${esc(labLabel)}</text>`;
     }
-    s += `<line x1="198" y1="${y+14}" x2="${RIGHT+10}" y2="${y+14}" stroke="#cbd5e1" stroke-dasharray="3,3" stroke-width="1"/>`;
+    s += `<line x1="202" y1="${y+14}" x2="${RIGHT+10}" y2="${y+14}" stroke="#cbd5e1" stroke-dasharray="3,3" stroke-width="1"/>`;
     l.pts.forEach(p=>{
       if(!p.date || !p.val) return;
       const x = xOf(p.date);
@@ -1602,8 +1634,7 @@ function draw(){
     });
   });
 
-  s += `<text x="28" y="${noteY}" font-size="13.5" font-weight="700">Pharmacist Note / Clinical Comment:</text>`;
-  const lines = ($('ht_note').value||'').split('\n');
+  s += `<text x="28" y="${noteY}" font-size="13.5" font-weight="700">ความเห็นเภสัชกร (Pharmacist Note):</text>`;
   lines.forEach((ln,i)=>{
     s += `<text x="42" y="${noteY+20+i*18}" font-size="13" fill="#374151">${esc(ln)}</text>`;
   });
@@ -1617,12 +1648,12 @@ window.htState = state;
 window.htRender = renderForms;
 window.htDraw = draw;
 window.htAddSeg = di => {
-  state.drugs[di].segs.push({start:'', end:'', reg:'', prior:false, ongoing:false});
+  state.drugs[di].segs.push({start:'', end:'', reg:'', tStart:'', tEnd:'', prior:false, ongoing:false});
   renderForms(); draw();
 };
 
 $('ht_addDrug').onclick = ()=>{
-  state.drugs.push({name:'', color:'#0a5cff', segs:[{start:'', end:'', reg:'', prior:false, ongoing:false}]});
+  state.drugs.push({name:'', color:'#0a5cff', segs:[{start:'', end:'', reg:'', tStart:'', tEnd:'', prior:false, ongoing:false}]});
   renderForms(); draw();
 };
 $('ht_addRx').onclick = ()=>{
@@ -1631,9 +1662,10 @@ $('ht_addRx').onclick = ()=>{
 };
 $('ht_addLab').onclick = ()=>{
   const colors = ['#00897b','#7b3fe4','#0a5cff','#d97706'];
-  state.labs.push({name:'', color:colors[state.labs.length%colors.length], pts:[{date:'', val:''}]});
+  state.labs.push({name:'', unit:'', ref:'', color:colors[state.labs.length%colors.length], pts:[{date:'', val:''}]});
   renderForms(); draw();
 };
+$('ht_saveNote').onclick = ()=>{ draw(); $('ht_saveNote').textContent='บันทึกแล้ว ✓'; setTimeout(()=>$('ht_saveNote').textContent='บันทึกและอัปเดตลงกราฟ',1500); };
 ['ht_hosp','ht_ptName','ht_ptHN','ht_ptAN','ht_author','ht_docDate','ht_note'].forEach(id=>$(id).addEventListener('input',draw));
 
 function toBlob(cb){
